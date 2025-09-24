@@ -1,0 +1,597 @@
+@{
+    ViewData["Title"] = "Create Account";
+}
+
+<div class="container-fluid">
+    <div class="row min-vh-100">
+        <!-- Left Side - Registration Form -->
+        <div class="col-lg-6 d-flex align-items-center">
+            <div class="w-100 px-4 py-5">
+                <div class="text-center mb-4">
+                    <img src="/images/logo.png" alt="ITM College" class="mb-3" style="height: 60px;">
+                    <h2 class="mb-2">Create Your Account</h2>
+                    <p class="text-muted">Join ITM College and start your academic journey</p>
+                </div>
+
+                <form id="registerForm" class="needs-validation" novalidate>
+                    <!-- Account Type Selection -->
+                    <div class="mb-4">
+                        <label class="form-label">I am a:</label>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="accountType" id="prospectiveStudent" value="prospective" checked>
+                                    <label class="form-check-label" for="prospectiveStudent">
+                                        <strong>Prospective Student</strong>
+                                        <br><small class="text-muted">Apply for admission</small>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="accountType" id="currentStudent" value="current">
+                                    <label class="form-check-label" for="currentStudent">
+                                        <strong>Current Student</strong>
+                                        <br><small class="text-muted">Already enrolled</small>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Personal Information -->
+                    <div class="section-header mb-3">
+                        <h5 class="text-primary">Personal Information</h5>
+                        <hr>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="firstName" class="form-label">First Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="firstName" name="firstName" required>
+                                <div class="invalid-feedback">
+                                    Please provide your first name.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="lastName" class="form-label">Last Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="lastName" name="lastName" required>
+                                <div class="invalid-feedback">
+                                    Please provide your last name.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="dateOfBirth" class="form-label">Date of Birth <span class="text-danger">*</span></label>
+                                <input type="date" class="form-control" id="dateOfBirth" name="dateOfBirth" required>
+                                <div class="invalid-feedback">
+                                    Please provide your date of birth.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="gender" class="form-label">Gender</label>
+                                <select class="form-select" id="gender" name="gender">
+                                    <option value="">Select Gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                    <option value="prefer-not-to-say">Prefer not to say</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Information -->
+                    <div class="section-header mb-3 mt-4">
+                        <h5 class="text-primary">Contact Information</h5>
+                        <hr>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email Address <span class="text-danger">*</span></label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                        <div class="form-text">This will be your username for logging in.</div>
+                        <div class="invalid-feedback">
+                            Please provide a valid email address.
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Phone Number <span class="text-danger">*</span></label>
+                                <input type="tel" class="form-control" id="phone" name="phone" required>
+                                <div class="invalid-feedback">
+                                    Please provide your phone number.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="alternatePhone" class="form-label">Alternate Phone</label>
+                                <input type="tel" class="form-control" id="alternatePhone" name="alternatePhone">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="address" class="form-label">Address <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="address" name="address" rows="3" required></textarea>
+                        <div class="invalid-feedback">
+                            Please provide your address.
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="city" class="form-label">City <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="city" name="city" required>
+                                <div class="invalid-feedback">
+                                    Please provide your city.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="zipCode" class="form-label">ZIP Code <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="zipCode" name="zipCode" required>
+                                <div class="invalid-feedback">
+                                    Please provide your ZIP code.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Academic Information -->
+                    <div class="section-header mb-3 mt-4">
+                        <h5 class="text-primary">Academic Information</h5>
+                        <hr>
+                    </div>
+
+                    <div id="prospectiveFields">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="intendedMajor" class="form-label">Intended Major</label>
+                                    <select class="form-select" id="intendedMajor" name="intendedMajor">
+                                        <option value="">Select Major</option>
+                                        <option value="computer-science">Computer Science</option>
+                                        <option value="business-administration">Business Administration</option>
+                                        <option value="engineering">Engineering</option>
+                                        <option value="liberal-arts">Liberal Arts</option>
+                                        <option value="sciences">Sciences</option>
+                                        <option value="undecided">Undecided</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="admissionSemester" class="form-label">Intended Start Semester</label>
+                                    <select class="form-select" id="admissionSemester" name="admissionSemester">
+                                        <option value="">Select Semester</option>
+                                        <option value="spring-2024">Spring 2024</option>
+                                        <option value="summer-2024">Summer 2024</option>
+                                        <option value="fall-2024">Fall 2024</option>
+                                        <option value="spring-2025">Spring 2025</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="previousEducation" class="form-label">Highest Level of Education Completed</label>
+                            <select class="form-select" id="previousEducation" name="previousEducation">
+                                <option value="">Select Education Level</option>
+                                <option value="high-school">High School Diploma</option>
+                                <option value="some-college">Some College</option>
+                                <option value="associates">Associate's Degree</option>
+                                <option value="bachelors">Bachelor's Degree</option>
+                                <option value="masters">Master's Degree</option>
+                                <option value="doctorate">Doctorate</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="currentStudentFields" style="display: none;">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="studentId" class="form-label">Student ID <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="studentId" name="studentId">
+                                    <div class="invalid-feedback">
+                                        Please provide your student ID.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="currentMajor" class="form-label">Current Major</label>
+                                    <select class="form-select" id="currentMajor" name="currentMajor">
+                                        <option value="">Select Major</option>
+                                        <option value="computer-science">Computer Science</option>
+                                        <option value="business-administration">Business Administration</option>
+                                        <option value="engineering">Engineering</option>
+                                        <option value="liberal-arts">Liberal Arts</option>
+                                        <option value="sciences">Sciences</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Account Security -->
+                    <div class="section-header mb-3 mt-4">
+                        <h5 class="text-primary">Account Security</h5>
+                        <hr>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password <span class="text-danger">*</span></label>
+                                <input type="password" class="form-control" id="password" name="password" required>
+                                <div class="form-text">
+                                    Password must be at least 8 characters with uppercase, lowercase, number, and special character.
+                                </div>
+                                <div class="invalid-feedback">
+                                    Please provide a strong password.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="confirmPassword" class="form-label">Confirm Password <span class="text-danger">*</span></label>
+                                <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" required>
+                                <div class="invalid-feedback">
+                                    Passwords do not match.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security Questions -->
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="securityQuestion" class="form-label">Security Question</label>
+                                <select class="form-select" id="securityQuestion" name="securityQuestion">
+                                    <option value="">Select a question</option>
+                                    <option value="pet-name">What was the name of your first pet?</option>
+                                    <option value="mother-maiden">What is your mother's maiden name?</option>
+                                    <option value="birth-city">In what city were you born?</option>
+                                    <option value="school-name">What was the name of your elementary school?</option>
+                                    <option value="best-friend">What was the name of your childhood best friend?</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="securityAnswer" class="form-label">Answer</label>
+                                <input type="text" class="form-control" id="securityAnswer" name="securityAnswer">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Terms and Conditions -->
+                    <div class="mb-4">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="agreeTerms" name="agreeTerms" required>
+                            <label class="form-check-label" for="agreeTerms">
+                                I agree to the <a href="/Terms" target="_blank">Terms and Conditions</a> and <a href="/Privacy" target="_blank">Privacy Policy</a> <span class="text-danger">*</span>
+                            </label>
+                            <div class="invalid-feedback">
+                                You must agree to the terms and conditions.
+                            </div>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="emailUpdates" name="emailUpdates">
+                            <label class="form-check-label" for="emailUpdates">
+                                I would like to receive email updates about college events and announcements
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="d-grid mb-3">
+                        <button class="btn btn-primary btn-lg" type="submit">
+                            <i class="fas fa-user-plus me-2"></i>Create Account
+                        </button>
+                    </div>
+
+                    <div class="text-center">
+                        <p class="mb-0">Already have an account? <a href="/Account/Login" class="text-decoration-none">Sign in here</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Right Side - Information -->
+        <div class="col-lg-6 bg-primary text-white d-flex align-items-center">
+            <div class="w-100 px-5 py-5">
+                <h3 class="mb-4">Why Choose ITM College?</h3>
+
+                <div class="mb-4">
+                    <div class="d-flex align-items-start mb-3">
+                        <i class="fas fa-graduation-cap fa-2x me-3"></i>
+                        <div>
+                            <h5>Excellence in Education</h5>
+                            <p class="mb-0">Top-ranked programs with industry-experienced faculty and cutting-edge curriculum.</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-start mb-3">
+                        <i class="fas fa-users fa-2x me-3"></i>
+                        <div>
+                            <h5>Small Class Sizes</h5>
+                            <p class="mb-0">Personalized attention with an average student-to-faculty ratio of 15:1.</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-start mb-3">
+                        <i class="fas fa-briefcase fa-2x me-3"></i>
+                        <div>
+                            <h5>Career Success</h5>
+                            <p class="mb-0">95% job placement rate within 6 months of graduation.</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-start mb-3">
+                        <i class="fas fa-globe fa-2x me-3"></i>
+                        <div>
+                            <h5>Global Opportunities</h5>
+                            <p class="mb-0">Study abroad programs and international partnerships.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-5">
+                    <h4>Next Steps After Registration:</h4>
+                    <ol class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-check me-2"></i>Complete your application</li>
+                        <li class="mb-2"><i class="fas fa-check me-2"></i>Submit required documents</li>
+                        <li class="mb-2"><i class="fas fa-check me-2"></i>Schedule an interview</li>
+                        <li class="mb-2"><i class="fas fa-check me-2"></i>Receive admission decision</li>
+                        <li class="mb-2"><i class="fas fa-check me-2"></i>Begin your academic journey</li>
+                    </ol>
+                </div>
+
+                <div class="mt-5">
+                    <h5>Need Help?</h5>
+                    <p class="mb-2"><i class="fas fa-phone me-2"></i>Admissions Office: (555) 123-ADMIT</p>
+                    <p class="mb-2"><i class="fas fa-envelope me-2"></i>admissions@itmcollege.edu</p>
+                    <p class="mb-0"><i class="fas fa-clock me-2"></i>Monday - Friday, 8:00 AM - 6:00 PM</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Account type toggle
+        document.querySelectorAll('input[name="accountType"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const prospectiveFields = document.getElementById('prospectiveFields');
+                const currentStudentFields = document.getElementById('currentStudentFields');
+                const studentIdField = document.getElementById('studentId');
+
+                if (this.value === 'current') {
+                    prospectiveFields.style.display = 'none';
+                    currentStudentFields.style.display = 'block';
+                    studentIdField.required = true;
+                } else {
+                    prospectiveFields.style.display = 'block';
+                    currentStudentFields.style.display = 'none';
+                    studentIdField.required = false;
+                }
+            });
+        });
+
+        // Form validation
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (this.checkValidity() && validatePasswords() && validateAge()) {
+                submitRegistration();
+            } else {
+                this.classList.add('was-validated');
+            }
+        });
+
+        function validatePasswords() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const confirmField = document.getElementById('confirmPassword');
+
+            // Password strength validation
+            const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@@$$!%*?&])[A-Za-z\d@@$$!%*?&]{8,}$/;
+
+            if (!passwordRegex.test(password)) {
+                document.getElementById('password').setCustomValidity('Password must meet requirements');
+                return false;
+            }
+
+            if (password !== confirmPassword) {
+                confirmField.setCustomValidity('Passwords do not match');
+                return false;
+            }
+
+            document.getElementById('password').setCustomValidity('');
+            confirmField.setCustomValidity('');
+            return true;
+        }
+
+        function validateAge() {
+            const birthDate = new Date(document.getElementById('dateOfBirth').value);
+            const today = new Date();
+            const age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+
+            if (age < 16) {
+                alert('You must be at least 16 years old to register.');
+                return false;
+            }
+
+            return true;
+        }
+
+        function submitRegistration() {
+            const formData = new FormData(document.getElementById('registerForm'));
+
+            fetch('/Account/Register', {
+                method: 'POST',
+                body: formData
+            }).then(response => {
+                if (response.ok) {
+                    return response.json();
+                }
+                throw new Error('Registration failed');
+            }).then(data => {
+                alert('Account created successfully! Please check your email to verify your account.');
+                window.location.href = '/Account/Login';
+            }).catch(error => {
+                console.error('Error:', error);
+                alert('Registration failed. Please check your information and try again.');
+            });
+        }
+
+        // Real-time email validation
+        document.getElementById('email').addEventListener('blur', function() {
+            const email = this.value;
+            if (email) {
+                fetch('/Account/CheckEmailAvailability', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email: email })
+                }).then(response => response.json())
+                .then(data => {
+                    if (!data.available) {
+                        this.setCustomValidity('This email is already registered');
+                        this.classList.add('is-invalid');
+                    } else {
+                        this.setCustomValidity('');
+                        this.classList.remove('is-invalid');
+                    }
+                });
+            }
+        });
+
+        // Student ID validation for current students
+        document.getElementById('studentId').addEventListener('blur', function() {
+            const studentId = this.value;
+            const accountType = document.querySelector('input[name="accountType"]:checked').value;
+
+            if (accountType === 'current' && studentId) {
+                fetch('/Account/ValidateStudentId', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ studentId: studentId })
+                }).then(response => response.json())
+                .then(data => {
+                    if (!data.valid) {
+                        this.setCustomValidity('Invalid student ID');
+                        this.classList.add('is-invalid');
+                    } else {
+                        this.setCustomValidity('');
+                        this.classList.remove('is-invalid');
+                    }
+                });
+            }
+        });
+
+        // Password strength indicator
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            const strengthIndicator = document.createElement('div');
+            strengthIndicator.className = 'password-strength mt-1';
+
+            // Remove existing indicator
+            const existing = this.parentNode.querySelector('.password-strength');
+            if (existing) {
+                existing.remove();
+            }
+
+            if (password.length > 0) {
+                let strength = 0;
+                const checks = [
+                    /.{8,}/, // length
+                    /[a-z]/, // lowercase
+                    /[A-Z]/, // uppercase
+                    /\d/,    // digit
+                    /[@@$$!%*?&]/ // special
+                ];
+
+                checks.forEach(check => {
+                    if (check.test(password)) strength++;
+                });
+
+                const strengthText = ['Very Weak', 'Weak', 'Fair', 'Good', 'Strong'][strength];
+                const strengthColor = ['danger', 'danger', 'warning', 'info', 'success'][strength];
+
+                strengthIndicator.innerHTML = `
+                    <small class="text-${strengthColor}">
+                        Password Strength: ${strengthText}
+                    </small>
+                `;
+
+                this.parentNode.appendChild(strengthIndicator);
+            }
+        });
+    </script>
+}
+
+@section Styles {
+    <style>
+        .min-vh-100 {
+            min-height: 100vh;
+        }
+
+        .section-header h5 {
+            color: #0d6efd;
+            font-weight: 600;
+        }
+
+        .bg-primary {
+            background: linear-gradient(135deg, #0d6efd 0%, #0056b3 100%) !important;
+        }
+
+        .form-check-input:checked {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+        }
+
+        .was-validated .form-control:invalid {
+            border-color: #dc3545;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23dc3545'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath d='m5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23dc3545' stroke='none'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right calc(0.375em + 0.1875rem) center;
+            background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+        }
+
+        .was-validated .form-control:valid {
+            border-color: #198754;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%23198754' d='m2.3 6.73.65-.65L5.99 3.04c.19-.19.19-.51 0-.7s-.51-.19-.7 0L2.95 4.68l-.65-.65c-.19-.19-.51-.19-.7 0s-.19.51 0 .7l1.35 1.35c.19.19.51.19.7 0z'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right calc(0.375em + 0.1875rem) center;
+            background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+        }
+    </style>
+}

@@ -1,0 +1,506 @@
+@model ITMCollegeWebsite.ViewModels.PaymentCheckoutViewModel
+
+@{
+    ViewData["Title"] = "Payment Checkout";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Progress Steps -->
+            <div class="checkout-progress mb-4">
+                <div class="progress-container">
+                    <div class="progress-step completed">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Subject Selection</div>
+                    </div>
+                    <div class="progress-line completed"></div>
+                    <div class="progress-step active">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Payment</div>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Confirmation</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <!-- Payment Form -->
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Payment Information</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="paymentForm" asp-action="ProcessPayment" method="post">
+                                <input asp-for="AdmissionId" type="hidden" />
+                                
+                                <!-- Payment Method Selection -->
+                                <div class="payment-methods mb-4">
+                                    <h6 class="mb-3">Select Payment Method</h6>
+                                    
+                                    <div class="payment-option">
+                                        <input type="radio" class="btn-check" name="PaymentMethod" id="paypal" value="PayPal" checked>
+                                        <label class="btn btn-outline-primary payment-method-btn" for="paypal">
+                                            <div class="d-flex align-items-center">
+                                                <i class="fab fa-paypal fa-2x text-primary me-3"></i>
+                                                <div>
+                                                    <div class="fw-bold">PayPal</div>
+                                                    <small class="text-muted">Pay securely with PayPal</small>
+                                                </div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="payment-option">
+                                        <input type="radio" class="btn-check" name="PaymentMethod" id="creditcard" value="CreditCard">
+                                        <label class="btn btn-outline-primary payment-method-btn" for="creditcard">
+                                            <div class="d-flex align-items-center">
+                                                <i class="fas fa-credit-card fa-2x text-success me-3"></i>
+                                                <div>
+                                                    <div class="fw-bold">Credit/Debit Card</div>
+                                                    <small class="text-muted">Visa, MasterCard, American Express</small>
+                                                </div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="payment-option">
+                                        <input type="radio" class="btn-check" name="PaymentMethod" id="banktransfer" value="BankTransfer">
+                                        <label class="btn btn-outline-primary payment-method-btn" for="banktransfer">
+                                            <div class="d-flex align-items-center">
+                                                <i class="fas fa-university fa-2x text-info me-3"></i>
+                                                <div>
+                                                    <div class="fw-bold">Bank Transfer</div>
+                                                    <small class="text-muted">Direct bank transfer</small>
+                                                </div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <!-- Credit Card Form (Hidden by default) -->
+                                <div id="creditCardForm" class="payment-form" style="display: none;">
+                                    <h6 class="mb-3">Card Information</h6>
+                                    <div class="row">
+                                        <div class="col-12 mb-3">
+                                            <label class="form-label">Card Number</label>
+                                            <input type="text" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Expiry Date</label>
+                                            <input type="text" class="form-control" placeholder="MM/YY" maxlength="5">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">CVV</label>
+                                            <input type="text" class="form-control" placeholder="123" maxlength="3">
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Cardholder Name</label>
+                                        <input type="text" class="form-control" placeholder="John Doe">
+                                    </div>
+                                </div>
+                                
+                                <!-- Bank Transfer Info (Hidden by default) -->
+                                <div id="bankTransferForm" class="payment-form" style="display: none;">
+                                    <div class="alert alert-info">
+                                        <h6><i class="fas fa-info-circle me-2"></i>Bank Transfer Instructions</h6>
+                                        <p class="mb-2"><strong>Bank Name:</strong> ITM College Bank</p>
+                                        <p class="mb-2"><strong>Account Number:</strong> 1234567890</p>
+                                        <p class="mb-2"><strong>IFSC Code:</strong> ITMB0001234</p>
+                                        <p class="mb-0"><strong>Reference:</strong> @Model.StudentId</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Billing Information -->
+                                <div class="billing-info">
+                                    <h6 class="mb-3">Billing Information</h6>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label asp-for="BillingFirstName" class="form-label"></label>
+                                            <input asp-for="BillingFirstName" class="form-control" />
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label asp-for="BillingLastName" class="form-label"></label>
+                                            <input asp-for="BillingLastName" class="form-control" />
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label asp-for="BillingEmail" class="form-label"></label>
+                                            <input asp-for="BillingEmail" type="email" class="form-control" />
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label asp-for="BillingPhone" class="form-label"></label>
+                                            <input asp-for="BillingPhone" class="form-control" />
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label asp-for="BillingAddress" class="form-label"></label>
+                                        <textarea asp-for="BillingAddress" class="form-control" rows="3"></textarea>
+                                    </div>
+                                </div>
+                                
+                                <!-- Terms and Conditions -->
+                                <div class="terms-section mb-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                                        <label class="form-check-label" for="agreeTerms">
+                                            I agree to the <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#termsModal">Terms and Conditions</a> 
+                                            and <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#privacyModal">Privacy Policy</a>
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="confirmPayment" required>
+                                        <label class="form-check-label" for="confirmPayment">
+                                            I confirm that the payment information is correct and authorize the payment
+                                        </label>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Order Summary -->
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h6 class="mb-0">Order Summary</h6>
+                        </div>
+                        <div class="card-body">
+                            <!-- Student Info -->
+                            <div class="student-info mb-3">
+                                <h6>Student Information</h6>
+                                <p class="mb-1"><strong>Name:</strong> @Model.StudentName</p>
+                                <p class="mb-1"><strong>Student ID:</strong> @Model.StudentId</p>
+                                <p class="mb-0"><strong>Course:</strong> @Model.CourseName</p>
+                            </div>
+                            
+                            <hr>
+                            
+                            <!-- Fee Breakdown -->
+                            <div class="fee-breakdown">
+                                <h6>Fee Breakdown</h6>
+                                
+                                <div class="fee-item">
+                                    <div class="d-flex justify-content-between">
+                                        <span>Tuition Fee</span>
+                                        <span>$@Model.TuitionFee.ToString("N2")</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="fee-item">
+                                    <div class="d-flex justify-content-between">
+                                        <span>Library Fee</span>
+                                        <span>$@Model.LibraryFee.ToString("N2")</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="fee-item">
+                                    <div class="d-flex justify-content-between">
+                                        <span>Lab Fee</span>
+                                        <span>$@Model.LabFee.ToString("N2")</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="fee-item">
+                                    <div class="d-flex justify-content-between">
+                                        <span>Sports Fee</span>
+                                        <span>$@Model.SportsFee.ToString("N2")</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="fee-item">
+                                    <div class="d-flex justify-content-between">
+                                        <span>Other Fees</span>
+                                        <span>$@Model.OtherFees.ToString("N2")</span>
+                                    </div>
+                                </div>
+                                
+                                <hr>
+                                
+                                <div class="fee-item total">
+                                    <div class="d-flex justify-content-between">
+                                        <strong>Total Amount</strong>
+                                        <strong class="text-primary">$@Model.TotalAmount.ToString("N2")</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <hr>
+                            
+                            <!-- Payment Button -->
+                            <div class="payment-actions">
+                                <button type="submit" form="paymentForm" class="btn btn-primary w-100 btn-lg" id="payButton">
+                                    <i class="fas fa-lock me-2"></i>
+                                    Secure Payment - $@Model.TotalAmount.ToString("N2")
+                                </button>
+                                
+                                <div class="text-center mt-3">
+                                    <small class="text-muted">
+                                        <i class="fas fa-shield-alt me-1"></i>
+                                        Your payment is secured with 256-bit SSL encryption
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Support Card -->
+                    <div class="card mt-3">
+                        <div class="card-body text-center">
+                            <h6>Need Help?</h6>
+                            <p class="text-muted mb-3">Contact our support team for assistance</p>
+                            <div class="support-contacts">
+                                <div class="mb-2">
+                                    <i class="fas fa-phone text-primary me-2"></i>
+                                    <span>+1 (555) 123-4567</span>
+                                </div>
+                                <div class="mb-2">
+                                    <i class="fas fa-envelope text-primary me-2"></i>
+                                    <span>payment@itmcollege.edu</span>
+                                </div>
+                                <div>
+                                    <i class="fas fa-clock text-primary me-2"></i>
+                                    <span>24/7 Support</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Terms Modal -->
+<div class="modal fade" id="termsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Terms and Conditions</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>By proceeding with this payment, you agree to the following terms and conditions:</p>
+                <ul>
+                    <li>All fees are non-refundable once the semester begins</li>
+                    <li>Payment must be completed within 30 days of admission confirmation</li>
+                    <li>Late payment may result in additional charges</li>
+                    <li>The college reserves the right to modify fee structure with prior notice</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .checkout-progress {
+        margin: 2rem 0;
+    }
+    
+    .progress-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 2rem;
+    }
+    
+    .progress-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        z-index: 1;
+    }
+    
+    .step-number {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #e9ecef;
+        color: #6c757d;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+    }
+    
+    .progress-step.completed .step-number {
+        background: #28a745;
+        color: white;
+    }
+    
+    .progress-step.active .step-number {
+        background: #007bff;
+        color: white;
+    }
+    
+    .progress-line {
+        width: 100px;
+        height: 2px;
+        background: #e9ecef;
+        margin: 0 1rem;
+    }
+    
+    .progress-line.completed {
+        background: #28a745;
+    }
+    
+    .step-label {
+        font-size: 0.875rem;
+        color: #6c757d;
+        text-align: center;
+    }
+    
+    .progress-step.completed .step-label,
+    .progress-step.active .step-label {
+        color: #495057;
+        font-weight: 500;
+    }
+    
+    .payment-option {
+        margin-bottom: 1rem;
+    }
+    
+    .payment-method-btn {
+        width: 100%;
+        padding: 1rem;
+        text-align: left;
+        border: 2px solid #dee2e6;
+        background: white;
+    }
+    
+    .payment-method-btn:hover {
+        border-color: #007bff;
+    }
+    
+    .btn-check:checked + .payment-method-btn {
+        border-color: #007bff;
+        background: #e7f3ff;
+    }
+    
+    .payment-form {
+        background: #f8f9fa;
+        padding: 1.5rem;
+        border-radius: 0.5rem;
+        margin: 1rem 0;
+    }
+    
+    .fee-item {
+        padding: 0.5rem 0;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .fee-item:last-child {
+        border-bottom: none;
+    }
+    
+    .fee-item.total {
+        padding-top: 1rem;
+        font-size: 1.1rem;
+    }
+    
+    .student-info p {
+        margin-bottom: 0.25rem;
+    }
+    
+    .support-contacts {
+        font-size: 0.9rem;
+    }
+    
+    @@media (max-width: 768px) {
+        .progress-container {
+            flex-direction: column;
+        }
+        
+        .progress-line {
+            width: 2px;
+            height: 50px;
+            margin: 0.5rem 0;
+        }
+        
+        .payment-method-btn {
+            padding: 0.75rem;
+        }
+    }
+</style>
+
+<script>
+    // Payment method selection
+    document.querySelectorAll('input[name="PaymentMethod"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+            // Hide all payment forms
+            document.querySelectorAll('.payment-form').forEach(form => {
+                form.style.display = 'none';
+            });
+            
+            // Show selected payment form
+            if (this.value === 'CreditCard') {
+                document.getElementById('creditCardForm').style.display = 'block';
+            } else if (this.value === 'BankTransfer') {
+                document.getElementById('bankTransferForm').style.display = 'block';
+            }
+        });
+    });
+    
+    // Form submission
+    document.getElementById('paymentForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const paymentMethod = document.querySelector('input[name="PaymentMethod"]:checked').value;
+        const agreeTerms = document.getElementById('agreeTerms').checked;
+        const confirmPayment = document.getElementById('confirmPayment').checked;
+        
+        if (!agreeTerms || !confirmPayment) {
+            alert('Please agree to terms and confirm payment details');
+            return;
+        }
+        
+        // Show loading state
+        const payButton = document.getElementById('payButton');
+        payButton.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Processing...';
+        payButton.disabled = true;
+        
+        // Simulate payment processing
+        setTimeout(() => {
+            if (paymentMethod === 'PayPal') {
+                // Redirect to PayPal
+                window.location.href = '@Url.Action("PayPalCheckout", "Payment", new { id = Model.AdmissionId })';
+            } else {
+                // Process other payment methods
+                this.submit();
+            }
+        }, 2000);
+    });
+    
+    // Card number formatting
+    const cardNumberInput = document.querySelector('input[placeholder="1234 5678 9012 3456"]');
+    if (cardNumberInput) {
+        cardNumberInput.addEventListener('input', function() {
+            let value = this.value.replace(/\s/g, '').replace(/\D/g, '');
+            value = value.replace(/(\d{4})(?=\d)/g, '$1 ');
+            this.value = value;
+        });
+    }
+    
+    // Expiry date formatting
+    const expiryInput = document.querySelector('input[placeholder="MM/YY"]');
+    if (expiryInput) {
+        expiryInput.addEventListener('input', function() {
+            let value = this.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+            this.value = value;
+        });
+    }
+</script>

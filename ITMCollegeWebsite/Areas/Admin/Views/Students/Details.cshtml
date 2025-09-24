@@ -1,0 +1,497 @@
+@{
+    ViewData["Title"] = "Student Details";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-user-graduate text-primary me-2"></i>Student Details</h2>
+                <div class="d-flex gap-2">
+                    <a href="/Admin/Students/Index" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left me-1"></i>Back to Students
+                    </a>
+                    <a href="/Admin/Students/Edit/@ViewBag.Student?.Id" class="btn btn-primary">
+                        <i class="fas fa-edit me-1"></i>Edit Student
+                    </a>
+                    <div class="dropdown">
+                        <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0)" onclick="printProfile()">
+                                <i class="fas fa-print me-1"></i>Print Profile
+                            </a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)" onclick="exportData()">
+                                <i class="fas fa-download me-1"></i>Export Data
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="javascript:void(0)" onclick="deactivateStudent()">
+                                <i class="fas fa-user-slash me-1"></i>Deactivate Student
+                            </a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Student Profile -->
+        <div class="col-lg-4">
+            <div class="card mb-4">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <img src="/images/default-avatar.png" alt="Student Photo" class="rounded-circle img-fluid" style="width: 120px; height: 120px; object-fit: cover;">
+                    </div>
+                    <h4 class="mb-1">@ViewBag.Student?.FirstName @ViewBag.Student?.LastName</h4>
+                    <p class="text-muted mb-2">@ViewBag.Admission?.StudentId</p>
+                    <div class="d-flex justify-content-center gap-2 mb-3">
+                        <span class="badge bg-success">Active</span>
+                        <span class="badge bg-primary">Full-time</span>
+                        <span class="badge bg-info">Senior</span>
+                    </div>
+                    <div class="row text-center">
+                        <div class="col-4">
+                            <div class="fw-bold">3.85</div>
+                            <small class="text-muted">GPA</small>
+                        </div>
+                        <div class="col-4">
+                            <div class="fw-bold">128</div>
+                            <small class="text-muted">Credits</small>
+                        </div>
+                        <div class="col-4">
+                            <div class="fw-bold">92%</div>
+                            <small class="text-muted">Attendance</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0">Quick Actions</h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-primary" onclick="sendMessage()">
+                            <i class="fas fa-envelope me-1"></i>Send Message
+                        </button>
+                        <button class="btn btn-outline-success" onclick="viewGrades()">
+                            <i class="fas fa-chart-line me-1"></i>View Grades
+                        </button>
+                        <button class="btn btn-outline-info" onclick="viewAttendance()">
+                            <i class="fas fa-calendar-check me-1"></i>View Attendance
+                        </button>
+                        <button class="btn btn-outline-warning" onclick="viewFinancials()">
+                            <i class="fas fa-dollar-sign me-1"></i>Financial Records
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Emergency Contact -->
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0">Emergency Contact</h6>
+                </div>
+                <div class="card-body">
+                    <div class="mb-2">
+                        <strong>@ViewBag.EmergencyContactName</strong>
+                        <br>
+                        <small class="text-muted">@ViewBag.EmergencyRelationship</small>
+                    </div>
+                    <div class="mb-2">
+                        <i class="fas fa-phone text-muted me-1"></i>
+                        <span>@ViewBag.EmergencyPhone</span>
+                    </div>
+                    <div>
+                        <i class="fas fa-envelope text-muted me-1"></i>
+                        <span>@ViewBag.EmergencyEmail</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-lg-8">
+            <!-- Tabs -->
+            <ul class="nav nav-tabs" id="studentTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="personal-tab" data-bs-toggle="tab" data-bs-target="#personal" type="button">
+                        <i class="fas fa-user me-1"></i>Personal Info
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="academic-tab" data-bs-toggle="tab" data-bs-target="#academic" type="button">
+                        <i class="fas fa-graduation-cap me-1"></i>Academic
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="enrollment-tab" data-bs-toggle="tab" data-bs-target="#enrollment" type="button">
+                        <i class="fas fa-book me-1"></i>Enrollments
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="financial-tab" data-bs-toggle="tab" data-bs-target="#financial" type="button">
+                        <i class="fas fa-dollar-sign me-1"></i>Financial
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="notes-tab" data-bs-toggle="tab" data-bs-target="#notes" type="button">
+                        <i class="fas fa-sticky-note me-1"></i>Notes
+                    </button>
+                </li>
+            </ul>
+
+            <!-- Tab Content -->
+            <div class="tab-content" id="studentTabContent">
+                <!-- Personal Information -->
+                <div class="tab-pane fade show active" id="personal" role="tabpanel">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6 class="text-primary mb-3">Basic Information</h6>
+                                    <div class="row mb-2">
+                                        <div class="col-4"><strong>Full Name:</strong></div>
+                                        <div class="col-8">@ViewBag.FullName</div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-4"><strong>Email:</strong></div>
+                                        <div class="col-8">@ViewBag.Email</div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-4"><strong>Phone:</strong></div>
+                                        <div class="col-8">@ViewBag.Phone</div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-4"><strong>Date of Birth:</strong></div>
+                                        <div class="col-8">@ViewBag.DateOfBirth</div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-4"><strong>Gender:</strong></div>
+                                        <div class="col-8">@ViewBag.Gender</div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-4"><strong>Nationality:</strong></div>
+                                        <div class="col-8">@ViewBag.Nationality</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6 class="text-primary mb-3">Address Information</h6>
+                                    <div class="row mb-2">
+                                        <div class="col-4"><strong>Street:</strong></div>
+                                        <div class="col-8">@ViewBag.StreetAddress</div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-4"><strong>City:</strong></div>
+                                        <div class="col-8">@ViewBag.City</div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-4"><strong>State:</strong></div>
+                                        <div class="col-8">@ViewBag.State</div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-4"><strong>ZIP Code:</strong></div>
+                                        <div class="col-8">@ViewBag.ZipCode</div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-4"><strong>Country:</strong></div>
+                                        <div class="col-8">@ViewBag.Country</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Academic Information -->
+                <div class="tab-pane fade" id="academic" role="tabpanel">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6 class="text-primary mb-3">Academic Details</h6>
+                                    <div class="row mb-2">
+                                        <div class="col-4"><strong>Student ID:</strong></div>
+                                        <div class="col-8">@ViewBag.Admission?.StudentId</div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-4"><strong>Program:</strong></div>
+                                        <div class="col-8">@ViewBag.Program</div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-4"><strong>Department:</strong></div>
+                                        <div class="col-8">@ViewBag.Department</div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-4"><strong>Academic Year:</strong></div>
+                                        <div class="col-8">@ViewBag.AcademicYear</div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-4"><strong>Enrollment Status:</strong></div>
+                                        <div class="col-8"><span class="badge bg-success">@ViewBag.EnrollmentStatus</span></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6 class="text-primary mb-3">Academic Performance</h6>
+                                    <div class="row mb-2">
+                                        <div class="col-4"><strong>Current GPA:</strong></div>
+                                        <div class="col-8"><span class="badge bg-success fs-6">@ViewBag.GPA</span></div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-4"><strong>Total Credits:</strong></div>
+                                        <div class="col-8">@ViewBag.TotalCredits / 130 required</div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-4"><strong>Admission Date:</strong></div>
+                                        <div class="col-8">@ViewBag.AdmissionDate</div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-4"><strong>Expected Graduation:</strong></div>
+                                        <div class="col-8">@ViewBag.ExpectedGraduation</div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-4"><strong>Advisor:</strong></div>
+                                        <div class="col-8">@ViewBag.Advisor</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Current Enrollments -->
+                <div class="tab-pane fade" id="enrollment" role="tabpanel">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h6 class="mb-0">Current Semester Enrollments</h6>
+                            <span class="badge bg-primary">Fall 2024</span>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Course Code</th>
+                                            <th>Course Name</th>
+                                            <th>Credits</th>
+                                            <th>Grade</th>
+                                            <th>Attendance</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>CS-401</td>
+                                            <td>Advanced Software Engineering</td>
+                                            <td>3</td>
+                                            <td><span class="badge bg-success">A</span></td>
+                                            <td>95%</td>
+                                            <td><span class="badge bg-success">Active</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>CS-420</td>
+                                            <td>Machine Learning</td>
+                                            <td>4</td>
+                                            <td><span class="badge bg-primary">A-</span></td>
+                                            <td>92%</td>
+                                            <td><span class="badge bg-success">Active</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>CS-450</td>
+                                            <td>Database Systems</td>
+                                            <td>3</td>
+                                            <td><span class="badge bg-success">A+</span></td>
+                                            <td>98%</td>
+                                            <td><span class="badge bg-success">Active</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>CS-499</td>
+                                            <td>Senior Capstone Project</td>
+                                            <td>4</td>
+                                            <td><span class="badge bg-warning">In Progress</span></td>
+                                            <td>100%</td>
+                                            <td><span class="badge bg-success">Active</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Financial Information -->
+                <div class="tab-pane fade" id="financial" role="tabpanel">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6 class="text-primary mb-3">Financial Summary</h6>
+                                    <div class="row mb-2">
+                                        <div class="col-6"><strong>Total Charges:</strong></div>
+                                        <div class="col-6">$18,500.00</div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-6"><strong>Total Payments:</strong></div>
+                                        <div class="col-6 text-success">$15,650.00</div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-6"><strong>Outstanding Balance:</strong></div>
+                                        <div class="col-6 text-warning">$2,850.00</div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-6"><strong>Financial Aid:</strong></div>
+                                        <div class="col-6 text-info">$12,000.00</div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-6"><strong>Payment Plan:</strong></div>
+                                        <div class="col-6"><span class="badge bg-success">Active</span></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6 class="text-primary mb-3">Recent Transactions</h6>
+                                    <div class="transaction-item mb-2">
+                                        <div class="d-flex justify-content-between">
+                                            <span>Tuition Payment</span>
+                                            <span class="text-success">+$2,400.00</span>
+                                        </div>
+                                        <small class="text-muted">Dec 15, 2024</small>
+                                    </div>
+                                    <div class="transaction-item mb-2">
+                                        <div class="d-flex justify-content-between">
+                                            <span>Lab Fee</span>
+                                            <span class="text-danger">-$450.00</span>
+                                        </div>
+                                        <small class="text-muted">Dec 10, 2024</small>
+                                    </div>
+                                    <div class="transaction-item mb-2">
+                                        <div class="d-flex justify-content-between">
+                                            <span>Financial Aid</span>
+                                            <span class="text-success">+$3,000.00</span>
+                                        </div>
+                                        <small class="text-muted">Dec 1, 2024</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Administrative Notes -->
+                <div class="tab-pane fade" id="notes" role="tabpanel">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h6 class="mb-0">Administrative Notes</h6>
+                            <button class="btn btn-primary btn-sm" onclick="addNote()">
+                                <i class="fas fa-plus me-1"></i>Add Note
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="note-item mb-3">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h6 class="mb-0">Academic Performance Review</h6>
+                                    <small class="text-muted">Dec 10, 2024</small>
+                                </div>
+                                <p class="mb-1">Student is performing exceptionally well in all courses. Recommended for Dean's List recognition.</p>
+                                <small class="text-muted">By: Dr. Michael Johnson, Academic Advisor</small>
+                            </div>
+                            <hr>
+                            <div class="note-item mb-3">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h6 class="mb-0">Payment Plan Setup</h6>
+                                    <small class="text-muted">Nov 25, 2024</small>
+                                </div>
+                                <p class="mb-1">Monthly payment plan established for remaining balance. Student is current on all payments.</p>
+                                <small class="text-muted">By: Financial Aid Office</small>
+                            </div>
+                            <hr>
+                            <div class="note-item mb-3">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h6 class="mb-0">Internship Opportunity</h6>
+                                    <small class="text-muted">Oct 15, 2024</small>
+                                </div>
+                                <p class="mb-1">Referred for summer internship at TechCorp. Student interview scheduled for next week.</p>
+                                <small class="text-muted">By: Career Services</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function printProfile() {
+            window.print();
+        }
+
+        function exportData() {
+            try {
+                const studentId = '@ViewBag.Student?.Id';
+                window.location.href = `/Admin/Students/Export/${studentId}`;
+            } catch (error) {
+                alert('Error exporting student data');
+            }
+        }
+
+        function deactivateStudent() {
+            if (confirm('Are you sure you want to deactivate this student?')) {
+                const studentId = '@ViewBag.Student?.Id';
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = '/Admin/Students/Deactivate';
+
+                const idInput = document.createElement('input');
+                idInput.type = 'hidden';
+                idInput.name = 'id';
+                idInput.value = studentId;
+                form.appendChild(idInput);
+
+                const token = document.querySelector('input[name="__RequestVerificationToken"]');
+                if (token) {
+                    const tokenInput = document.createElement('input');
+                    tokenInput.type = 'hidden';
+                    tokenInput.name = '__RequestVerificationToken';
+                    tokenInput.value = token.value;
+                    form.appendChild(tokenInput);
+                }
+
+                document.body.appendChild(form);
+                form.submit();
+            }
+        }
+
+        function sendMessage() {
+            const studentEmail = '@ViewBag.Student?.Email';
+            const studentName = '@ViewBag.Student?.FirstName @ViewBag.Student?.LastName';
+            window.location.href = `/Admin/Messages/Compose?to=${encodeURIComponent(studentEmail)}&subject=Student Message - ${encodeURIComponent(studentName)}`;
+        }
+
+        function viewGrades() {
+            const studentId = '@ViewBag.Student?.Id';
+            window.location.href = `/Admin/Students/Grades/${studentId}`;
+        }
+
+        function viewAttendance() {
+            const studentId = '@ViewBag.Student?.Id';
+            window.location.href = `/Admin/Students/Attendance/${studentId}`;
+        }
+
+        function viewFinancials() {
+            const studentId = '@ViewBag.Student?.Id';
+            window.location.href = `/Admin/Students/Financial/${studentId}`;
+        }
+
+        function addNote() {
+            const note = prompt('Enter administrative note:');
+            if (note) {
+                alert('Note added successfully.');
+            }
+        }
+    </script>
+}"}]

@@ -1,0 +1,377 @@
+@{
+    ViewData["Title"] = "Add New Course";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Add New Course</h2>
+                <a href="/Admin/Courses/Index" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-1"></i>Back to Courses
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Course Information</h5>
+                </div>
+                <div class="card-body">
+                    <form id="createCourseForm" method="post">
+                        <!-- Basic Information -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h6 class="text-primary mb-3">Basic Information</h6>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Course Code *</label>
+                                    <input type="text" class="form-control" name="courseCode" placeholder="e.g., CS101" required>
+                                    <small class="form-text text-muted">Unique identifier for the course</small>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Course Title *</label>
+                                    <input type="text" class="form-control" name="courseTitle" placeholder="e.g., Introduction to Computer Science" required>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label class="form-label">Course Description *</label>
+                                    <textarea class="form-control" name="description" rows="4" placeholder="Detailed description of the course content and objectives" required></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Academic Details -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h6 class="text-primary mb-3">Academic Details</h6>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Department *</label>
+                                    <select class="form-select" name="departmentId" required>
+                                        <option value="">Select Department</option>
+                                        <option value="1">Computer Science</option>
+                                        <option value="2">Business Administration</option>
+                                        <option value="3">Engineering</option>
+                                        <option value="4">Liberal Arts</option>
+                                        <option value="5">Sciences</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Course Level *</label>
+                                    <select class="form-select" name="courseLevel" required>
+                                        <option value="">Select Level</option>
+                                        <option value="undergraduate">Undergraduate</option>
+                                        <option value="graduate">Graduate</option>
+                                        <option value="doctoral">Doctoral</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label class="form-label">Credit Hours *</label>
+                                    <input type="number" class="form-control" name="creditHours" min="1" max="6" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label class="form-label">Duration (Weeks) *</label>
+                                    <input type="number" class="form-control" name="duration" min="1" max="52" value="16" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label class="form-label">Max Enrollment *</label>
+                                    <input type="number" class="form-control" name="maxEnrollment" min="1" max="500" value="30" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Schedule Information -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h6 class="text-primary mb-3">Schedule Information</h6>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Semester *</label>
+                                    <select class="form-select" name="semester" required>
+                                        <option value="">Select Semester</option>
+                                        <option value="fall">Fall</option>
+                                        <option value="spring">Spring</option>
+                                        <option value="summer">Summer</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Academic Year *</label>
+                                    <select class="form-select" name="academicYear" required>
+                                        <option value="">Select Year</option>
+                                        <option value="2024">2024</option>
+                                        <option value="2025">2025</option>
+                                        <option value="2026">2026</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Start Date *</label>
+                                    <input type="date" class="form-control" name="startDate" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">End Date *</label>
+                                    <input type="date" class="form-control" name="endDate" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Class Schedule -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h6 class="text-primary mb-3">Class Schedule</h6>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label class="form-label">Days of Week *</label>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="days" value="monday" id="monday">
+                                        <label class="form-check-label" for="monday">Monday</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="days" value="tuesday" id="tuesday">
+                                        <label class="form-check-label" for="tuesday">Tuesday</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="days" value="wednesday" id="wednesday">
+                                        <label class="form-check-label" for="wednesday">Wednesday</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="days" value="thursday" id="thursday">
+                                        <label class="form-check-label" for="thursday">Thursday</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="days" value="friday" id="friday">
+                                        <label class="form-check-label" for="friday">Friday</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label class="form-label">Start Time *</label>
+                                    <input type="time" class="form-control" name="startTime" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label class="form-label">End Time *</label>
+                                    <input type="time" class="form-control" name="endTime" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Classroom *</label>
+                                    <select class="form-select" name="classroom" required>
+                                        <option value="">Select Classroom</option>
+                                        <option value="room101">Room 101</option>
+                                        <option value="room102">Room 102</option>
+                                        <option value="lab1">Computer Lab 1</option>
+                                        <option value="lab2">Computer Lab 2</option>
+                                        <option value="auditorium">Main Auditorium</option>
+                                        <option value="online">Online</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Delivery Mode *</label>
+                                    <select class="form-select" name="deliveryMode" required>
+                                        <option value="">Select Mode</option>
+                                        <option value="in-person">In-Person</option>
+                                        <option value="online">Online</option>
+                                        <option value="hybrid">Hybrid</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Faculty Assignment -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h6 class="text-primary mb-3">Faculty Assignment</h6>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Primary Instructor *</label>
+                                    <select class="form-select" name="primaryInstructorId" required>
+                                        <option value="">Select Instructor</option>
+                                        <option value="1">Dr. John Smith - Computer Science</option>
+                                        <option value="2">Prof. Sarah Johnson - Business</option>
+                                        <option value="3">Dr. Michael Brown - Engineering</option>
+                                        <option value="4">Prof. Emily Davis - Liberal Arts</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Teaching Assistant</label>
+                                    <select class="form-select" name="teachingAssistantId">
+                                        <option value="">Select TA (Optional)</option>
+                                        <option value="1">Alice Wilson - Graduate Student</option>
+                                        <option value="2">Bob Martinez - Graduate Student</option>
+                                        <option value="3">Carol Lee - Graduate Student</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Prerequisites and Requirements -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h6 class="text-primary mb-3">Prerequisites and Requirements</h6>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Prerequisites</label>
+                                    <textarea class="form-control" name="prerequisites" rows="3" placeholder="List any prerequisite courses or requirements"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Required Materials</label>
+                                    <textarea class="form-control" name="requiredMaterials" rows="3" placeholder="List textbooks, software, or other required materials"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Course Status -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h6 class="text-primary mb-3">Course Status</h6>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Status *</label>
+                                    <select class="form-select" name="status" required>
+                                        <option value="active">Active</option>
+                                        <option value="inactive">Inactive</option>
+                                        <option value="draft">Draft</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Registration Open</label>
+                                    <select class="form-select" name="registrationOpen">
+                                        <option value="true">Yes</option>
+                                        <option value="false">No</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="d-flex justify-content-end">
+                                    <button type="button" class="btn btn-secondary me-2" onclick="window.history.back()">Cancel</button>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save me-1"></i>Add Course
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('createCourseForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Basic form validation
+            const requiredFields = this.querySelectorAll('[required]');
+            let isValid = true;
+
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    field.classList.remove('is-invalid');
+                }
+            });
+
+            // Check if at least one day is selected
+            const dayCheckboxes = this.querySelectorAll('input[name="days"]:checked');
+            if (dayCheckboxes.length === 0) {
+                alert('Please select at least one day of the week for the class schedule.');
+                isValid = false;
+            }
+
+            // Validate start and end dates
+            const startDate = new Date(this.querySelector('input[name="startDate"]').value);
+            const endDate = new Date(this.querySelector('input[name="endDate"]').value);
+            if (startDate >= endDate) {
+                alert('End date must be after start date.');
+                isValid = false;
+            }
+
+            // Validate start and end times
+            const startTime = this.querySelector('input[name="startTime"]').value;
+            const endTime = this.querySelector('input[name="endTime"]').value;
+            if (startTime >= endTime) {
+                alert('End time must be after start time.');
+                isValid = false;
+            }
+
+            if (isValid) {
+                // Simulate form submission
+                const submitBtn = this.querySelector('button[type="submit"]');
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Adding Course...';
+                submitBtn.disabled = true;
+
+                setTimeout(() => {
+                    alert('Course added successfully!');
+                    window.location.href = '/Admin/Courses/Index';
+                }, 2000);
+            } else {
+                alert('Please fill in all required fields and fix any validation errors.');
+            }
+        });
+
+        // Auto-calculate end date based on start date and duration
+        const startDateField = document.querySelector('input[name="startDate"]');
+        const durationField = document.querySelector('input[name="duration"]');
+        const endDateField = document.querySelector('input[name="endDate"]');
+
+        function calculateEndDate() {
+            const startDate = new Date(startDateField.value);
+            const duration = parseInt(durationField.value);
+
+            if (startDate && duration) {
+                const endDate = new Date(startDate);
+                endDate.setDate(endDate.getDate() + (duration * 7)); // duration in weeks
+                endDateField.value = endDate.toISOString().split('T')[0];
+            }
+        }
+
+        startDateField.addEventListener('change', calculateEndDate);
+        durationField.addEventListener('input', calculateEndDate);
+    </script>
+}

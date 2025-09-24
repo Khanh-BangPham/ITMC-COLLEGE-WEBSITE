@@ -1,0 +1,350 @@
+@model IEnumerable<ITMCollegeWebsite.Models.Department>
+
+@{
+    ViewData["Title"] = "Departments Management";
+}
+
+@Html.AntiForgeryToken()
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Departments Management</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <div class="btn-group me-2">
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="exportDepartments()">
+                <i class="fas fa-download me-1"></i>Export
+            </button>
+            <a href="/Admin/Departments/Create" class="btn btn-sm btn-primary">
+                <i class="fas fa-plus me-1"></i>Add Department
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Department Overview Cards -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <h6 class="card-title mb-0">Total Departments</h6>
+                        <h2 class="mb-0">@(Model?.Count() ?? 0)</h2>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-building fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <h6 class="card-title mb-0">Active Programs</h6>
+                        <h2 class="mb-0">@(Model?.Sum(d => d.Courses?.Count ?? 0) ?? 0)</h2>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-graduation-cap fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <h6 class="card-title mb-0">Total Faculty</h6>
+                        <h2 class="mb-0">@ViewBag.TotalFaculty</h2>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-users fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning text-white">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <h6 class="card-title mb-0">Total Students</h6>
+                        <h2 class="mb-0">@ViewBag.TotalStudents</h2>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-user-graduate fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Departments Grid -->
+<div class="row">
+    @if (Model != null && Model.Any())
+    {
+        @foreach(var department in Model)
+        {
+            <div class="col-lg-6 col-xl-4 mb-4">
+                <div class="card department-card h-100">
+                    <div class="card-header bg-primary text-white">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">
+                                <i class="fas fa-building me-2"></i>
+                                @department.Name
+                            </h5>
+                            <div class="dropdown">
+                                <button class="btn btn-sm btn-outline-light" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><a class="dropdown-item" href="/Admin/Departments/Details/@department.Id">
+                                        <i class="fas fa-eye me-2"></i>View Details
+                                    </a></li>
+                                    <li><a class="dropdown-item" href="/Admin/Departments/Edit/@department.Id">
+                                        <i class="fas fa-edit me-2"></i>Edit
+                                    </a></li>
+                                    <li><a class="dropdown-item" href="/Admin/Faculty?departmentId=@department.Id">
+                                        <i class="fas fa-users me-2"></i>View Faculty
+                                    </a></li>
+                                    <li><a class="dropdown-item" href="/Admin/Students?departmentId=@department.Id">
+                                        <i class="fas fa-user-graduate me-2"></i>View Students
+                                    </a></li>
+                                    <li><a class="dropdown-item" href="/Admin/Courses?departmentId=@department.Id">
+                                        <i class="fas fa-book me-2"></i>View Courses
+                                    </a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item text-danger" href="#" onclick="deleteDepartment('@department.Id', '@Html.Raw(Html.Encode(department.Name))')">
+                                        <i class="fas fa-trash me-2"></i>Delete
+                                    </a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="department-info mb-3">
+                            <div class="info-item">
+                                <strong>Code:</strong> @department.Code
+                            </div>
+                            <div class="info-item">
+                                <strong>Description:</strong> @(department.Description ?? "No description available")
+                            </div>
+                        </div>
+
+                        <div class="department-stats">
+                            <div class="row text-center">
+                                <div class="col-4">
+                                    <div class="stat-value text-primary">@(department.Faculties?.Count ?? 0)</div>
+                                    <div class="stat-label">Faculty</div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="stat-value text-success">
+                                        @{
+                                            var studentCounts = ViewBag.DepartmentStudentCounts as Dictionary<Guid, int>;
+                                            var studentCount = studentCounts?.ContainsKey(department.Id) == true ? studentCounts[department.Id] : 0;
+                                        }
+                                        @studentCount
+                                    </div>
+                                    <div class="stat-label">Students</div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="stat-value text-info">@(department.Courses?.Count ?? 0)</div>
+                                    <div class="stat-label">Programs</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="programs-list">
+                            <h6 class="mb-2">Programs Offered:</h6>
+                            <div class="d-flex flex-wrap gap-1">
+                                @if (department.Courses?.Any() == true)
+                                {
+                                    @foreach (var course in department.Courses.Take(3))
+                                    {
+                                        <span class="badge bg-primary">@course.Name</span>
+                                    }
+                                    @if (department.Courses.Count > 3)
+                                    {
+                                        <span class="badge bg-secondary">+@(department.Courses.Count - 3) more</span>
+                                    }
+                                }
+                                else
+                                {
+                                    <span class="text-muted">No programs available</span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="d-flex justify-content-between">
+                            <a href="/Admin/Faculty?departmentId=@department.Id" class="btn btn-sm btn-outline-primary">
+                                <i class="fas fa-users me-1"></i>Faculty
+                            </a>
+                            <a href="/Admin/Students?departmentId=@department.Id" class="btn btn-sm btn-outline-info">
+                                <i class="fas fa-graduation-cap me-1"></i>Students
+                            </a>
+                            <a href="/Admin/Departments/Edit/@department.Id" class="btn btn-sm btn-outline-success">
+                                <i class="fas fa-edit me-1"></i>Edit
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="col-12">
+            <div class="alert alert-info text-center">
+                <i class="fas fa-info-circle me-2"></i>
+                No departments found. <a href="/Admin/Departments/Create">Create the first department</a>.
+            </div>
+        </div>
+    }
+
+    <!-- Add Department Card -->
+    <div class="col-lg-6 col-xl-4 mb-4">
+        <div class="card department-card h-100 border-dashed">
+            <div class="card-body d-flex flex-column justify-content-center align-items-center text-center">
+                <i class="fas fa-plus fa-3x text-muted mb-3"></i>
+                <h5 class="text-muted">Add New Department</h5>
+                <p class="text-muted">Create a new academic department</p>
+                <a href="/Admin/Departments/Create" class="btn btn-primary">
+                    <i class="fas fa-plus me-2"></i>Create Department
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .department-card {
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .department-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .department-stats .stat-value {
+        font-size: 1.75rem;
+        font-weight: bold;
+    }
+
+    .department-stats .stat-label {
+        font-size: 0.8rem;
+        color: #6c757d;
+        text-transform: uppercase;
+    }
+
+    .info-item {
+        font-size: 0.9rem;
+        margin-bottom: 8px;
+    }
+
+    .programs-list .badge {
+        font-size: 0.75rem;
+    }
+
+    .border-dashed {
+        border: 2px dashed #dee2e6 !important;
+    }
+
+    .border-dashed:hover {
+        border-color: #007bff !important;
+    }
+</style>
+
+<script>
+    // Export Departments Function
+    function exportDepartments() {
+        const btn = event.target.closest('button');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Exporting...';
+        btn.disabled = true;
+
+        setTimeout(() => {
+            const csvContent = `Department,Code,Description,Programs,Created
+@if (Model != null) {
+    @foreach(var dept in Model) {
+        @Html.Raw($"{dept.Name},{dept.Code},{dept.Description?.Replace(",", ";")},{dept.Courses?.Count ?? 0},{dept.CreatedAtUtc:yyyy-MM-dd}\\n")
+    }
+}`;
+
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'departments_export.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+
+            showNotification('Departments exported successfully!', 'success');
+        }, 2000);
+    }
+
+    // Delete Department Function
+    function deleteDepartment(id, name) {
+        if (confirm(`Are you sure you want to delete the "${name}" department? This action cannot be undone and will affect all related courses and faculty.`)) {
+            showNotification(`Deleting ${name} department...`, 'warning');
+
+            // Create a form to submit the delete request properly
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = '/Admin/Departments/Delete';
+
+            // Add the ID parameter
+            const idInput = document.createElement('input');
+            idInput.type = 'hidden';
+            idInput.name = 'id';
+            idInput.value = id;
+            form.appendChild(idInput);
+
+            // Add anti-forgery token
+            const token = document.querySelector('input[name="__RequestVerificationToken"]');
+            if (token) {
+                const tokenInput = document.createElement('input');
+                tokenInput.type = 'hidden';
+                tokenInput.name = '__RequestVerificationToken';
+                tokenInput.value = token.value;
+                form.appendChild(tokenInput);
+            }
+
+            document.body.appendChild(form);
+            form.submit();
+        }
+    }
+
+    // Utility function to show notifications
+    function showNotification(message, type = 'info') {
+        const alertClass = `alert-${type}`;
+        const alertHTML = `
+            <div class="alert ${alertClass} alert-dismissible fade show position-fixed" style="top: 20px; right: 20px; z-index: 1050; min-width: 300px;">
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        `;
+
+        document.body.insertAdjacentHTML('beforeend', alertHTML);
+
+        setTimeout(() => {
+            const alert = document.querySelector('.alert');
+            if (alert) {
+                const bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            }
+        }, 5000);
+    }
+</script>

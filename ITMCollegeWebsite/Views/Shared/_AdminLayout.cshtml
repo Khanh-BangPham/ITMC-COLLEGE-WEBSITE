@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ITM College Admin</title>
+    <meta name="description" content="ITM College Admin Panel - Manage Your Institution">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Bootstrap & Custom CSS -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="~/favicon.ico">
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="admin-layout">
+    <!-- Admin Sidebar -->
+    <div class="admin-sidebar" id="adminSidebar">
+        <div class="sidebar-header">
+            <div class="brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>ITM Admin</span>
+            </div>
+            <button class="sidebar-toggle d-lg-none" id="sidebarToggle">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-content">
+            <!-- User Info -->
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div class="user-details">
+                    <h6>@User.Identity.Name</h6>
+                    <span class="user-role">Administrator</span>
+                </div>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="sidebar-nav">
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Admin/Home/Index">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+
+                    <!-- Academic Management -->
+                    <li class="nav-item">
+                        <a class="nav-link dropdown-toggle" href="#academicMenu" data-bs-toggle="collapse" role="button">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Academic Management</span>
+                        </a>
+                        <div class="collapse" id="academicMenu">
+                            <ul class="nav flex-column ms-3">
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Admin/Departments/Index">
+                                        <i class="fas fa-building"></i>
+                                        Departments
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Admin/Courses/Index">
+                                        <i class="fas fa-book"></i>
+                                        Courses
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Admin/Faculty">
+                                        <i class="fas fa-chalkboard-teacher"></i>
+                                        Faculty
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- Student Management -->
+                    <li class="nav-item">
+                        <a class="nav-link dropdown-toggle" href="#studentMenu" data-bs-toggle="collapse" role="button">
+                            <i class="fas fa-user-graduate"></i>
+                            <span>Student Management</span>
+                        </a>
+                        <div class="collapse" id="studentMenu">
+                            <ul class="nav flex-column ms-3">
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Admin/Students/Index">
+                                        <i class="fas fa-users"></i>
+                                        All Students
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Admin/Admissions/Index">
+                                        <i class="fas fa-user-plus"></i>
+                                        Admissions
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Admin/Enrollments/Index">
+                                        <i class="fas fa-clipboard-list"></i>
+                                        Enrollments
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- Financial Management -->
+                    <li class="nav-item">
+                        <a class="nav-link dropdown-toggle" href="#financeMenu" data-bs-toggle="collapse" role="button">
+                            <i class="fas fa-dollar-sign"></i>
+                            <span>Finance</span>
+                        </a>
+                        <div class="collapse" id="financeMenu">
+                            <ul class="nav flex-column ms-3">
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Admin/Payments/Index">
+                                        <i class="fas fa-credit-card"></i>
+                                        Payments
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Admin/Finance/Fees">
+                                        <i class="fas fa-receipt"></i>
+                                        Fee Management
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- Content Management -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Admin/Content/Index">
+                            <i class="fas fa-edit"></i>
+                            <span>Content Management</span>
+                        </a>
+                    </li>
+
+                    <!-- Facilities -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Admin/Facilities/Index">
+                            <i class="fas fa-university"></i>
+                            <span>Facilities</span>
+                        </a>
+                    </li>
+
+                    <!-- Reports -->
+                    <li class="nav-item">
+                        <a class="nav-link dropdown-toggle" href="#reportsMenu" data-bs-toggle="collapse" role="button">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Reports</span>
+                        </a>
+                        <div class="collapse" id="reportsMenu">
+                            <ul class="nav flex-column ms-3">
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Admin/Reports/Index">
+                                        <i class="fas fa-chart-line"></i>
+                                        All Reports
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Admin/Reports/Academic">
+                                        <i class="fas fa-graduation-cap"></i>
+                                        Academic Reports
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Admin/Reports/Admissions">
+                                        <i class="fas fa-user-plus"></i>
+                                        Admissions Reports
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Admin/Reports/Financial">
+                                        <i class="fas fa-chart-pie"></i>
+                                        Financial Reports
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Admin/Reports/Operational">
+                                        <i class="fas fa-cogs"></i>
+                                        Operational Reports
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+            <div class="dropdown dropup">
+                <button class="btn btn-outline-light dropdown-toggle w-100" type="button" data-bs-toggle="dropdown">
+                    <i class="fas fa-user me-2"></i>Account
+                </button>
+                <ul class="dropdown-menu w-100">
+                    <li><a class="dropdown-item" href="/Admin/Account/Profile">
+                        <i class="fas fa-user-edit me-2"></i>Profile
+                    </a></li>
+                    <li><a class="dropdown-item" href="/">
+                        <i class="fas fa-external-link-alt me-2"></i>Public Site
+                    </a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <form action="/Account/LogoutPost" method="post" class="d-inline w-100 logout-form">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="dropdown-item border-0 bg-transparent w-100 text-start">
+                                <i class="fas fa-sign-out-alt me-2"></i>Logout
+                            </button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="admin-main">
+        <!-- Top Header -->
+        <header class="admin-header">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center">
+                    <button class="btn btn-link sidebar-toggle d-lg-none me-3" id="mobileSidebarToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title mb-0">@ViewData["Title"]</h1>
+                </div>
+
+                <div class="d-flex align-items-center">
+                    <!-- Notifications -->
+                    <div class="dropdown me-3">
+                        <button class="btn btn-outline-secondary position-relative" type="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-bell"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                3
+                            </span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">Notifications</h6></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)">New admission application</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)">Payment received</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)">System backup completed</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="dropdown">
+                        <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-plus me-1"></i>Quick Actions
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="/Admin/Students/Create">
+                                <i class="fas fa-user-plus me-2"></i>Add Student
+                            </a></li>
+                            <li><a class="dropdown-item" href="/Admin/Courses/Create">
+                                <i class="fas fa-book me-2"></i>Add Course
+                            </a></li>
+                            <li><a class="dropdown-item" href="/Admin/Content/Create">
+                                <i class="fas fa-edit me-2"></i>Add Content
+                            </a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <main class="admin-content">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- Mobile Overlay -->
+    <div class="sidebar-overlay d-lg-none" id="sidebarOverlay"></div>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/admin.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,400 @@
+@model IEnumerable<ITMCollegeWebsite.Models.Department>
+
+@{
+    ViewData["Title"] = "Departments";
+}
+
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="/">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Departments</li>
+                    </ol>
+                </nav>
+                <h1 class="page-title">Academic Departments</h1>
+                <p class="page-subtitle">Discover our specialized departments and their comprehensive academic programs</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Departments Section -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-4">
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var department in Model)
+                {
+                    <div class="col-lg-6 col-md-6">
+                        <div class="department-card h-100">
+                            <div class="department-header">
+                                <div class="department-icon">
+                                    <i class="fas fa-@(GetDepartmentIcon(department.Name))"></i>
+                                </div>
+                                <div class="department-info">
+                                    <h3 class="department-name">@department.Name</h3>
+                                    <p class="department-subtitle">@department.Courses?.Count() Programs Available</p>
+                                </div>
+                            </div>
+                            
+                            <div class="department-body">
+                                <p class="department-description">@department.Description</p>
+                                
+                                <div class="department-stats">
+                                    <div class="stat-item">
+                                        <i class="fas fa-book"></i>
+                                        <span>@department.Courses?.Count() Courses</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <i class="fas fa-users"></i>
+                                        <span>500+ Students</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <i class="fas fa-chalkboard-teacher"></i>
+                                        <span>15+ Faculty</span>
+                                    </div>
+                                </div>
+                                
+                                @if (department.Courses != null && department.Courses.Any())
+                                {
+                                    <div class="department-courses">
+                                        <h6>Available Programs:</h6>
+                                        <ul class="course-list">
+                                            @foreach (var course in department.Courses.Take(3))
+                                            {
+                                                <li>
+                                                    <a href="@Url.Action("Apply", "Admission", new { courseId = course.Id })">
+                                                        @course.Name
+                                                    </a>
+                                                    <span class="course-duration">(@course.DurationMonths months)</span>
+                                                </li>
+                                            }
+                                            @if (department.Courses.Count() > 3)
+                                            {
+                                                <li class="more-courses">
+                                                    <a href="@Url.Action("Courses", "Catalog", new { department = department.Id })">
+                                                        +@(department.Courses.Count() - 3) more programs
+                                                    </a>
+                                                </li>
+                                            }
+                                        </ul>
+                                    </div>
+                                }
+                            </div>
+                            
+                            <div class="department-footer">
+                                <div class="department-actions">
+                                    <a href="@Url.Action("Courses", "Catalog", new { department = department.Id })" class="btn btn-outline-primary">
+                                        View Courses
+                                    </a>
+                                    <a href="@Url.Action("Faculty", "Catalog", new { department = department.Id })" class="btn btn-primary-custom">
+                                        View Faculty
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <!-- Sample Departments -->
+                <div class="col-lg-6 col-md-6">
+                    <div class="department-card h-100">
+                        <div class="department-header">
+                            <div class="department-icon">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                            <div class="department-info">
+                                <h3 class="department-name">Computer Science</h3>
+                                <p class="department-subtitle">5 Programs Available</p>
+                            </div>
+                        </div>
+                        
+                        <div class="department-body">
+                            <p class="department-description">Leading-edge programs in computer science, software engineering, and emerging technologies.</p>
+                            
+                            <div class="department-stats">
+                                <div class="stat-item">
+                                    <i class="fas fa-book"></i>
+                                    <span>5 Courses</span>
+                                </div>
+                                <div class="stat-item">
+                                    <i class="fas fa-users"></i>
+                                    <span>800+ Students</span>
+                                </div>
+                                <div class="stat-item">
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                    <span>25+ Faculty</span>
+                                </div>
+                            </div>
+                            
+                            <div class="department-courses">
+                                <h6>Available Programs:</h6>
+                                <ul class="course-list">
+                                    <li>
+                                        <a href="javascript:void(0)">Bachelor in Computer Science</a>
+                                        <span class="course-duration">(24 months)</span>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0)">Software Engineering</a>
+                                        <span class="course-duration">(20 months)</span>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0)">Cybersecurity</a>
+                                        <span class="course-duration">(18 months)</span>
+                                    </li>
+                                    <li class="more-courses">
+                                        <a href="javascript:void(0)">+2 more programs</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="department-footer">
+                            <div class="department-actions">
+                                <a href="@Url.Action("Courses", "Catalog", new { })" class="btn btn-outline-primary">
+                                    View Courses
+                                </a>
+                                <a href="@Url.Action("Faculty", "Catalog", new { })" class="btn btn-primary-custom">
+                                    View Faculty
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 col-md-6">
+                    <div class="department-card h-100">
+                        <div class="department-header">
+                            <div class="department-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="department-info">
+                                <h3 class="department-name">Business Administration</h3>
+                                <p class="department-subtitle">4 Programs Available</p>
+                            </div>
+                        </div>
+                        
+                        <div class="department-body">
+                            <p class="department-description">Comprehensive business programs covering management, finance, marketing, and entrepreneurship.</p>
+                            
+                            <div class="department-stats">
+                                <div class="stat-item">
+                                    <i class="fas fa-book"></i>
+                                    <span>4 Courses</span>
+                                </div>
+                                <div class="stat-item">
+                                    <i class="fas fa-users"></i>
+                                    <span>600+ Students</span>
+                                </div>
+                                <div class="stat-item">
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                    <span>20+ Faculty</span>
+                                </div>
+                            </div>
+                            
+                            <div class="department-courses">
+                                <h6>Available Programs:</h6>
+                                <ul class="course-list">
+                                    <li>
+                                        <a href="javascript:void(0)">MBA in Business Administration</a>
+                                        <span class="course-duration">(20 months)</span>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0)">Digital Marketing</a>
+                                        <span class="course-duration">(12 months)</span>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0)">Finance & Accounting</a>
+                                        <span class="course-duration">(16 months)</span>
+                                    </li>
+                                    <li class="more-courses">
+                                        <a href="javascript:void(0)">+1 more program</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="department-footer">
+                            <div class="department-actions">
+                                <a href="@Url.Action("Courses", "Catalog", new { })" class="btn btn-outline-primary">
+                                    View Courses
+                                </a>
+                                <a href="@Url.Action("Faculty", "Catalog", new { })" class="btn btn-primary-custom">
+                                    View Faculty
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 col-md-6">
+                    <div class="department-card h-100">
+                        <div class="department-header">
+                            <div class="department-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <div class="department-info">
+                                <h3 class="department-name">Data Science</h3>
+                                <p class="department-subtitle">3 Programs Available</p>
+                            </div>
+                        </div>
+                        
+                        <div class="department-body">
+                            <p class="department-description">Advanced programs in data analysis, machine learning, and artificial intelligence.</p>
+                            
+                            <div class="department-stats">
+                                <div class="stat-item">
+                                    <i class="fas fa-book"></i>
+                                    <span>3 Courses</span>
+                                </div>
+                                <div class="stat-item">
+                                    <i class="fas fa-users"></i>
+                                    <span>400+ Students</span>
+                                </div>
+                                <div class="stat-item">
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                    <span>18+ Faculty</span>
+                                </div>
+                            </div>
+                            
+                            <div class="department-courses">
+                                <h6>Available Programs:</h6>
+                                <ul class="course-list">
+                                    <li>
+                                        <a href="javascript:void(0)">Master in Data Science</a>
+                                        <span class="course-duration">(18 months)</span>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0)">Machine Learning</a>
+                                        <span class="course-duration">(15 months)</span>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0)">Business Analytics</a>
+                                        <span class="course-duration">(14 months)</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="department-footer">
+                            <div class="department-actions">
+                                <a href="@Url.Action("Courses", "Catalog", new { })" class="btn btn-outline-primary">
+                                    View Courses
+                                </a>
+                                <a href="@Url.Action("Faculty", "Catalog", new { })" class="btn btn-primary-custom">
+                                    View Faculty
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 col-md-6">
+                    <div class="department-card h-100">
+                        <div class="department-header">
+                            <div class="department-icon">
+                                <i class="fas fa-paint-brush"></i>
+                            </div>
+                            <div class="department-info">
+                                <h3 class="department-name">Digital Arts</h3>
+                                <p class="department-subtitle">3 Programs Available</p>
+                            </div>
+                        </div>
+                        
+                        <div class="department-body">
+                            <p class="department-description">Creative programs in graphic design, web development, and digital media production.</p>
+                            
+                            <div class="department-stats">
+                                <div class="stat-item">
+                                    <i class="fas fa-book"></i>
+                                    <span>3 Courses</span>
+                                </div>
+                                <div class="stat-item">
+                                    <i class="fas fa-users"></i>
+                                    <span>300+ Students</span>
+                                </div>
+                                <div class="stat-item">
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                    <span>12+ Faculty</span>
+                                </div>
+                            </div>
+                            
+                            <div class="department-courses">
+                                <h6>Available Programs:</h6>
+                                <ul class="course-list">
+                                    <li>
+                                        <a href="javascript:void(0)">Graphic Design</a>
+                                        <span class="course-duration">(12 months)</span>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0)">Web Development</a>
+                                        <span class="course-duration">(16 months)</span>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0)">UI/UX Design</a>
+                                        <span class="course-duration">(10 months)</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="department-footer">
+                            <div class="department-actions">
+                                <a href="@Url.Action("Courses", "Catalog", new { })" class="btn btn-outline-primary">
+                                    View Courses
+                                </a>
+                                <a href="@Url.Action("Faculty", "Catalog", new { })" class="btn btn-primary-custom">
+                                    View Faculty
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="cta-section">
+    <div class="container">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8">
+                <h2 class="mb-4">Find Your Perfect Program</h2>
+                <p class="mb-4">Explore our departments and discover the program that aligns with your career goals.</p>
+                <div class="cta-buttons">
+                    <a href="@Url.Action("Courses", "Catalog", new { })" class="btn btn-primary-custom btn-lg me-3">
+                        Browse All Courses
+                    </a>
+                    <a href="@Url.Action("Apply", "Admission", new { })" class="btn btn-outline-primary btn-lg">
+                        Apply Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@functions {
+    public string GetDepartmentIcon(string departmentName)
+    {
+        return departmentName?.ToLower() switch
+        {
+            "computer science" => "laptop-code",
+            "data science" => "database",
+            "business administration" => "chart-line",
+            "digital marketing" => "bullhorn",
+            "digital arts" => "paint-brush",
+            "engineering" => "cogs",
+            "healthcare" => "heartbeat",
+            _ => "graduation-cap"
+        };
+    }
+}

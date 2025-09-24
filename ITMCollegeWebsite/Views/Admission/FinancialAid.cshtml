@@ -1,0 +1,265 @@
+@{
+    ViewData["Title"] = "Financial Aid";
+}
+
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="/">Home</a></li>
+                        <li class="breadcrumb-item"><a href="@Url.Action("Index", "Admission")">Admission</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Financial Aid</li>
+                    </ol>
+                </nav>
+                <h1 class="page-title">Financial Aid & Scholarships</h1>
+                <p class="page-subtitle">Making quality education accessible and affordable for all students</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Financial Aid Overview -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center mb-5">
+                <h2>We're Here to Help Fund Your Education</h2>
+                <p class="lead">At ITM College, we believe that financial circumstances should never be a barrier to quality education. We offer various financial aid options to support your academic journey.</p>
+            </div>
+        </div>
+
+        <!-- Aid Types -->
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <div class="icon-box mb-3">
+                            <i class="fas fa-graduation-cap fa-3x text-primary"></i>
+                        </div>
+                        <h5>Merit Scholarships</h5>
+                        <p>Academic excellence scholarships based on academic performance and achievements.</p>
+                        <ul class="list-unstyled text-start">
+                            <li><i class="fas fa-check text-success me-2"></i>Up to 100% tuition coverage</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Based on GPA and test scores</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Renewable annually</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <div class="icon-box mb-3">
+                            <i class="fas fa-heart fa-3x text-danger"></i>
+                        </div>
+                        <h5>Need-Based Aid</h5>
+                        <p>Financial assistance for students with demonstrated financial need.</p>
+                        <ul class="list-unstyled text-start">
+                            <li><i class="fas fa-check text-success me-2"></i>Income-based qualification</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Grants and work-study programs</li>
+                            <li><i class="fas fa-check text-success me-2"></i>No repayment required</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <div class="icon-box mb-3">
+                            <i class="fas fa-dollar-sign fa-3x text-success"></i>
+                        </div>
+                        <h5>Student Loans</h5>
+                        <p>Low-interest loans to help cover educational expenses.</p>
+                        <ul class="list-unstyled text-start">
+                            <li><i class="fas fa-check text-success me-2"></i>Competitive interest rates</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Flexible repayment options</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Grace period after graduation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Application Process -->
+<section class="section-padding bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="text-center mb-5">How to Apply for Financial Aid</h2>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-marker">
+                            <span>1</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h5>Complete FAFSA</h5>
+                            <p>Fill out the Free Application for Federal Student Aid (FAFSA) form online.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-marker">
+                            <span>2</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h5>Submit Required Documents</h5>
+                            <p>Provide tax returns, bank statements, and other financial documentation.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-marker">
+                            <span>3</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h5>Review Aid Package</h5>
+                            <p>Our financial aid office will review your application and create a personalized aid package.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-marker">
+                            <span>4</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h5>Accept Your Aid</h5>
+                            <p>Review and accept your financial aid package through your student portal.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Important Dates -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6">
+                <h3>Important Deadlines</h3>
+                <div class="list-group">
+                    <div class="list-group-item">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">Priority FAFSA Deadline</h6>
+                            <small>March 1st</small>
+                        </div>
+                        <p class="mb-1">Submit your FAFSA by this date for priority consideration for all aid programs.</p>
+                    </div>
+                    <div class="list-group-item">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">Merit Scholarship Applications</h6>
+                            <small>February 15th</small>
+                        </div>
+                        <p class="mb-1">Application deadline for academic merit-based scholarships.</p>
+                    </div>
+                    <div class="list-group-item">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">Final Aid Application</h6>
+                            <small>June 30th</small>
+                        </div>
+                        <p class="mb-1">Last date to submit financial aid applications for the upcoming academic year.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <h3>Contact Our Financial Aid Office</h3>
+                <div class="card">
+                    <div class="card-body">
+                        <h6>Office Hours</h6>
+                        <p>Monday - Friday: 8:00 AM - 5:00 PM<br>
+                        Saturday: 9:00 AM - 2:00 PM</p>
+
+                        <h6>Contact Information</h6>
+                        <p><i class="fas fa-phone me-2"></i>+84 28 3930 0660<br>
+                        <i class="fas fa-envelope me-2"></i>financialaid@itm.edu.vn</p>
+
+                        <h6>Location</h6>
+                        <p><i class="fas fa-map-marker-alt me-2"></i>Student Services Building<br>
+                        Room 201, ITM College Campus</p>
+
+                        <a href="@Url.Action("Index", "Contact")" class="btn btn-primary">
+                            <i class="fas fa-calendar me-1"></i>Schedule Appointment
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="section-padding bg-primary text-white">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2>Ready to Apply for Financial Aid?</h2>
+                <p class="lead mb-4">Don't let finances stand in the way of your dreams. Start your financial aid application today.</p>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                    <a href="@Url.Action("Apply", "Admission")" class="btn btn-light btn-lg">
+                        <i class="fas fa-file-alt me-1"></i>Apply Now
+                    </a>
+                    <a href="@Url.Action("Index", "Contact")" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-question-circle me-1"></i>Get Help
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .timeline {
+        position: relative;
+        padding-left: 30px;
+    }
+
+    .timeline::before {
+        content: '';
+        position: absolute;
+        left: 15px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: #dee2e6;
+    }
+
+    .timeline-item {
+        position: relative;
+        margin-bottom: 30px;
+        padding-left: 40px;
+    }
+
+    .timeline-marker {
+        position: absolute;
+        left: -40px;
+        top: 0;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #007bff;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    .icon-box {
+        background: rgba(0, 123, 255, 0.1);
+        border-radius: 50%;
+        width: 80px;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+    }
+</style>

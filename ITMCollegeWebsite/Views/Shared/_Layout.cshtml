@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ITM College</title>
+    <meta name="description" content="ITM College - Excellence in Education, Innovation in Technology">
+    <meta name="keywords" content="college, education, technology, courses, admission">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Bootstrap & Custom CSS -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="~/favicon.ico">
+    
+    <!-- Page-specific Styles -->
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container">
+            <!-- Brand -->
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <i class="fas fa-graduation-cap me-2"></i>
+                <span>ITM College</span>
+            </a>
+
+            <!-- Mobile Toggle -->
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon">
+                    <i class="fas fa-bars"></i>
+                </span>
+            </button>
+
+            <!-- Navigation Links -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Index", "Home")">
+                            <i class="fas fa-home me-1"></i>Home
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="javascript:void(0)" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-book me-1"></i>Academics
+                        </a>
+                        <ul class="dropdown-menu shadow-lg border-0">
+                            <li><a class="dropdown-item" href="@Url.Action("Index", "Catalog")">
+                                <i class="fas fa-list me-2"></i>All Courses
+                            </a></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Departments", "Catalog")">
+                                <i class="fas fa-building me-2"></i>Departments
+                            </a></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Faculty", "Catalog")">
+                                <i class="fas fa-users me-2"></i>Faculty
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Facilities", "Catalog")">
+                                <i class="fas fa-university me-2"></i>Facilities
+                            </a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Index", "Merit")">
+                            <i class="fas fa-trophy me-1"></i>Achievements
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="javascript:void(0)" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-graduate me-1"></i>Admissions
+                        </a>
+                        <ul class="dropdown-menu shadow-lg border-0">
+                            <li><a class="dropdown-item" href="@Url.Action("Apply", "Admission")">
+                                <i class="fas fa-edit me-2"></i>Apply Online
+                            </a></li>
+                            <li><a class="dropdown-item" href="@Url.Action("CheckStatus", "Status")">
+                                <i class="fas fa-search me-2"></i>Check Status
+                            </a></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Requirements", "Admission")">
+                                <i class="fas fa-clipboard-list me-2"></i>Requirements
+                            </a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="javascript:void(0)" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-info-circle me-1"></i>Information
+                        </a>
+                        <ul class="dropdown-menu shadow-lg border-0">
+                            <li><a class="dropdown-item" href="@Url.Action("Index", "Contact")">
+                                <i class="fas fa-envelope me-2"></i>Contact Us
+                            </a></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Index", "Feedback")">
+                                <i class="fas fa-comment me-2"></i>Feedback
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <!-- User Actions -->
+                <div class="d-flex align-items-center">
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <div class="dropdown">
+                            <button class="btn btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-user me-1"></i>
+                                @User.Identity.Name
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0">
+                                @if (User.IsInRole("Student"))
+                                {
+                                    <li><a class="dropdown-item" href="/Student/Dashboard/Index">
+                                        <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                                    </a></li>
+                                }
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <li><a class="dropdown-item" href="/Admin/Home/Index">
+                                        <i class="fas fa-cog me-2"></i>Administration
+                                    </a></li>
+                                }
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form action="/Account/LogoutPost" method="post" class="d-inline logout-form">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="dropdown-item border-0 bg-transparent">
+                                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </div>
+                    }
+                    else
+                    {
+                        <a href="@Url.Action("Login", "Account")" class="btn btn-outline-primary me-2">
+                            <i class="fas fa-sign-in-alt me-1"></i>Login
+                        </a>
+                        <a href="@Url.Action("Apply", "Admission")" class="btn btn-primary-custom">
+                            <i class="fas fa-paper-plane me-1"></i>Apply Now
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-custom">
+        <div class="container">
+            <div class="row">
+                <!-- Quick Links -->
+                <div class="col-lg-3 col-md-6 footer-section">
+                    <h5><i class="fas fa-link me-2"></i>Quick Links</h5>
+                    <a href="@Url.Action("Index", "Home")">Home</a>
+                    <a href="@Url.Action("Index", "Catalog")">Courses</a>
+                    <a href="@Url.Action("Apply", "Admission")">Apply Now</a>
+                    <a href="@Url.Action("Index", "Merit")">Achievements</a>
+                    <a href="@Url.Action("Index", "Contact")">Contact</a>
+                </div>
+                
+                <!-- Academic Resources -->
+                <div class="col-lg-3 col-md-6 footer-section">
+                    <h5><i class="fas fa-graduation-cap me-2"></i>Academic</h5>
+                    <a href="@Url.Action("Departments", "Catalog")">Departments & Programs</a>
+                    <a href="@Url.Action("Faculty", "Catalog")">Faculty Team</a>
+                    <a href="@Url.Action("Facilities", "Catalog")">Campus Facilities</a>
+                    <a href="@Url.Action("CheckStatus", "Status")">Application Status</a>
+                    <a href="@Url.Action("Index", "Feedback")">Student Feedback</a>
+                </div>
+
+                <!-- Student Services -->
+@inject Microsoft.Extensions.Options.IOptions<ITMCollegeWebsite.Models.StudentServicesSettings> StudentServicesOptions
+                <div class="col-lg-3 col-md-6 footer-section">
+                    <h5><i class="fas fa-hands-helping me-2"></i>Student Services</h5>
+                    <a href="@StudentServicesOptions.Value.AcademicCalendar">Academic Calendar</a>
+                    <a href="@StudentServicesOptions.Value.StudentHandbook">Student Handbook</a>
+                    <a href="@StudentServicesOptions.Value.CareerServices">Career Services</a>
+                    <a href="@StudentServicesOptions.Value.LibraryResources">Library Resources</a>
+                    <a href="@StudentServicesOptions.Value.ITSupport">IT Support</a>
+                </div>
+                
+@inject Microsoft.Extensions.Options.IOptions<ITMCollegeWebsite.Models.ContactSettings> ContactOptions
+@inject Microsoft.Extensions.Options.IOptions<ITMCollegeWebsite.Models.SocialMediaSettings> SocialMediaOptions
+                <!-- Contact Info -->
+                <div class="col-lg-3 col-md-6 footer-section">
+                    <h5><i class="fas fa-map-marker-alt me-2"></i>Contact Information</h5>
+                    <p><i class="fas fa-map-marker-alt me-2"></i>@ContactOptions.Value.Address</p>
+                    <p><i class="fas fa-phone me-2"></i>@ContactOptions.Value.Phone</p>
+                    <p><i class="fas fa-envelope me-2"></i>@ContactOptions.Value.Email</p>
+
+                    <!-- Social Media -->
+                    <div class="social-icons mt-3">
+                        <a href="@SocialMediaOptions.Value.Facebook" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="@SocialMediaOptions.Value.Twitter" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="@SocialMediaOptions.Value.LinkedIn" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="@SocialMediaOptions.Value.Instagram" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="@SocialMediaOptions.Value.YouTube" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <p>&copy; @DateTime.Now.Year ITM College. All rights reserved.</p>
+                    </div>
+@inject Microsoft.Extensions.Options.IOptions<ITMCollegeWebsite.Models.LegalPagesSettings> LegalPagesOptions
+                    <div class="col-md-6 text-md-end">
+                        <a href="@LegalPagesOptions.Value.PrivacyPolicy" class="text-light me-3">Privacy Policy</a>
+                        <a href="@LegalPagesOptions.Value.TermsOfUse" class="text-light me-3">Terms of Use</a>
+                        <a href="@LegalPagesOptions.Value.Accessibility" class="text-light">Accessibility</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="btn btn-primary-custom position-fixed" style="bottom: 20px; right: 20px; z-index: 1000; display: none; border-radius: 50%; width: 50px; height: 50px;">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1055;"></div>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    
+    <!-- Page-specific Scripts -->
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

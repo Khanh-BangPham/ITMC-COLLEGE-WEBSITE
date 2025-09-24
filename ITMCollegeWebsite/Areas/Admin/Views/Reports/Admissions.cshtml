@@ -1,0 +1,351 @@
+@{
+    ViewData["Title"] = "Admissions Reports";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Admissions Reports</h2>
+                <div>
+                    <button class="btn btn-success me-2" onclick="generateReport('admissions')">
+                        <i class="fas fa-download me-1"></i>Generate Report
+                    </button>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#customReportModal">
+                        <i class="fas fa-cog me-1"></i>Custom Report
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="card-title">Total Applications</h6>
+                            <h3>@(ViewBag.TotalApplications ?? 0)</h3>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-file-alt fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="card-title">Approved</h6>
+                            <h3>@(ViewBag.ApprovedCount ?? 0)</h3>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-check-circle fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-warning text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="card-title">Pending</h6>
+                            <h3>@(ViewBag.PendingCount ?? 0)</h3>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-clock fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-danger text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="card-title">Rejected</h6>
+                            <h3>@(ViewBag.RejectedCount ?? 0)</h3>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-times-circle fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Applications by Month</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="applicationsChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Applications by Department</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="departmentChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reports Table -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Available Reports</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Report Name</th>
+                                    <th>Status</th>
+                                    <th>Last Generated</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (ViewBag.AdmissionReports != null)
+                                {
+                                    @foreach (var report in ViewBag.AdmissionReports)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <div>
+                                                    <h6 class="mb-0">@report.Title</h6>
+                                                    <small class="text-muted">@report.Description</small>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <span class="badge @(report.Status == "Ready" ? "bg-success" : report.Status == "Processing" ? "bg-warning" : "bg-danger")">
+                                                    @report.Status
+                                                </span>
+                                            </td>
+                                            <td>@report.Date.ToString("MMM dd, yyyy")</td>
+                                            <td>
+                                                <div class="btn-group" role="group">
+                                                    @if (report.Status == "Ready" && !string.IsNullOrEmpty(report.FilePath))
+                                                    {
+                                                        <button class="btn btn-sm btn-outline-primary" title="Download" onclick="downloadReport(@report.Id)">
+                                                            <i class="fas fa-download"></i>
+                                                        </button>
+                                                    }
+                                                    <button class="btn btn-sm btn-outline-info" title="View" onclick="viewReport(@report.Id)">
+                                                        <i class="fas fa-eye"></i>
+                                                    </button>
+                                                    <button class="btn btn-sm btn-outline-success" title="Share" onclick="shareReport(@report.Id)">
+                                                        <i class="fas fa-share"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="4" class="text-center">No admission reports available</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Custom Report Modal -->
+<div class="modal fade" id="customReportModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Generate Custom Admissions Report</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="customReportForm">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Date Range</label>
+                                <select class="form-select" name="dateRange">
+                                    <option value="thisMonth">This Month</option>
+                                    <option value="lastMonth">Last Month</option>
+                                    <option value="thisQuarter">This Quarter</option>
+                                    <option value="thisYear">This Year</option>
+                                    <option value="custom">Custom Range</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Department</label>
+                                <select class="form-select" name="department">
+                                    <option value="">All Departments</option>
+                                    <option value="cs">Computer Science</option>
+                                    <option value="business">Business Administration</option>
+                                    <option value="engineering">Engineering</option>
+                                    <option value="arts">Liberal Arts</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Application Status</label>
+                                <select class="form-select" name="status">
+                                    <option value="">All Statuses</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="approved">Approved</option>
+                                    <option value="rejected">Rejected</option>
+                                    <option value="waitlisted">Waitlisted</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Report Format</label>
+                                <select class="form-select" name="format">
+                                    <option value="pdf">PDF</option>
+                                    <option value="excel">Excel</option>
+                                    <option value="csv">CSV</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Include Charts</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="includeCharts" checked>
+                            <label class="form-check-label">Include visual charts and graphs</label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="generateCustomReport()">Generate Report</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Applications by Month Chart
+        const applicationsCtx = document.getElementById('applicationsChart').getContext('2d');
+        new Chart(applicationsCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                datasets: [{
+                    label: 'Applications',
+                    data: @Html.Raw(Json.Serialize(ViewBag.ApplicationsData ?? new int[] { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 })),
+                    borderColor: 'rgb(75, 192, 192)',
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    tension: 0.1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Applications by Department Chart
+        const departmentCtx = document.getElementById('departmentChart').getContext('2d');
+        new Chart(departmentCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Computer Science', 'Business Admin', 'Engineering', 'Liberal Arts', 'Other'],
+                datasets: [{
+                    data: @Html.Raw(Json.Serialize(ViewBag.CourseData ?? new int[] { 0, 0, 0, 0, 0 })),
+                    backgroundColor: [
+                        '#FF6384',
+                        '#36A2EB',
+                        '#FFCE56',
+                        '#4BC0C0',
+                        '#9966FF'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+
+        function generateReport(type) {
+            // Generate report logic
+            window.location.href = `/Admin/Reports/GenerateReport?reportType=${type}`;
+        }
+
+        function downloadReport(reportId) {
+            window.location.href = `/Admin/Reports/DownloadReport/${reportId}`;
+        }
+
+        function viewReport(reportId) {
+            // View report logic
+            alert('Viewing report ' + reportId);
+        }
+
+        function shareReport(reportId) {
+            // Share report logic
+            const email = prompt('Enter email address to share report:');
+            if (email) {
+                fetch(`/Admin/Reports/ShareReport`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ reportId: reportId, email: email })
+                });
+            }
+        }
+
+        function generateCustomReport() {
+            const form = document.getElementById('customReportForm');
+            const formData = new FormData(form);
+
+            fetch('/Admin/Reports/GenerateCustomReport', {
+                method: 'POST',
+                body: formData
+            }).then(response => {
+                if (response.ok) {
+                    $('#customReportModal').modal('hide');
+                    alert('Custom report generated successfully!');
+                }
+            });
+        }
+    </script>
+}

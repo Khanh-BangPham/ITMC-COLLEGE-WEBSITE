@@ -1,0 +1,496 @@
+@model ITMCollegeWebsite.ViewModels.StudentProfileViewModel
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="profile-header mb-4">
+    <div class="row align-items-center">
+        <div class="col-lg-8">
+            <div class="d-flex align-items-center">
+                <div class="profile-avatar me-4">
+                    <img src="@(Model.ProfilePicture ?? "https://ui-avatars.com/api/?name=" + Uri.EscapeDataString(Model.FirstName + "+" + Model.LastName) + "&background=6366F1&color=ffffff&size=120")" class="rounded-circle" alt="Profile Picture" onerror="this.src='https://picsum.photos/120/120?random=400'; this.onerror=null;">
+                    <div class="avatar-overlay">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="mb-1">@Model.FirstName @Model.LastName</h2>
+                    <p class="text-muted mb-1">Student ID: @Model.StudentId</p>
+                    <p class="text-muted mb-0">@Model.CourseName • @Model.YearOfStudy Year</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#editProfileModal">
+                <i class="fas fa-edit me-2"></i>Edit Profile
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <!-- Personal Information -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Personal Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="info-group mb-3">
+                            <label class="info-label">Full Name</label>
+                            <div class="info-value">@Model.FirstName @Model.LastName</div>
+                        </div>
+                        
+                        <div class="info-group mb-3">
+                            <label class="info-label">Email</label>
+                            <div class="info-value">@Model.Email</div>
+                        </div>
+                        
+                        <div class="info-group mb-3">
+                            <label class="info-label">Phone Number</label>
+                            <div class="info-value">@Model.Phone</div>
+                        </div>
+                        
+                        <div class="info-group mb-3">
+                            <label class="info-label">Date of Birth</label>
+                            <div class="info-value">@Model.DateOfBirth.ToString()</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-group mb-3">
+                            <label class="info-label">Gender</label>
+                            <div class="info-value">@Model.Gender</div>
+                        </div>
+                        
+                        <div class="info-group mb-3">
+                            <label class="info-label">Blood Group</label>
+                            <div class="info-value">@(Model.BloodGroup ?? "Not specified")</div>
+                        </div>
+                        
+                        <div class="info-group mb-3">
+                            <label class="info-label">Emergency Contact</label>
+                            <div class="info-value">@(Model.EmergencyContact ?? "Not specified")</div>
+                        </div>
+                        
+                        <div class="info-group mb-3">
+                            <label class="info-label">Guardian Name</label>
+                            <div class="info-value">@(Model.GuardianName ?? "Not specified")</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="info-group">
+                    <label class="info-label">Address</label>
+                    <div class="info-value">@Model.Address</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Academic Information -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Academic Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="info-group mb-3">
+                            <label class="info-label">Course</label>
+                            <div class="info-value">@Model.CourseName</div>
+                        </div>
+                        
+                        <div class="info-group mb-3">
+                            <label class="info-label">Department</label>
+                            <div class="info-value">@Model.DepartmentName</div>
+                        </div>
+                        
+                        <div class="info-group mb-3">
+                            <label class="info-label">Year of Study</label>
+                            <div class="info-value">@Model.YearOfStudy Year</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-group mb-3">
+                            <label class="info-label">Admission Date</label>
+                            <div class="info-value">@Model.AdmissionDate.ToString("MMMM dd, yyyy")</div>
+                        </div>
+                        
+                        <div class="info-group mb-3">
+                            <label class="info-label">Current CGPA</label>
+                            <div class="info-value">
+                                <span class="badge bg-@(Model.CGPA >= 3.5m ? "success" : Model.CGPA >= 3.0m ? "warning" : "danger") fs-6">
+                                    @Model.CGPA.ToString("F2")
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="info-group mb-3">
+                            <label class="info-label">Attendance Rate</label>
+                            <div class="info-value">
+                                <div class="d-flex align-items-center">
+                                    <div class="progress flex-grow-1 me-2" style="height: 20px;">
+                                        <div class="progress-bar bg-@(Model.AttendanceRate >= 90 ? "success" : Model.AttendanceRate >= 75 ? "warning" : "danger")" 
+                                             style="width: @Model.AttendanceRate%"></div>
+                                    </div>
+                                    <span class="fw-bold">@Model.AttendanceRate%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Previous Education -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Previous Education</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="info-group mb-3">
+                            <label class="info-label">Previous Qualification</label>
+                            <div class="info-value">@Model.PreviousEducation</div>
+                        </div>
+                        
+                        <div class="info-group mb-3">
+                            <label class="info-label">Previous Institution</label>
+                            <div class="info-value">@Model.PreviousInstitution</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-group mb-3">
+                            <label class="info-label">Previous Grade</label>
+                            <div class="info-value">@Model.PreviousGrade%</div>
+                        </div>
+                        
+                        <div class="info-group mb-3">
+                            <label class="info-label">Year of Completion</label>
+                            <div class="info-value">@Model.PreviousCompletionYear.ToString()</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <!-- Quick Stats -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h6 class="mb-0">Quick Stats</h6>
+            </div>
+            <div class="card-body">
+                <div class="stat-item mb-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span>Current Semester</span>
+                        <span class="badge bg-primary">@Model.CurrentSemester</span>
+                    </div>
+                </div>
+                
+                <div class="stat-item mb-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span>Total Credits</span>
+                        <span class="fw-bold">@Model.TotalCredits</span>
+                    </div>
+                </div>
+                
+                <div class="stat-item mb-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span>Completed Subjects</span>
+                        <span class="fw-bold">@Model.CompletedSubjects</span>
+                    </div>
+                </div>
+                
+                <div class="stat-item">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span>Pending Assignments</span>
+                        <span class="badge bg-warning">@Model.PendingAssignments</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recent Activities -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h6 class="mb-0">Recent Activities</h6>
+            </div>
+            <div class="card-body">
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon bg-success">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">Assignment Submitted</div>
+                            <div class="activity-time">2 hours ago</div>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon bg-info">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">Attended Physics Class</div>
+                            <div class="activity-time">1 day ago</div>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon bg-warning">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">New Assignment Posted</div>
+                            <div class="activity-time">2 days ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="card">
+            <div class="card-header">
+                <h6 class="mb-0">Quick Actions</h6>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="@Url.Action("Index", "Timetable")" class="btn btn-outline-primary">
+                        <i class="fas fa-calendar me-2"></i>View Timetable
+                    </a>
+                    <a href="@Url.Action("Index", "Results")" class="btn btn-outline-success">
+                        <i class="fas fa-chart-line me-2"></i>Check Results
+                    </a>
+                    <a href="@Url.Action("Index", "Payments")" class="btn btn-outline-info">
+                        <i class="fas fa-credit-card me-2"></i>Payment History
+                    </a>
+                    <a href="@Url.Action("Index", "Library")" class="btn btn-outline-secondary">
+                        <i class="fas fa-book me-2"></i>Library Access
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Profile Modal -->
+<div class="modal fade" id="editProfileModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Profile</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form asp-action="UpdateProfile" method="post" enctype="multipart/form-data">
+                    <div class="text-center mb-4">
+                        <div class="profile-avatar-edit">
+                            <img src="@(Model.ProfilePicture ?? "https://ui-avatars.com/api/?name=" + Uri.EscapeDataString(Model.FirstName + "+" + Model.LastName) + "&background=6366F1&color=ffffff&size=120")" class="rounded-circle" alt="Profile Picture" id="profilePreview" onerror="this.src='https://picsum.photos/120/120?random=401'; this.onerror=null;">
+                            <div class="avatar-upload">
+                                <input type="file" class="d-none" id="profilePictureInput" name="ProfilePicture" accept="image/*">
+                                <label for="profilePictureInput" class="btn btn-sm btn-primary">
+                                    <i class="fas fa-camera me-1"></i>Change Photo
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">First Name</label>
+                            <input type="text" class="form-control" name="FirstName" value="@Model.FirstName" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" class="form-control" name="LastName" value="@Model.LastName" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" name="Phone" value="@Model.Phone">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Blood Group</label>
+                            <select class="form-select" name="BloodGroup">
+                                <option value="">Select Blood Group</option>
+                                <option value="A+" selected="@(Model.BloodGroup == "A+")">A+</option>
+                                <option value="A-" selected="@(Model.BloodGroup == "A-")">A-</option>
+                                <option value="B+" selected="@(Model.BloodGroup == "B+")">B+</option>
+                                <option value="B-" selected="@(Model.BloodGroup == "B-")">B-</option>
+                                <option value="AB+" selected="@(Model.BloodGroup == "AB+")">AB+</option>
+                                <option value="AB-" selected="@(Model.BloodGroup == "AB-")">AB-</option>
+                                <option value="O+" selected="@(Model.BloodGroup == "O+")">O+</option>
+                                <option value="O-" selected="@(Model.BloodGroup == "O-")">O-</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Emergency Contact</label>
+                            <input type="tel" class="form-control" name="EmergencyContact" value="@Model.EmergencyContact">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Guardian Name</label>
+                            <input type="text" class="form-control" name="GuardianName" value="@Model.GuardianName">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Address</label>
+                        <textarea class="form-control" name="Address" rows="3">@Model.Address</textarea>
+                    </div>
+                    
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .profile-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 2rem;
+        border-radius: 12px;
+        margin-bottom: 2rem;
+    }
+    
+    .profile-avatar {
+        position: relative;
+        display: inline-block;
+    }
+    
+    .profile-avatar img {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border: 4px solid white;
+    }
+    
+    .avatar-overlay {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        background: #007bff;
+        color: white;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 3px solid white;
+        cursor: pointer;
+    }
+    
+    .profile-avatar-edit {
+        position: relative;
+        display: inline-block;
+    }
+    
+    .profile-avatar-edit img {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+    }
+    
+    .avatar-upload {
+        text-align: center;
+        margin-top: 1rem;
+    }
+    
+    .info-group {
+        margin-bottom: 1rem;
+    }
+    
+    .info-label {
+        font-weight: 600;
+        color: #495057;
+        margin-bottom: 0.25rem;
+        display: block;
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .info-value {
+        color: #212529;
+        font-size: 1rem;
+    }
+    
+    .stat-item {
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .stat-item:last-child {
+        border-bottom: none;
+    }
+    
+    .activity-list {
+        max-height: 300px;
+        overflow-y: auto;
+    }
+    
+    .activity-item {
+        display: flex;
+        align-items: center;
+        padding: 1rem 0;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .activity-item:last-child {
+        border-bottom: none;
+    }
+    
+    .activity-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        margin-right: 1rem;
+    }
+    
+    .activity-title {
+        font-weight: 500;
+        color: #495057;
+    }
+    
+    .activity-time {
+        font-size: 0.85rem;
+        color: #6c757d;
+    }
+</style>
+
+<script>
+    // Profile picture preview
+    document.getElementById('profilePictureInput').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('profilePreview').src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+</script>

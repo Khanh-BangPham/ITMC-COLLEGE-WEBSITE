@@ -1,0 +1,311 @@
+@{
+    ViewData["Title"] = "Check Application Status";
+}
+
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="/">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Check Status</li>
+                    </ol>
+                </nav>
+                <h1 class="page-title">Check Application Status</h1>
+                <p class="page-subtitle">Track your admission application progress and get real-time updates</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Status Check Form -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="status-check-card">
+                    <div class="card-header text-center">
+                        <div class="status-icon mb-3">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>Check Your Application Status</h3>
+                        <p>Enter your Student ID to view your current application status and next steps</p>
+                    </div>
+                    
+                    <div class="card-body">
+                        <!-- Display messages -->
+                        @if (TempData["Info"] != null)
+                        {
+                            <div class="alert alert-info alert-dismissible fade show" role="alert">
+                                <i class="fas fa-info-circle me-2"></i>@TempData["Info"]
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        }
+                        @if (TempData["Error"] != null)
+                        {
+                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                <i class="fas fa-exclamation-circle me-2"></i>@TempData["Error"]
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        }
+                        @if (TempData["Status"] != null)
+                        {
+                            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                <i class="fas fa-check-circle me-2"></i>Your Application Status: <strong>@TempData["Status"]</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        }
+                        
+                        <form method="post" action="@Url.Action("SendPasscode", "Status")">
+                            @Html.AntiForgeryToken()
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="studentId" class="form-label">Student ID *</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">
+                                                <i class="fas fa-id-card"></i>
+                                            </span>
+                                            <input type="text" class="form-control" id="studentId" name="studentId" 
+                                                   placeholder="Enter your Student ID (e.g., STU123456)" required>
+                                        </div>
+                                        <small class="text-muted">Student ID was provided when you submitted your application</small>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-12 text-center">
+                                    <button type="submit" class="btn btn-primary-custom btn-lg">
+                                        <i class="fas fa-paper-plane me-2"></i>Send Passcode
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                        
+                        <hr class="my-4">
+                        
+                        <form method="post" action="@Url.Action("Verify", "Status")">
+                            @Html.AntiForgeryToken()
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="verifyStudentId" class="form-label">Student ID *</label>
+                                        <input type="text" class="form-control" id="verifyStudentId" name="studentId" 
+                                               placeholder="Enter your Student ID" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="passcode" class="form-label">Passcode *</label>
+                                        <input type="text" class="form-control" id="passcode" name="passcode" 
+                                               placeholder="Enter 6-digit passcode" maxlength="6" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-12 text-center">
+                                    <button type="submit" class="btn btn-success btn-lg">
+                                        <i class="fas fa-check me-2"></i>Verify & Check Status
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Help Section -->
+                <div class="help-section mt-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="help-card">
+                                <div class="help-icon">
+                                    <i class="fas fa-question-circle"></i>
+                                </div>
+                                <div class="help-content">
+                                    <h6>Don't have your Student ID?</h6>
+                                    <p>Check your email confirmation or contact our admissions office</p>
+                                    <a href="@Url.Action("Index", "Contact")" class="btn btn-outline-primary btn-sm">
+                                        Contact Support
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="help-card">
+                                <div class="help-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="help-content">
+                                    <h6>Application Processing Time</h6>
+                                    <p>Applications are typically reviewed within 5-7 business days</p>
+                                    <a href="@Url.Action("Requirements", "Admission")" class="btn btn-outline-primary btn-sm">
+                                        View Guidelines
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Application Status Legend -->
+<section class="status-legend-section bg-light section-padding">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <h3 class="text-center mb-4">Application Status Guide</h3>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="legend-item">
+                            <div class="legend-icon submitted">
+                                <i class="fas fa-paper-plane"></i>
+                            </div>
+                            <h6>Submitted</h6>
+                            <p>Your application has been received and is in our system</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="legend-item">
+                            <div class="legend-icon under-review">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <h6>Under Review</h6>
+                            <p>Our admissions team is evaluating your application</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="legend-item">
+                            <div class="legend-icon interview">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h6>Interview Scheduled</h6>
+                            <p>You've been selected for an interview process</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="legend-item">
+                            <div class="legend-icon decision">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <h6>Decision Made</h6>
+                            <p>Final decision has been made on your application</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .status-check-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+    }
+    
+    .status-check-card .card-header {
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        color: white;
+        padding: 2rem;
+    }
+    
+    .status-icon {
+        width: 80px;
+        height: 80px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin: 0 auto;
+    }
+    
+    .status-check-card .card-body {
+        padding: 2rem;
+    }
+    
+    .help-card {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        height: 100%;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .help-icon {
+        width: 50px;
+        height: 50px;
+        background: #f3f4f6;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #6366f1;
+        font-size: 1.25rem;
+        flex-shrink: 0;
+    }
+    
+    .help-content h6 {
+        margin-bottom: 0.5rem;
+        color: #1f2937;
+    }
+    
+    .help-content p {
+        margin-bottom: 0.75rem;
+        color: #6b7280;
+        font-size: 0.9rem;
+    }
+    
+    .legend-item {
+        text-align: center;
+        padding: 1rem;
+    }
+    
+    .legend-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        color: white;
+        font-size: 1.5rem;
+    }
+    
+    .legend-icon.submitted {
+        background: #6366f1;
+    }
+    
+    .legend-icon.under-review {
+        background: #f59e0b;
+    }
+    
+    .legend-icon.interview {
+        background: #06b6d4;
+    }
+    
+    .legend-icon.decision {
+        background: #10b981;
+    }
+    
+    .legend-item h6 {
+        margin-bottom: 0.5rem;
+        color: #1f2937;
+    }
+    
+    .legend-item p {
+        color: #6b7280;
+        font-size: 0.9rem;
+        margin: 0;
+    }
+</style>

@@ -1,0 +1,471 @@
+@{
+    ViewData["Title"] = "Assignment Calendar";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-header">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <h3 class="page-title">Assignment Calendar</h3>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="/Student/Dashboard">Dashboard</a></li>
+                                <li class="breadcrumb-item"><a href="/Student/Assignments">Assignments</a></li>
+                                <li class="breadcrumb-item active">Calendar</li>
+                            </ol>
+                        </nav>
+                    </div>
+                    <div class="col-auto">
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-outline-primary" id="monthView">Month</button>
+                            <button type="button" class="btn btn-primary" id="weekView">Week</button>
+                            <button type="button" class="btn btn-outline-primary" id="listView">List</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calendar Navigation -->
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <div class="calendar-nav">
+                <button class="btn btn-outline-secondary" id="prevBtn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <h4 id="currentMonth" class="mx-3 mb-0">November 2024</h4>
+                <button class="btn btn-outline-secondary" id="nextBtn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <button class="btn btn-outline-primary ms-3" id="todayBtn">Today</button>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="calendar-legend">
+                <span class="legend-item">
+                    <span class="legend-color bg-danger"></span>
+                    Overdue
+                </span>
+                <span class="legend-item">
+                    <span class="legend-color bg-warning"></span>
+                    Due Soon
+                </span>
+                <span class="legend-item">
+                    <span class="legend-color bg-primary"></span>
+                    Upcoming
+                </span>
+                <span class="legend-item">
+                    <span class="legend-color bg-success"></span>
+                    Completed
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calendar -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body p-0">
+                    <div id="calendar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upcoming Assignments Sidebar -->
+    <div class="row mt-4">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">This Week's Assignments</h5>
+                </div>
+                <div class="card-body">
+                    <div class="assignment-timeline">
+                        <div class="timeline-item overdue">
+                            <div class="timeline-marker bg-danger"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-header">
+                                    <h6>Database Design Project</h6>
+                                    <span class="badge bg-danger">Overdue</span>
+                                </div>
+                                <p class="text-muted">CS301 - Database Systems</p>
+                                <small class="text-danger">Due: Nov 10, 2024</small>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item due-soon">
+                            <div class="timeline-marker bg-warning"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-header">
+                                    <h6>Algorithm Analysis Report</h6>
+                                    <span class="badge bg-warning">Due Tomorrow</span>
+                                </div>
+                                <p class="text-muted">CS401 - Advanced Algorithms</p>
+                                <small class="text-warning">Due: Nov 15, 2024</small>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item upcoming">
+                            <div class="timeline-marker bg-primary"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-header">
+                                    <h6>Web Development Project</h6>
+                                    <span class="badge bg-primary">Upcoming</span>
+                                </div>
+                                <p class="text-muted">CS350 - Web Technologies</p>
+                                <small class="text-primary">Due: Nov 20, 2024</small>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item completed">
+                            <div class="timeline-marker bg-success"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-header">
+                                    <h6>Math Quiz 3</h6>
+                                    <span class="badge bg-success">Completed</span>
+                                </div>
+                                <p class="text-muted">MATH201 - Calculus II</p>
+                                <small class="text-success">Completed: Nov 12, 2024</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Quick Stats</h5>
+                </div>
+                <div class="card-body">
+                    <div class="stat-item">
+                        <div class="stat-icon bg-danger">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4>1</h4>
+                            <p>Overdue</p>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon bg-warning">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4>3</h4>
+                            <p>Due This Week</p>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon bg-success">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4>8</h4>
+                            <p>Completed</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Export Calendar</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-primary">
+                            <i class="fas fa-calendar-plus me-2"></i>Add to Google Calendar
+                        </button>
+                        <button class="btn btn-outline-info">
+                            <i class="fas fa-download me-2"></i>Download iCal
+                        </button>
+                        <button class="btn btn-outline-success">
+                            <i class="fas fa-file-excel me-2"></i>Export to Excel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.calendar-nav {
+    display: flex;
+    align-items: center;
+}
+
+.calendar-legend {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    margin-right: 0.5rem;
+}
+
+#calendar {
+    padding: 1rem;
+}
+
+.fc-event {
+    border: none !important;
+    padding: 2px 4px;
+    font-size: 0.8rem;
+}
+
+.fc-event-overdue {
+    background-color: #dc3545 !important;
+}
+
+.fc-event-due-soon {
+    background-color: #ffc107 !important;
+    color: #000 !important;
+}
+
+.fc-event-upcoming {
+    background-color: #007bff !important;
+}
+
+.fc-event-completed {
+    background-color: #28a745 !important;
+}
+
+.assignment-timeline {
+    position: relative;
+}
+
+.timeline-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 30px;
+    bottom: -25px;
+    width: 2px;
+    background-color: #e9ecef;
+}
+
+.timeline-item:last-child::before {
+    display: none;
+}
+
+.timeline-marker {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    margin-right: 1rem;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.timeline-content {
+    flex: 1;
+}
+
+.timeline-header {
+    display: flex;
+    justify-content: between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.timeline-header h6 {
+    margin: 0;
+    flex: 1;
+}
+
+.timeline-header .badge {
+    margin-left: 1rem;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.stat-item:last-child {
+    margin-bottom: 0;
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+    color: white;
+}
+
+.stat-info h4 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.stat-info p {
+    margin: 0;
+    color: #666;
+    font-size: 0.9rem;
+}
+</style>
+
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/main.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/main.min.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const calendarEl = document.getElementById('calendar');
+
+    const calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        headerToolbar: false,
+        height: 600,
+        events: [
+            {
+                title: 'Database Project',
+                start: '2024-11-10',
+                className: 'fc-event-overdue',
+                extendedProps: {
+                    course: 'CS301',
+                    status: 'overdue'
+                }
+            },
+            {
+                title: 'Algorithm Report',
+                start: '2024-11-15',
+                className: 'fc-event-due-soon',
+                extendedProps: {
+                    course: 'CS401',
+                    status: 'due-soon'
+                }
+            },
+            {
+                title: 'Web Development',
+                start: '2024-11-20',
+                className: 'fc-event-upcoming',
+                extendedProps: {
+                    course: 'CS350',
+                    status: 'upcoming'
+                }
+            },
+            {
+                title: 'Math Quiz',
+                start: '2024-11-12',
+                className: 'fc-event-completed',
+                extendedProps: {
+                    course: 'MATH201',
+                    status: 'completed'
+                }
+            },
+            {
+                title: 'Physics Lab Report',
+                start: '2024-11-25',
+                className: 'fc-event-upcoming',
+                extendedProps: {
+                    course: 'PHYS101',
+                    status: 'upcoming'
+                }
+            }
+        ],
+        eventClick: function(info) {
+            alert('Assignment: ' + info.event.title + '\nCourse: ' + info.event.extendedProps.course);
+        },
+        dayCellDidMount: function(info) {
+            // Add custom styling for today
+            if (info.date.toDateString() === new Date().toDateString()) {
+                info.el.style.backgroundColor = '#e3f2fd';
+            }
+        }
+    });
+
+    calendar.render();
+
+    // Update current month display
+    function updateCurrentMonth() {
+        const currentDate = calendar.getDate();
+        const options = { year: 'numeric', month: 'long' };
+        document.getElementById('currentMonth').textContent = currentDate.toLocaleDateString('en-US', options);
+    }
+
+    updateCurrentMonth();
+
+    // Navigation buttons
+    document.getElementById('prevBtn').addEventListener('click', function() {
+        calendar.prev();
+        updateCurrentMonth();
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', function() {
+        calendar.next();
+        updateCurrentMonth();
+    });
+
+    document.getElementById('todayBtn').addEventListener('click', function() {
+        calendar.today();
+        updateCurrentMonth();
+    });
+
+    // View buttons
+    document.getElementById('monthView').addEventListener('click', function() {
+        calendar.changeView('dayGridMonth');
+        this.classList.add('btn-primary');
+        this.classList.remove('btn-outline-primary');
+        document.getElementById('weekView').classList.add('btn-outline-primary');
+        document.getElementById('weekView').classList.remove('btn-primary');
+        document.getElementById('listView').classList.add('btn-outline-primary');
+        document.getElementById('listView').classList.remove('btn-primary');
+    });
+
+    document.getElementById('weekView').addEventListener('click', function() {
+        calendar.changeView('timeGridWeek');
+        this.classList.add('btn-primary');
+        this.classList.remove('btn-outline-primary');
+        document.getElementById('monthView').classList.add('btn-outline-primary');
+        document.getElementById('monthView').classList.remove('btn-primary');
+        document.getElementById('listView').classList.add('btn-outline-primary');
+        document.getElementById('listView').classList.remove('btn-primary');
+    });
+
+    document.getElementById('listView').addEventListener('click', function() {
+        calendar.changeView('listWeek');
+        this.classList.add('btn-primary');
+        this.classList.remove('btn-outline-primary');
+        document.getElementById('monthView').classList.add('btn-outline-primary');
+        document.getElementById('monthView').classList.remove('btn-primary');
+        document.getElementById('weekView').classList.add('btn-outline-primary');
+        document.getElementById('weekView').classList.remove('btn-primary');
+    });
+});
+</script>

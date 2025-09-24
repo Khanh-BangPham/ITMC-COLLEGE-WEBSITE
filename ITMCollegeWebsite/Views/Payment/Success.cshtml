@@ -1,0 +1,71 @@
+@{
+    ViewData["Title"] = "Payment Successful";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="text-center">
+                <div class="success-icon mb-4">
+                    <i class="fas fa-check-circle text-success" style="font-size: 5rem;"></i>
+                </div>
+
+                <h2 class="text-success mb-3">Payment Successful!</h2>
+                <p class="lead text-muted mb-4">Your payment has been processed successfully.</p>
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h6 class="card-title">Transaction Details</h6>
+                        <div class="row text-start">
+                            <div class="col-6">
+                                <p><strong>Transaction ID:</strong></p>
+                                <p><strong>Amount:</strong></p>
+                                <p><strong>Date:</strong></p>
+                                <p><strong>Status:</strong></p>
+                            </div>
+                            <div class="col-6">
+                                <p class="text-muted">@ViewBag.TransactionId</p>
+                                <p class="text-muted">@(ViewBag.Amount?.ToString("C") ?? "$0.00")</p>
+                                <p class="text-muted">@DateTime.Now.ToString("MMM dd, yyyy")</p>
+                                <p><span class="badge bg-success">Completed</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                    <a href="@Url.Action("Receipt", "Payment")" class="btn btn-primary">
+                        <i class="fas fa-receipt me-1"></i>View Receipt
+                    </a>
+                    <a href="@Url.Action("Index", "Home")" class="btn btn-outline-secondary">
+                        <i class="fas fa-home me-1"></i>Back to Home
+                    </a>
+                </div>
+
+                <div class="mt-4">
+                    <small class="text-muted">
+                        A confirmation email has been sent to your registered email address.
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .success-icon {
+        animation: bounce 1s ease-in-out;
+    }
+
+    @@keyframes bounce {
+        0%, 20%, 60%, 100% {
+            transform: translateY(0);
+        }
+        40% {
+            transform: translateY(-10px);
+        }
+        80% {
+            transform: translateY(-5px);
+        }
+    }
+</style>

@@ -1,0 +1,546 @@
+@{
+    ViewData["Title"] = "Help Center";
+    ViewData["Breadcrumb"] = "Help";
+}
+
+<!-- Help Header -->
+<div class="dashboard-header">
+    <div class="row align-items-center">
+        <div class="col-md-6">
+            <h2 class="mb-1">Help Center</h2>
+            <p class="text-muted mb-0">Find answers to common questions and learn how to use the student portal.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+            <div class="d-flex flex-wrap gap-2 justify-content-md-end">
+                <button class="btn btn-outline-primary" onclick="contactSupport()">
+                    <i class="fas fa-headset me-1"></i>Contact Support
+                </button>
+                <button class="btn btn-primary-custom" onclick="requestTutorial()">
+                    <i class="fas fa-play me-1"></i>Video Tutorials
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Search Help -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form id="helpSearch" class="row g-3">
+                    <div class="col-md-8">
+                        <div class="input-group input-group-lg">
+                            <input type="text" class="form-control" name="search" placeholder="Search for help articles, guides, or FAQs...">
+                            <button class="btn btn-primary" type="submit">
+                                <i class="fas fa-search"></i> Search
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <select class="form-select form-select-lg" name="category">
+                            <option value="">All Categories</option>
+                            <option value="getting-started">Getting Started</option>
+                            <option value="courses">Courses & Registration</option>
+                            <option value="grades">Grades & Assignments</option>
+                            <option value="technical">Technical Issues</option>
+                            <option value="account">Account & Profile</option>
+                            <option value="payments">Payments & Billing</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Popular Articles -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-fire text-danger me-2"></i>Popular Help Articles
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex align-items-start p-3 bg-light rounded">
+                            <i class="fas fa-user-graduate fa-2x text-primary me-3 mt-1"></i>
+                            <div>
+                                <h6 class="mb-1">
+                                    <a href="javascript:void(0)" onclick="viewArticle('how-to-register-courses')" class="text-decoration-none">
+                                        How to Register for Courses
+                                    </a>
+                                </h6>
+                                <p class="mb-1 text-muted small">Step-by-step guide to course registration</p>
+                                <small class="text-success">
+                                    <i class="fas fa-eye me-1"></i>2,345 views
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex align-items-start p-3 bg-light rounded">
+                            <i class="fas fa-chart-line fa-2x text-success me-3 mt-1"></i>
+                            <div>
+                                <h6 class="mb-1">
+                                    <a href="javascript:void(0)" onclick="viewArticle('check-grades-gpa')" class="text-decoration-none">
+                                        How to Check Grades and GPA
+                                    </a>
+                                </h6>
+                                <p class="mb-1 text-muted small">Access your academic performance</p>
+                                <small class="text-success">
+                                    <i class="fas fa-eye me-1"></i>1,987 views
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex align-items-start p-3 bg-light rounded">
+                            <i class="fas fa-lock fa-2x text-warning me-3 mt-1"></i>
+                            <div>
+                                <h6 class="mb-1">
+                                    <a href="javascript:void(0)" onclick="viewArticle('reset-password')" class="text-decoration-none">
+                                        Reset Your Password
+                                    </a>
+                                </h6>
+                                <p class="mb-1 text-muted small">Recover access to your student account</p>
+                                <small class="text-success">
+                                    <i class="fas fa-eye me-1"></i>1,654 views
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex align-items-start p-3 bg-light rounded">
+                            <i class="fas fa-credit-card fa-2x text-info me-3 mt-1"></i>
+                            <div>
+                                <h6 class="mb-1">
+                                    <a href="javascript:void(0)" onclick="viewArticle('make-payments')" class="text-decoration-none">
+                                        How to Make Payments
+                                    </a>
+                                </h6>
+                                <p class="mb-1 text-muted small">Pay tuition and fees online</p>
+                                <small class="text-success">
+                                    <i class="fas fa-eye me-1"></i>1,432 views
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Help Categories -->
+<div class="row g-4 mb-4">
+    <!-- Getting Started -->
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-rocket text-primary me-2"></i>Getting Started
+                </h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <a href="javascript:void(0)" onclick="viewArticle('student-portal-overview')" class="text-decoration-none">
+                            <i class="fas fa-circle fa-xs text-primary me-2"></i>
+                            Student Portal Overview
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="javascript:void(0)" onclick="viewArticle('first-time-login')" class="text-decoration-none">
+                            <i class="fas fa-circle fa-xs text-primary me-2"></i>
+                            First Time Login Guide
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="javascript:void(0)" onclick="viewArticle('setup-profile')" class="text-decoration-none">
+                            <i class="fas fa-circle fa-xs text-primary me-2"></i>
+                            Setting Up Your Profile
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="javascript:void(0)" onclick="viewArticle('navigation-tips')" class="text-decoration-none">
+                            <i class="fas fa-circle fa-xs text-primary me-2"></i>
+                            Navigation Tips and Shortcuts
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="javascript:void(0)" onclick="viewArticle('mobile-app')" class="text-decoration-none">
+                            <i class="fas fa-circle fa-xs text-primary me-2"></i>
+                            Using the Mobile App
+                        </a>
+                    </li>
+                </ul>
+                <a href="javascript:void(0)" onclick="viewCategory('getting-started')" class="btn btn-sm btn-outline-primary">
+                    View All Articles
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Courses & Registration -->
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-book text-success me-2"></i>Courses & Registration
+                </h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <a href="javascript:void(0)" onclick="viewArticle('course-registration')" class="text-decoration-none">
+                            <i class="fas fa-circle fa-xs text-success me-2"></i>
+                            Course Registration Process
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="javascript:void(0)" onclick="viewArticle('drop-add-courses')" class="text-decoration-none">
+                            <i class="fas fa-circle fa-xs text-success me-2"></i>
+                            How to Drop/Add Courses
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="javascript:void(0)" onclick="viewArticle('waitlist-courses')" class="text-decoration-none">
+                            <i class="fas fa-circle fa-xs text-success me-2"></i>
+                            Understanding Waitlists
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="javascript:void(0)" onclick="viewArticle('course-materials')" class="text-decoration-none">
+                            <i class="fas fa-circle fa-xs text-success me-2"></i>
+                            Accessing Course Materials
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="javascript:void(0)" onclick="viewArticle('class-schedules')" class="text-decoration-none">
+                            <i class="fas fa-circle fa-xs text-success me-2"></i>
+                            Viewing Class Schedules
+                        </a>
+                    </li>
+                </ul>
+                <a href="javascript:void(0)" onclick="viewCategory('courses')" class="btn btn-sm btn-outline-success">
+                    View All Articles
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grades & Assignments -->
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-bar text-info me-2"></i>Grades & Assignments
+                </h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <a href="javascript:void(0)" onclick="viewArticle('view-grades')" class="text-decoration-none">
+                            <i class="fas fa-circle fa-xs text-info me-2"></i>
+                            How to View Your Grades
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="javascript:void(0)" onclick="viewArticle('assignment-submission')" class="text-decoration-none">
+                            <i class="fas fa-circle fa-xs text-info me-2"></i>
+                            Submitting Assignments
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="javascript:void(0)" onclick="viewArticle('grade-disputes')" class="text-decoration-none">
+                            <i class="fas fa-circle fa-xs text-info me-2"></i>
+                            Grade Dispute Process
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="javascript:void(0)" onclick="viewArticle('transcript-requests')" class="text-decoration-none">
+                            <i class="fas fa-circle fa-xs text-info me-2"></i>
+                            Requesting Transcripts
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="javascript:void(0)" onclick="viewArticle('gpa-calculation')" class="text-decoration-none">
+                            <i class="fas fa-circle fa-xs text-info me-2"></i>
+                            Understanding GPA Calculation
+                        </a>
+                    </li>
+                </ul>
+                <a href="javascript:void(0)" onclick="viewCategory('grades')" class="btn btn-sm btn-outline-info">
+                    View All Articles
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technical Issues -->
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-wrench text-warning me-2"></i>Technical Issues
+                </h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <a href="javascript:void(0)" onclick="viewArticle('browser-requirements')" class="text-decoration-none">
+                            <i class="fas fa-circle fa-xs text-warning me-2"></i>
+                            Browser Requirements
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="javascript:void(0)" onclick="viewArticle('clear-cache')" class="text-decoration-none">
+                            <i class="fas fa-circle fa-xs text-warning me-2"></i>
+                            Clearing Browser Cache
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="javascript:void(0)" onclick="viewArticle('login-problems')" class="text-decoration-none">
+                            <i class="fas fa-circle fa-xs text-warning me-2"></i>
+                            Troubleshooting Login Problems
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="javascript:void(0)" onclick="viewArticle('file-upload-issues')" class="text-decoration-none">
+                            <i class="fas fa-circle fa-xs text-warning me-2"></i>
+                            File Upload Issues
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="javascript:void(0)" onclick="viewArticle('system-requirements')" class="text-decoration-none">
+                            <i class="fas fa-circle fa-xs text-warning me-2"></i>
+                            System Requirements
+                        </a>
+                    </li>
+                </ul>
+                <a href="javascript:void(0)" onclick="viewCategory('technical')" class="btn btn-sm btn-outline-warning">
+                    View All Articles
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-lightning-bolt text-warning me-2"></i>Quick Actions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-3 col-6 mb-3">
+                        <button class="btn btn-outline-primary btn-lg w-100" onclick="downloadUserGuide()">
+                            <i class="fas fa-download fa-2x mb-2"></i>
+                            <br>Download<br>User Guide
+                        </button>
+                    </div>
+                    <div class="col-md-3 col-6 mb-3">
+                        <button class="btn btn-outline-success btn-lg w-100" onclick="watchTutorials()">
+                            <i class="fas fa-play fa-2x mb-2"></i>
+                            <br>Video<br>Tutorials
+                        </button>
+                    </div>
+                    <div class="col-md-3 col-6 mb-3">
+                        <button class="btn btn-outline-info btn-lg w-100" onclick="systemStatus()">
+                            <i class="fas fa-server fa-2x mb-2"></i>
+                            <br>System<br>Status
+                        </button>
+                    </div>
+                    <div class="col-md-3 col-6 mb-3">
+                        <button class="btn btn-outline-danger btn-lg w-100" onclick="reportProblem()">
+                            <i class="fas fa-bug fa-2x mb-2"></i>
+                            <br>Report<br>Problem
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Frequently Asked Questions -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-question-circle text-info me-2"></i>Frequently Asked Questions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="accordion" id="faqAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faq1">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+                                How do I reset my password?
+                            </button>
+                        </h2>
+                        <div id="collapse1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                To reset your password, click on the "Forgot Password" link on the login page. Enter your student ID or email address, and follow the instructions sent to your registered email. If you don't receive the email within 5 minutes, check your spam folder or contact IT support.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faq2">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+                                When is the registration deadline?
+                            </button>
+                        </h2>
+                        <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Registration deadlines vary by semester. For Spring 2024, the deadline is February 5, 2024 at 11:59 PM. You can find all important dates in your student portal under "Academic Calendar" or contact the Registrar's office for specific deadline information.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faq3">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+                                How do I access course materials?
+                            </button>
+                        </h2>
+                        <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Course materials are available in the "Materials" section of your student portal. Navigate to Materials from the main menu, then select the specific course. You can download lectures, assignments, readings, and other course resources. If materials are missing, contact your instructor directly.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faq4">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4">
+                                Can I drop a course after registration?
+                            </button>
+                        </h2>
+                        <div id="collapse4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Yes, you can drop courses during the add/drop period, typically the first two weeks of the semester. Go to Registration → Current Registration and click the drop button next to the course. After the add/drop period, you'll need to withdraw from the course through the Registrar's office, which may affect your transcript and refund eligibility.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faq5">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse5">
+                                How do I contact my academic advisor?
+                            </button>
+                        </h2>
+                        <div id="collapse5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Your academic advisor's contact information is available in your student portal under "Profile" → "Academic Information." You can also schedule appointments through the "Support" section or call the Student Services office. Most advisors offer both in-person and virtual meeting options.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <a href="javascript:void(0)" onclick="viewAllFAQs()" class="btn btn-outline-primary">
+                        View All FAQs
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function viewArticle(articleId) {
+            window.location.href = `/Student/Help/Article/${articleId}`;
+        }
+
+        function viewCategory(category) {
+            window.location.href = `/Student/Help/Category/${category}`;
+        }
+
+        function viewAllFAQs() {
+            window.location.href = '/Student/Help/FAQs';
+        }
+
+        function contactSupport() {
+            window.location.href = '/Student/Support';
+        }
+
+        function requestTutorial() {
+            window.location.href = '/Student/Help/Tutorials';
+        }
+
+        function downloadUserGuide() {
+            window.location.href = '/Student/Help/Downloads/UserGuide.pdf';
+        }
+
+        function watchTutorials() {
+            window.location.href = '/Student/Help/Tutorials';
+        }
+
+        function systemStatus() {
+            window.open('/Student/Help/SystemStatus', '_blank');
+        }
+
+        function reportProblem() {
+            window.location.href = '/Student/Support?category=technical';
+        }
+
+        // Search form submission
+        document.getElementById('helpSearch').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const params = new URLSearchParams(formData);
+            window.location.href = '/Student/Help/Search?' + params.toString();
+        });
+
+        // Track article views for analytics
+        function trackArticleView(articleId) {
+            fetch('/Student/Help/TrackView', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ articleId: articleId })
+            });
+        }
+
+        // Auto-complete for search
+        document.querySelector('[name="search"]').addEventListener('input', function() {
+            const query = this.value;
+            if (query.length > 2) {
+                fetch(`/Student/Help/SearchSuggestions?q=${encodeURIComponent(query)}`)
+                    .then(response => response.json())
+                    .then(suggestions => {
+                        // You could implement a dropdown with suggestions here
+                        console.log('Search suggestions:', suggestions);
+                    });
+            }
+        });
+
+        // Feedback on articles
+        function rateArticle(articleId, rating) {
+            fetch('/Student/Help/RateArticle', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ articleId: articleId, rating: rating })
+            }).then(response => {
+                if (response.ok) {
+                    alert('Thank you for your feedback!');
+                }
+            });
+        }
+    </script>
+}

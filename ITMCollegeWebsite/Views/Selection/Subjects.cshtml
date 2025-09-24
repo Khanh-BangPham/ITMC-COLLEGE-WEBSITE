@@ -1,0 +1,608 @@
+@model ITMCollegeWebsite.ViewModels.SubjectSelectionViewModel
+
+@{
+    ViewData["Title"] = "Subject Selection";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Progress Steps -->
+            <div class="selection-progress mb-4">
+                <div class="progress-container">
+                    <div class="progress-step active">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Subject Selection</div>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Payment</div>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Confirmation</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Welcome Message -->
+            <div class="alert alert-success" role="alert">
+                <h5 class="alert-heading">Congratulations! Your application has been accepted.</h5>
+                <p class="mb-0">Please select your subjects for the upcoming semester and proceed with the fee payment to complete your enrollment.</p>
+            </div>
+            
+            <div class="row">
+                <!-- Subject Selection Form -->
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Subject Selection - Semester @Model.SemesterNumber</h5>
+                            <small class="text-muted">@Model.CourseName • Academic Year @Model.AcademicYear</small>
+                        </div>
+                        <div class="card-body">
+                            <form asp-action="SaveSelection" method="post" id="subjectForm">
+                                <input asp-for="AdmissionId" type="hidden" />
+                                <input asp-for="SemesterNumber" type="hidden" />
+                                
+                                <!-- Core Subjects -->
+                                <div class="subject-category mb-4">
+                                    <h6 class="category-title">
+                                        <i class="fas fa-star text-warning me-2"></i>
+                                        Core Subjects (Mandatory)
+                                    </h6>
+                                    <div class="subjects-grid">
+                                        @foreach(var subject in Model.CoreSubjects)
+                                        {
+                                            <div class="subject-card core-subject">
+                                                <input type="checkbox" class="subject-checkbox" 
+                                                       name="SelectedSubjects" value="@subject.Id" 
+                                                       checked disabled>
+                                                <div class="subject-info">
+                                                    <h6 class="subject-name">@subject.Name</h6>
+                                                    <div class="subject-details">
+                                                        <span class="subject-code">@subject.Code</span>
+                                                        <span class="subject-credits">@subject.Credits Credits</span>
+                                                    </div>
+                                                    <div class="subject-description">
+                                                        @subject.Description
+                                                    </div>
+                                                    <div class="subject-meta">
+                                                        <span class="badge bg-warning">Core</span>
+                                                        <span class="text-muted">• @subject.Semester Semester</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                                
+                                <!-- Elective Subjects -->
+                                <div class="subject-category mb-4">
+                                    <h6 class="category-title">
+                                        <i class="fas fa-layer-group text-info me-2"></i>
+                                        Elective Subjects (Choose @Model.MinElectives - @Model.MaxElectives)
+                                    </h6>
+                                    <div class="subjects-grid">
+                                        @foreach(var subject in Model.ElectiveSubjects)
+                                        {
+                                            <div class="subject-card elective-subject">
+                                                <input type="checkbox" class="subject-checkbox elective-checkbox" 
+                                                       name="SelectedSubjects" value="@subject.Id">
+                                                <div class="subject-info">
+                                                    <h6 class="subject-name">@subject.Name</h6>
+                                                    <div class="subject-details">
+                                                        <span class="subject-code">@subject.Code</span>
+                                                        <span class="subject-credits">@subject.Credits Credits</span>
+                                                    </div>
+                                                    <div class="subject-description">
+                                                        @subject.Description
+                                                    </div>
+                                                    <div class="subject-meta">
+                                                        <span class="badge bg-info">Elective</span>
+                                                        <span class="text-muted">• Faculty: @subject.Faculty</span>
+                                                    </div>
+                                                    <div class="subject-prerequisites">
+                                                        @if(!string.IsNullOrEmpty(subject.Prerequisites))
+                                                        {
+                                                            <small class="text-muted">
+                                                                <i class="fas fa-info-circle me-1"></i>
+                                                                Prerequisites: @subject.Prerequisites
+                                                            </small>
+                                                        }
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                                
+                                <!-- Optional Subjects -->
+                                @if(Model.OptionalSubjects.Any())
+                                {
+                                    <div class="subject-category mb-4">
+                                        <h6 class="category-title">
+                                            <i class="fas fa-plus-circle text-success me-2"></i>
+                                            Optional Subjects (Enhancement)
+                                        </h6>
+                                        <div class="subjects-grid">
+                                            @foreach(var subject in Model.OptionalSubjects)
+                                            {
+                                                <div class="subject-card optional-subject">
+                                                    <input type="checkbox" class="subject-checkbox optional-checkbox" 
+                                                           name="SelectedSubjects" value="@subject.Id">
+                                                    <div class="subject-info">
+                                                        <h6 class="subject-name">@subject.Name</h6>
+                                                        <div class="subject-details">
+                                                            <span class="subject-code">@subject.Code</span>
+                                                            <span class="subject-credits">@subject.Credits Credits</span>
+                                                        </div>
+                                                        <div class="subject-description">
+                                                            @subject.Description
+                                                        </div>
+                                                        <div class="subject-meta">
+                                                            <span class="badge bg-success">Optional</span>
+                                                            <span class="text-muted">• Additional Fee: $@subject.AdditionalFee</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                }
+                                
+                                <!-- Selection Summary -->
+                                <div class="selection-summary">
+                                    <div class="alert alert-light">
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <strong>Total Credits Selected:</strong>
+                                                <span id="totalCredits" class="badge bg-primary ms-2">@Model.CoreSubjects.Sum(s => s.Credits)</span>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <strong>Electives Selected:</strong>
+                                                <span id="electiveCount" class="badge bg-info ms-2">0</span>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <strong>Status:</strong>
+                                                <span id="selectionStatus" class="badge bg-warning ms-2">Incomplete</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Action Buttons -->
+                                <div class="form-actions">
+                                    <div class="d-flex justify-content-between">
+                                        <a href="@Url.Action("CheckStatus", "Status")" class="btn btn-outline-secondary">
+                                            <i class="fas fa-arrow-left me-2"></i>Back to Status
+                                        </a>
+                                        <div>
+                                            <button type="button" class="btn btn-outline-primary me-2" onclick="saveAsDraft()">
+                                                <i class="fas fa-save me-2"></i>Save as Draft
+                                            </button>
+                                            <button type="submit" class="btn btn-primary" id="proceedButton" disabled>
+                                                <i class="fas fa-arrow-right me-2"></i>Proceed to Payment
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Selection Info -->
+                <div class="col-lg-4">
+                    <!-- Student Info -->
+                    <div class="card mb-3">
+                        <div class="card-header">
+                            <h6 class="mb-0">Student Information</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="student-details">
+                                <p><strong>Name:</strong> @Model.StudentName</p>
+                                <p><strong>Student ID:</strong> @Model.StudentId</p>
+                                <p><strong>Course:</strong> @Model.CourseName</p>
+                                <p><strong>Semester:</strong> @Model.SemesterNumber</p>
+                                <p class="mb-0"><strong>Academic Year:</strong> @Model.AcademicYear</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Selection Requirements -->
+                    <div class="card mb-3">
+                        <div class="card-header">
+                            <h6 class="mb-0">Selection Requirements</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="requirement-list">
+                                <div class="requirement-item">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <span>Core Subjects: @Model.CoreSubjects.Count() (Mandatory)</span>
+                                </div>
+                                <div class="requirement-item">
+                                    <i class="fas fa-info-circle text-info me-2"></i>
+                                    <span>Electives: @Model.MinElectives - @Model.MaxElectives subjects</span>
+                                </div>
+                                <div class="requirement-item">
+                                    <i class="fas fa-graduation-cap text-warning me-2"></i>
+                                    <span>Minimum Credits: @Model.MinCredits</span>
+                                </div>
+                                <div class="requirement-item">
+                                    <i class="fas fa-clock text-muted me-2"></i>
+                                    <span>Selection Deadline: @Model.SelectionDeadline.ToString("MMM dd, yyyy")</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Timetable Preview -->
+                    <div class="card mb-3">
+                        <div class="card-header">
+                            <h6 class="mb-0">Timetable Preview</h6>
+                        </div>
+                        <div class="card-body">
+                            <div id="timetablePreview">
+                                <p class="text-muted text-center">Select subjects to preview timetable</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Help & Support -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h6 class="mb-0">Need Help?</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="help-content">
+                                <p class="mb-3">Having trouble with subject selection?</p>
+                                <div class="contact-options">
+                                    <div class="contact-item mb-2">
+                                        <i class="fas fa-phone text-primary me-2"></i>
+                                        <span>Academic Office: +1 (555) 123-4567</span>
+                                    </div>
+                                    <div class="contact-item mb-2">
+                                        <i class="fas fa-envelope text-primary me-2"></i>
+                                        <span>academics@itmcollege.edu</span>
+                                    </div>
+                                    <div class="contact-item">
+                                        <i class="fas fa-clock text-primary me-2"></i>
+                                        <span>Mon-Fri: 9 AM - 5 PM</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .selection-progress {
+        margin: 2rem 0;
+    }
+    
+    .progress-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 2rem;
+    }
+    
+    .progress-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        z-index: 1;
+    }
+    
+    .step-number {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #e9ecef;
+        color: #6c757d;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+    }
+    
+    .progress-step.active .step-number {
+        background: #007bff;
+        color: white;
+    }
+    
+    .progress-line {
+        width: 100px;
+        height: 2px;
+        background: #e9ecef;
+        margin: 0 1rem;
+    }
+    
+    .step-label {
+        font-size: 0.875rem;
+        color: #6c757d;
+        text-align: center;
+    }
+    
+    .progress-step.active .step-label {
+        color: #495057;
+        font-weight: 500;
+    }
+    
+    .category-title {
+        color: #495057;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid #dee2e6;
+    }
+    
+    .subjects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+    
+    .subject-card {
+        border: 2px solid #dee2e6;
+        border-radius: 0.5rem;
+        padding: 1rem;
+        background: white;
+        transition: all 0.2s;
+        cursor: pointer;
+        position: relative;
+    }
+    
+    .subject-card:hover {
+        border-color: #007bff;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .subject-card.selected {
+        border-color: #28a745;
+        background: #f8fff8;
+    }
+    
+    .subject-card.core-subject {
+        border-color: #ffc107;
+        background: #fffcf0;
+    }
+    
+    .subject-checkbox {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        transform: scale(1.2);
+    }
+    
+    .subject-name {
+        color: #495057;
+        margin-bottom: 0.5rem;
+        margin-right: 2rem;
+    }
+    
+    .subject-details {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .subject-code {
+        font-family: monospace;
+        background: #e9ecef;
+        padding: 0.25rem 0.5rem;
+        border-radius: 0.25rem;
+        font-size: 0.8rem;
+        font-weight: bold;
+    }
+    
+    .subject-credits {
+        color: #6c757d;
+        font-size: 0.9rem;
+    }
+    
+    .subject-description {
+        color: #6c757d;
+        font-size: 0.9rem;
+        margin-bottom: 0.75rem;
+        line-height: 1.4;
+    }
+    
+    .subject-meta {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .subject-prerequisites {
+        margin-top: 0.5rem;
+    }
+    
+    .selection-summary {
+        margin: 2rem 0;
+    }
+    
+    .requirement-item {
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+    }
+    
+    .contact-item {
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+    }
+    
+    .form-actions {
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid #dee2e6;
+    }
+    
+    @@media (max-width: 768px) {
+        .subjects-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .progress-container {
+            flex-direction: column;
+        }
+        
+        .progress-line {
+            width: 2px;
+            height: 50px;
+            margin: 0.5rem 0;
+        }
+    }
+</style>
+
+<script>
+    let selectedElectives = 0;
+    let totalCredits = @Model.CoreSubjects.Sum(s => s.Credits);
+    const minElectives = @Model.MinElectives;
+    const maxElectives = @Model.MaxElectives;
+    const minCredits = @Model.MinCredits;
+    
+    // Initialize
+    updateSummary();
+    
+    // Subject card click handlers
+    document.querySelectorAll('.subject-card').forEach(card => {
+        card.addEventListener('click', function() {
+            const checkbox = this.querySelector('.subject-checkbox');
+            if (!checkbox.disabled) {
+                checkbox.checked = !checkbox.checked;
+                checkbox.dispatchEvent(new Event('change'));
+            }
+        });
+    });
+    
+    // Elective checkbox handlers
+    document.querySelectorAll('.elective-checkbox').forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+            const card = this.closest('.subject-card');
+            const credits = parseInt(this.dataset.credits || 3);
+            
+            if (this.checked) {
+                if (selectedElectives >= maxElectives) {
+                    this.checked = false;
+                    alert(`You can select maximum ${maxElectives} elective subjects.`);
+                    return;
+                }
+                selectedElectives++;
+                totalCredits += credits;
+                card.classList.add('selected');
+            } else {
+                selectedElectives--;
+                totalCredits -= credits;
+                card.classList.remove('selected');
+            }
+            
+            updateSummary();
+            updateTimetablePreview();
+        });
+    });
+    
+    // Optional checkbox handlers
+    document.querySelectorAll('.optional-checkbox').forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+            const card = this.closest('.subject-card');
+            const credits = parseInt(this.dataset.credits || 2);
+            
+            if (this.checked) {
+                totalCredits += credits;
+                card.classList.add('selected');
+            } else {
+                totalCredits -= credits;
+                card.classList.remove('selected');
+            }
+            
+            updateSummary();
+        });
+    });
+    
+    function updateSummary() {
+        document.getElementById('totalCredits').textContent = totalCredits;
+        document.getElementById('electiveCount').textContent = selectedElectives;
+        
+        const statusElement = document.getElementById('selectionStatus');
+        const proceedButton = document.getElementById('proceedButton');
+        
+        if (selectedElectives >= minElectives && selectedElectives <= maxElectives && totalCredits >= minCredits) {
+            statusElement.textContent = 'Complete';
+            statusElement.className = 'badge bg-success ms-2';
+            proceedButton.disabled = false;
+        } else {
+            statusElement.textContent = 'Incomplete';
+            statusElement.className = 'badge bg-warning ms-2';
+            proceedButton.disabled = true;
+        }
+    }
+    
+    function updateTimetablePreview() {
+        const preview = document.getElementById('timetablePreview');
+        const selectedSubjects = document.querySelectorAll('.subject-checkbox:checked:not([disabled])');
+        
+        if (selectedSubjects.length === 0) {
+            preview.innerHTML = '<p class="text-muted text-center">Select subjects to preview timetable</p>';
+            return;
+        }
+        
+        let timetableHtml = '<div class="timetable-preview">';
+        selectedSubjects.forEach(checkbox => {
+            const card = checkbox.closest('.subject-card');
+            const subjectName = card.querySelector('.subject-name').textContent;
+            timetableHtml += `<div class="timetable-item">${subjectName}</div>`;
+        });
+        timetableHtml += '</div>';
+        
+        preview.innerHTML = timetableHtml;
+    }
+    
+    function saveAsDraft() {
+        const formData = new FormData(document.getElementById('subjectForm'));
+        
+        fetch('@Url.Action("SaveDraft", "Selection")', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert('Selection saved as draft!');
+            } else {
+                alert('Failed to save draft. Please try again.');
+            }
+        });
+    }
+    
+    // Form submission
+    document.getElementById('subjectForm').addEventListener('submit', function(e) {
+        if (selectedElectives < minElectives) {
+            e.preventDefault();
+            alert(`Please select at least ${minElectives} elective subjects.`);
+            return;
+        }
+        
+        if (selectedElectives > maxElectives) {
+            e.preventDefault();
+            alert(`Please select maximum ${maxElectives} elective subjects.`);
+            return;
+        }
+        
+        if (totalCredits < minCredits) {
+            e.preventDefault();
+            alert(`Minimum ${minCredits} credits required.`);
+            return;
+        }
+    });
+</script>

@@ -1,0 +1,85 @@
+@{
+    ViewData["Title"] = "Download Forms";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Download Forms</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="mb-0">
+                        <i class="fas fa-download me-2"></i>Download Admission Forms
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-file-pdf text-danger mb-3" style="font-size: 3rem;"></i>
+                                    <h5 class="card-title">Admission Application Form</h5>
+                                    <p class="card-text text-muted">
+                                        Download the official admission application form. Fill it out completely and submit with your application.
+                                    </p>
+                                    <a href="@Url.Action("DownloadBlankFormPdf", "Admission")" class="btn btn-primary-custom">
+                                        <i class="fas fa-download me-2"></i>Download PDF
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-file-alt text-info mb-3" style="font-size: 3rem;"></i>
+                                    <h5 class="card-title">Requirements Checklist</h5>
+                                    <p class="card-text text-muted">
+                                        View the complete list of required documents and requirements for admission.
+                                    </p>
+                                    <a href="@Url.Action("Requirements", "Admission")" class="btn btn-outline-primary">
+                                        <i class="fas fa-list me-2"></i>View Requirements
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="alert alert-info">
+                                <h5 class="alert-heading">
+                                    <i class="fas fa-info-circle me-2"></i>Important Notes
+                                </h5>
+                                <ul class="mb-0">
+                                    <li>Please download and fill out the application form completely</li>
+                                    <li>Ensure all required documents are attached before submission</li>
+                                    <li>Submit your application online through our portal</li>
+                                    <li>Keep a copy of all submitted documents for your records</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-12 text-center">
+                            <a href="@Url.Action("Apply", "Admission")" class="btn btn-primary-custom btn-lg">
+                                <i class="fas fa-paper-plane me-2"></i>Start Your Application
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,757 @@
+@{
+    ViewData["Title"] = "Overdue Assignments";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-header">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <h3 class="page-title">Overdue Assignments</h3>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="/Student/Dashboard">Dashboard</a></li>
+                                <li class="breadcrumb-item"><a href="/Student/Assignments">Assignments</a></li>
+                                <li class="breadcrumb-item active">Overdue</li>
+                            </ol>
+                        </nav>
+                    </div>
+                    <div class="col-auto">
+                        <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#bulkExtensionModal">
+                            <i class="fas fa-clock me-2"></i>Request Bulk Extension
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Banner -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-exclamation-triangle fa-2x me-3"></i>
+                    <div>
+                        <h5 class="alert-heading mb-1">Action Required!</h5>
+                        <p class="mb-0">You have <strong>3 overdue assignments</strong>. Late submission penalties apply. Contact your instructors immediately if you need extensions.</p>
+                    </div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Penalty Information -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="penalty-card critical">
+                <div class="penalty-icon">
+                    <i class="fas fa-exclamation-circle"></i>
+                </div>
+                <div class="penalty-content">
+                    <h4>-30%</h4>
+                    <p>Maximum Penalty<br><small>After 5 days overdue</small></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="penalty-card high">
+                <div class="penalty-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="penalty-content">
+                    <h4>3</h4>
+                    <p>Days Average<br><small>Overdue period</small></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="penalty-card medium">
+                <div class="penalty-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="penalty-content">
+                    <h4>245</h4>
+                    <p>Points at Risk<br><small>Total possible loss</small></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overdue Assignments List -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Overdue Assignments - Immediate Action Required
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="overdue-assignments">
+                        <!-- Critical Overdue -->
+                        <div class="assignment-item critical-overdue">
+                            <div class="overdue-indicator critical">
+                                <div class="days-overdue">5</div>
+                                <div class="days-label">DAYS</div>
+                            </div>
+                            <div class="assignment-content">
+                                <div class="assignment-header">
+                                    <div class="assignment-title">
+                                        <h5>Database Design Project</h5>
+                                        <span class="course-badge danger">CS301 - Database Systems</span>
+                                    </div>
+                                    <div class="penalty-info">
+                                        <span class="badge bg-danger">CRITICAL</span>
+                                        <div class="penalty-calculation">
+                                            <span class="original-points">100 pts</span>
+                                            <span class="penalty-deduction">-30%</span>
+                                            <span class="final-points">70 pts max</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="assignment-details">
+                                    <div class="overdue-timeline">
+                                        <div class="timeline-item">
+                                            <span class="timeline-date">Nov 10, 2024</span>
+                                            <span class="timeline-event">Original Due Date</span>
+                                        </div>
+                                        <div class="timeline-item current">
+                                            <span class="timeline-date">Nov 15, 2024</span>
+                                            <span class="timeline-event">Today (5 days overdue)</span>
+                                        </div>
+                                    </div>
+                                    <div class="penalty-breakdown">
+                                        <div class="penalty-day">
+                                            <span>Days 1-2:</span>
+                                            <span>-10% penalty (-10 pts)</span>
+                                        </div>
+                                        <div class="penalty-day">
+                                            <span>Days 3-4:</span>
+                                            <span>-20% penalty (-20 pts)</span>
+                                        </div>
+                                        <div class="penalty-day current">
+                                            <span>Day 5+:</span>
+                                            <span>-30% penalty (-30 pts)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="assignment-actions">
+                                    <a href="/Student/Assignments/Submit/@ViewBag.AssignmentId" class="btn btn-danger">
+                                        <i class="fas fa-upload me-1"></i>SUBMIT NOW
+                                    </a>
+                                    <button class="btn btn-outline-warning" data-bs-toggle="modal" data-bs-target="#extensionModal" data-assignment="Database Design Project">
+                                        <i class="fas fa-clock me-1"></i>Request Extension
+                                    </button>
+                                    <a href="@Url.Action("Index", "Messages", new { area = "Student", recipientType = "instructor", subject = "Assignment Question" })" class="btn btn-outline-info">
+                                        <i class="fas fa-envelope me-1"></i>Contact Instructor
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- High Priority Overdue -->
+                        <div class="assignment-item high-overdue">
+                            <div class="overdue-indicator high">
+                                <div class="days-overdue">2</div>
+                                <div class="days-label">DAYS</div>
+                            </div>
+                            <div class="assignment-content">
+                                <div class="assignment-header">
+                                    <div class="assignment-title">
+                                        <h5>Algorithm Analysis Report</h5>
+                                        <span class="course-badge warning">CS401 - Advanced Algorithms</span>
+                                    </div>
+                                    <div class="penalty-info">
+                                        <span class="badge bg-warning text-dark">HIGH PRIORITY</span>
+                                        <div class="penalty-calculation">
+                                            <span class="original-points">75 pts</span>
+                                            <span class="penalty-deduction">-10%</span>
+                                            <span class="final-points">67.5 pts max</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="assignment-details">
+                                    <div class="overdue-timeline">
+                                        <div class="timeline-item">
+                                            <span class="timeline-date">Nov 13, 2024</span>
+                                            <span class="timeline-event">Original Due Date</span>
+                                        </div>
+                                        <div class="timeline-item current">
+                                            <span class="timeline-date">Nov 15, 2024</span>
+                                            <span class="timeline-event">Today (2 days overdue)</span>
+                                        </div>
+                                    </div>
+                                    <div class="instructor-message">
+                                        <i class="fas fa-comment text-warning"></i>
+                                        <strong>Prof. Smith:</strong> "Please submit as soon as possible. Extension may be possible if requested today."
+                                    </div>
+                                </div>
+                                <div class="assignment-actions">
+                                    <a href="/Student/Assignments/Submit/@ViewBag.AssignmentId" class="btn btn-warning">
+                                        <i class="fas fa-upload me-1"></i>Submit Now
+                                    </a>
+                                    <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#extensionModal" data-assignment="Algorithm Analysis Report">
+                                        <i class="fas fa-clock me-1"></i>Request Extension
+                                    </button>
+                                    <a href="/Student/Assignments/Details/@ViewBag.AssignmentId" class="btn btn-outline-secondary">
+                                        <i class="fas fa-eye me-1"></i>View Details
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Medium Priority Overdue -->
+                        <div class="assignment-item medium-overdue">
+                            <div class="overdue-indicator medium">
+                                <div class="days-overdue">1</div>
+                                <div class="days-label">DAY</div>
+                            </div>
+                            <div class="assignment-content">
+                                <div class="assignment-header">
+                                    <div class="assignment-title">
+                                        <h5>Physics Lab Report</h5>
+                                        <span class="course-badge info">PHYS201 - Physics II</span>
+                                    </div>
+                                    <div class="penalty-info">
+                                        <span class="badge bg-info">MEDIUM</span>
+                                        <div class="penalty-calculation">
+                                            <span class="original-points">50 pts</span>
+                                            <span class="penalty-deduction">-5%</span>
+                                            <span class="final-points">47.5 pts max</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="assignment-details">
+                                    <div class="overdue-timeline">
+                                        <div class="timeline-item">
+                                            <span class="timeline-date">Nov 14, 2024</span>
+                                            <span class="timeline-event">Original Due Date</span>
+                                        </div>
+                                        <div class="timeline-item current">
+                                            <span class="timeline-date">Nov 15, 2024</span>
+                                            <span class="timeline-event">Today (1 day overdue)</span>
+                                        </div>
+                                    </div>
+                                    <div class="grace-period">
+                                        <i class="fas fa-info-circle text-info"></i>
+                                        <span>Grace period: Minimal penalty if submitted within 24 hours</span>
+                                    </div>
+                                </div>
+                                <div class="assignment-actions">
+                                    <a href="/Student/Assignments/Submit/@ViewBag.AssignmentId" class="btn btn-info">
+                                        <i class="fas fa-upload me-1"></i>Submit Today
+                                    </a>
+                                    <a href="/Student/Assignments/Details/@ViewBag.AssignmentId" class="btn btn-outline-primary">
+                                        <i class="fas fa-eye me-1"></i>View Requirements
+                                    </a>
+                                    <button class="btn btn-outline-success">
+                                        <i class="fas fa-download me-1"></i>Lab Template
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-light">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <small class="text-muted">
+                                <i class="fas fa-info-circle me-1"></i>
+                                Late penalties are automatically calculated. Contact instructors for special circumstances.
+                            </small>
+                        </div>
+                        <div class="col-auto">
+                            <a href="/Student/Support" class="btn btn-sm btn-outline-primary">
+                                <i class="fas fa-life-ring me-1"></i>Get Help
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tips Section -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card border-info">
+                <div class="card-header bg-info text-white">
+                    <h6 class="card-title mb-0">
+                        <i class="fas fa-lightbulb me-2"></i>Tips to Avoid Future Overdue Assignments
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Set up calendar reminders 2-3 days before due dates</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Break large assignments into smaller tasks</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Start working on assignments early</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Use the assignment calendar feature</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Join study groups for accountability</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Reach out to instructors if you need help</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Extension Request Modal -->
+<div class="modal fade" id="extensionModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Request Extension</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" asp-action="RequestExtension">
+                <div class="modal-body">
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Extension requests for overdue assignments require instructor approval and may still incur penalties.
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Assignment</label>
+                        <input type="text" class="form-control" id="assignmentName" readonly>
+                        <input type="hidden" name="assignmentId" id="assignmentId">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Reason for Extension</label>
+                        <textarea class="form-control" rows="4" name="reason" placeholder="Please provide a detailed explanation for why you need an extension..." required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Requested New Due Date</label>
+                        <input type="date" class="form-control" name="requestedDate" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Supporting Documentation (Optional)</label>
+                        <input type="file" class="form-control" name="documentation" accept=".pdf,.doc,.docx,.jpg,.png">
+                        <small class="form-text text-muted">Upload medical certificates, emergency documentation, etc.</small>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-warning">Submit Extension Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Bulk Extension Modal -->
+<div class="modal fade" id="bulkExtensionModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Request Bulk Extension</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" asp-action="RequestBulkExtension">
+                <div class="modal-body">
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Request extension for multiple overdue assignments. This requires special approval from the academic office.
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Select Assignments</label>
+                        <div class="assignment-checklist">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="assignmentIds" value="1" id="bulk1">
+                                <label class="form-check-label" for="bulk1">
+                                    Database Design Project (5 days overdue) - CS301
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="assignmentIds" value="2" id="bulk2">
+                                <label class="form-check-label" for="bulk2">
+                                    Algorithm Analysis Report (2 days overdue) - CS401
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="assignmentIds" value="3" id="bulk3">
+                                <label class="form-check-label" for="bulk3">
+                                    Physics Lab Report (1 day overdue) - PHYS201
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Reason for Bulk Extension</label>
+                        <textarea class="form-control" rows="4" name="reason" placeholder="Explain the circumstances that affected multiple assignments..." required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Supporting Documentation</label>
+                        <input type="file" class="form-control" name="documentation" accept=".pdf,.doc,.docx,.jpg,.png" required>
+                        <small class="form-text text-muted">Required for bulk extension requests (medical certificates, emergency documentation, etc.)</small>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-warning">Submit Bulk Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+.penalty-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    height: 100%;
+    transition: transform 0.3s ease;
+}
+
+.penalty-card:hover {
+    transform: translateY(-2px);
+}
+
+.penalty-card.critical {
+    border-left: 4px solid #dc3545;
+}
+
+.penalty-card.high {
+    border-left: 4px solid #fd7e14;
+}
+
+.penalty-card.medium {
+    border-left: 4px solid #ffc107;
+}
+
+.penalty-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+    color: white;
+    font-size: 1.5rem;
+}
+
+.penalty-card.critical .penalty-icon {
+    background: linear-gradient(135deg, #dc3545, #c82333);
+}
+
+.penalty-card.high .penalty-icon {
+    background: linear-gradient(135deg, #fd7e14, #e55a00);
+}
+
+.penalty-card.medium .penalty-icon {
+    background: linear-gradient(135deg, #ffc107, #e0a800);
+}
+
+.penalty-content h4 {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.penalty-content p {
+    margin: 0;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.assignment-item {
+    display: flex;
+    padding: 1.5rem;
+    border-bottom: 1px solid #e9ecef;
+    position: relative;
+}
+
+.assignment-item:last-child {
+    border-bottom: none;
+}
+
+.assignment-item.critical-overdue {
+    background: linear-gradient(90deg, rgba(220, 53, 69, 0.05) 0%, transparent 100%);
+    border-left: 4px solid #dc3545;
+}
+
+.assignment-item.high-overdue {
+    background: linear-gradient(90deg, rgba(253, 126, 20, 0.05) 0%, transparent 100%);
+    border-left: 4px solid #fd7e14;
+}
+
+.assignment-item.medium-overdue {
+    background: linear-gradient(90deg, rgba(255, 193, 7, 0.05) 0%, transparent 100%);
+    border-left: 4px solid #ffc107;
+}
+
+.overdue-indicator {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1.5rem;
+    color: white;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.overdue-indicator.critical {
+    background: linear-gradient(135deg, #dc3545, #c82333);
+}
+
+.overdue-indicator.high {
+    background: linear-gradient(135deg, #fd7e14, #e55a00);
+}
+
+.overdue-indicator.medium {
+    background: linear-gradient(135deg, #ffc107, #e0a800);
+    color: #000;
+}
+
+.days-overdue {
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.days-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.5px;
+}
+
+.assignment-content {
+    flex: 1;
+}
+
+.assignment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.assignment-title h5 {
+    margin: 0 0 0.5rem 0;
+    color: #333;
+    font-weight: 600;
+}
+
+.course-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: white;
+}
+
+.course-badge.danger {
+    background: linear-gradient(135deg, #dc3545, #c82333);
+}
+
+.course-badge.warning {
+    background: linear-gradient(135deg, #fd7e14, #e55a00);
+}
+
+.course-badge.info {
+    background: linear-gradient(135deg, #17a2b8, #138496);
+}
+
+.penalty-info {
+    text-align: right;
+}
+
+.penalty-calculation {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.original-points {
+    color: #6c757d;
+    text-decoration: line-through;
+}
+
+.penalty-deduction {
+    color: #dc3545;
+    font-weight: bold;
+    margin: 0 0.5rem;
+}
+
+.final-points {
+    color: #333;
+    font-weight: bold;
+}
+
+.overdue-timeline {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.timeline-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.timeline-item:last-child {
+    border-bottom: none;
+}
+
+.timeline-item.current {
+    background: rgba(220, 53, 69, 0.1);
+    margin: 0 -1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+}
+
+.timeline-date {
+    font-weight: 500;
+}
+
+.timeline-event {
+    color: #666;
+}
+
+.penalty-breakdown {
+    margin-bottom: 1rem;
+}
+
+.penalty-day {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.25rem 0;
+    font-size: 0.9rem;
+}
+
+.penalty-day.current {
+    background: rgba(220, 53, 69, 0.1);
+    margin: 0 -0.5rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.instructor-message {
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.grace-period {
+    background: #d1ecf1;
+    border: 1px solid #b8daff;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.assignment-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.assignment-checklist {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.form-check {
+    margin-bottom: 0.75rem;
+}
+
+.form-check:last-child {
+    margin-bottom: 0;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Extension modal functionality
+    const extensionModal = document.getElementById('extensionModal');
+    extensionModal.addEventListener('show.bs.modal', function(event) {
+        const button = event.relatedTarget;
+        const assignment = button.dataset.assignment;
+
+        // Set assignment name in modal
+        document.getElementById('assignmentName').value = assignment;
+
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.querySelector('input[name="requestedDate"]').min = today;
+    });
+
+    // Auto-dismiss alerts after 10 seconds
+    setTimeout(function() {
+        const alerts = document.querySelectorAll('.alert-dismissible');
+        alerts.forEach(alert => {
+            const bsAlert = new bootstrap.Alert(alert);
+            bsAlert.close();
+        });
+    }, 10000);
+
+    // Bulk extension checkbox functionality
+    const bulkCheckboxes = document.querySelectorAll('input[name="assignmentIds"]');
+    const bulkSubmitBtn = document.querySelector('#bulkExtensionModal button[type="submit"]');
+
+    function updateBulkSubmitButton() {
+        const checkedBoxes = document.querySelectorAll('input[name="assignmentIds"]:checked');
+        bulkSubmitBtn.disabled = checkedBoxes.length === 0;
+    }
+
+    bulkCheckboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', updateBulkSubmitButton);
+    });
+
+    // Initialize bulk submit button state
+    updateBulkSubmitButton();
+
+    // Penalty calculation warnings
+    const submitButtons = document.querySelectorAll('a[href*="Submit"]');
+    submitButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+            if (this.classList.contains('btn-danger')) {
+                const confirmed = confirm('This assignment is critically overdue. Maximum penalty (-30%) will apply. Do you want to proceed with submission?');
+                if (!confirmed) {
+                    e.preventDefault();
+                }
+            }
+        });
+    });
+
+    // Update overdue days dynamically (in a real app, this would be server-side)
+    function updateOverdueDays() {
+        const overdueItems = document.querySelectorAll('.overdue-indicator');
+        // This is just for demo - in reality, calculate from server timestamps
+        overdueItems.forEach(item => {
+            const daysElement = item.querySelector('.days-overdue');
+            if (daysElement) {
+                // Simulate progression of overdue days
+                // In reality, this would be calculated server-side
+            }
+        });
+    }
+
+    // Set up periodic updates (every minute for demo)
+    setInterval(updateOverdueDays, 60000);
+});
+</script>

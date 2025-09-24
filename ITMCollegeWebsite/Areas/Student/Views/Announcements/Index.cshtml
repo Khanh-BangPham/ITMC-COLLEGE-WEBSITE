@@ -1,0 +1,286 @@
+@model IEnumerable<dynamic>
+
+@{
+    ViewData["Title"] = "Announcements";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-bullhorn text-primary me-2"></i>Announcements</h2>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#searchModal">
+                        <i class="fas fa-search me-1"></i>Search
+                    </button>
+                    <a href="@Url.Action("Unread")" class="btn btn-info">
+                        <i class="fas fa-bell me-1"></i>Unread (@(Model?.Count(a => !a.IsRead) ?? 0))
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Filters -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="mb-3">Filter by Category</h6>
+                    <div class="btn-group flex-wrap" role="group">
+                        <a href="@Url.Action("Index")" class="btn btn-primary">All</a>
+                        <a href="@Url.Action("Academic")" class="btn btn-outline-primary">Academic</a>
+                        <a href="@Url.Action("Events")" class="btn btn-outline-primary">Events</a>
+                        <a href="@Url.Action("Administrative")" class="btn btn-outline-primary">Administrative</a>
+                        <a href="@Url.Action("Emergency")" class="btn btn-outline-danger">Emergency</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Announcements List -->
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Recent Announcements</h5>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-sm btn-outline-secondary" onclick="markAllAsRead()">
+                            <i class="fas fa-check-double me-1"></i>Mark All Read
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    <div class="announcement-list">
+                        @if (Model != null && Model.Any())
+                        {
+                            @foreach (var announcement in Model)
+                            {
+                                var borderClass = announcement.Category switch
+                                {
+                                    "Emergency" => "border-danger",
+                                    "Academic" => "border-primary", 
+                                    "Events" => "border-success",
+                                    "Administrative" => "border-info",
+                                    _ => "border-secondary"
+                                };
+                                
+                                var badgeClass = announcement.Category switch
+                                {
+                                    "Emergency" => "bg-danger",
+                                    "Academic" => "bg-primary",
+                                    "Events" => "bg-success", 
+                                    "Administrative" => "bg-info",
+                                    _ => "bg-secondary"
+                                };
+                                
+                                <div class="announcement-item border-start @borderClass border-3 p-3 border-bottom" data-id="@announcement.Id">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div class="flex-grow-1">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <span class="badge @badgeClass me-2">@announcement.Category</span>
+                                                @if (!announcement.IsRead)
+                                                {
+                                                    <span class="badge bg-warning text-dark">Unread</span>
+                                                }
+                                            </div>
+                                            <h6 class="mb-1">@announcement.Title</h6>
+                                            <p class="text-muted mb-2">@announcement.Content</p>
+                                            <div class="d-flex align-items-center text-muted small">
+                                                <i class="fas fa-calendar me-1"></i>
+                                                <span class="me-3">@announcement.Date.ToString("MMM dd, yyyy h:mm tt")</span>
+                                                <i class="fas fa-user me-1"></i>
+                                                <span>@announcement.PostedBy</span>
+                                            </div>
+                                        </div>
+                                        <div class="dropdown">
+                                            <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="dropdown">
+                                                <i class="fas fa-ellipsis-v"></i>
+                                            </button>
+                                            <ul class="dropdown-menu">
+                                                <li><a class="dropdown-item" href="@Url.Action("Details", new { announcementId = announcement.Id })">View Details</a></li>
+                                                @if (!announcement.IsRead)
+                                                {
+                                                    <li><a class="dropdown-item" href="@Url.Action("MarkAsRead", "Announcements", new { area = "Student", id = announcement.Id })">Mark as Read</a></li>
+                                                }
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="text-center py-5">
+                                <i class="fas fa-bullhorn fa-3x text-muted mb-3"></i>
+                                <h5>No Announcements</h5>
+                                <p class="text-muted">There are no announcements at the moment.</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">Showing @(Model?.Count() ?? 0) announcements</small>
+                        <nav>
+                            <ul class="pagination pagination-sm mb-0">
+                                <li class="page-item disabled">
+                                    <span class="page-link">Previous</span>
+                                </li>
+                                <li class="page-item active"><span class="page-link">1</span></li>
+                                <li class="page-item"><a class="page-link" href="@Url.Action("Index", "Announcements", new { area = "Student", page = 2 })">2</a></li>
+                                <li class="page-item"><a class="page-link" href="@Url.Action("Index", "Announcements", new { area = "Student", page = 3 })">3</a></li>
+                                <li class="page-item">
+                                    <a class="page-link" href="@Url.Action("Index", "Announcements", new { area = "Student", page = 2 })">Next</a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Quick Actions -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0">Quick Actions</h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="@Url.Action("Unread")" class="btn btn-outline-primary">
+                            <i class="fas fa-bell me-1"></i>View Unread (@(Model?.Count(a => !a.IsRead) ?? 0))
+                        </a>
+                        <a href="@Url.Action("Archive")" class="btn btn-outline-secondary">
+                            <i class="fas fa-archive me-1"></i>View Archive
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subscription Management -->
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0">Notification Settings</h6>
+                </div>
+                <div class="card-body">
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="academicNotif" checked>
+                        <label class="form-check-label" for="academicNotif">
+                            Academic Announcements
+                        </label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="eventNotif" checked>
+                        <label class="form-check-label" for="eventNotif">
+                            Event Notifications
+                        </label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="adminNotif" checked>
+                        <label class="form-check-label" for="adminNotif">
+                            Administrative Updates
+                        </label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="emergencyNotif" checked>
+                        <label class="form-check-label" for="emergencyNotif">
+                            Emergency Alerts
+                        </label>
+                    </div>
+                    <button class="btn btn-primary btn-sm" onclick="updateNotificationSettings()">
+                        Save Settings
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Search Modal -->
+<div class="modal fade" id="searchModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Search Announcements</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form action="@Url.Action("Search")" method="get">
+                    <div class="mb-3">
+                        <label class="form-label">Search Terms</label>
+                        <input type="text" class="form-control" name="query" placeholder="Enter keywords...">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Category</label>
+                        <select class="form-select" name="category">
+                            <option value="">All Categories</option>
+                            <option value="academic">Academic</option>
+                            <option value="events">Events</option>
+                            <option value="administrative">Administrative</option>
+                            <option value="emergency">Emergency</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Date Range</label>
+                        <div class="row">
+                            <div class="col-6">
+                                <input type="date" class="form-control" name="fromDate">
+                            </div>
+                            <div class="col-6">
+                                <input type="date" class="form-control" name="toDate">
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Search</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function markAsRead(announcementId) {
+            fetch(`@Url.Action("MarkAsRead")/${announcementId}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const item = document.querySelector(`[data-id="${announcementId}"]`);
+                    const unreadBadge = item.querySelector('.badge.bg-warning');
+                    if (unreadBadge) {
+                        unreadBadge.remove();
+                    }
+                }
+            });
+        }
+
+        function markAllAsRead() {
+            const unreadItems = document.querySelectorAll('.badge.bg-warning');
+            unreadItems.forEach(badge => {
+                const item = badge.closest('.announcement-item');
+                const id = item.getAttribute('data-id');
+                markAsRead(id);
+            });
+        }
+
+        function updateNotificationSettings() {
+            const settings = {
+                academic: document.getElementById('academicNotif').checked,
+                events: document.getElementById('eventNotif').checked,
+                administrative: document.getElementById('adminNotif').checked,
+                emergency: document.getElementById('emergencyNotif').checked
+            };
+
+            // Simulate API call
+            alert('Notification settings updated successfully!');
+        }
+    </script>
+}

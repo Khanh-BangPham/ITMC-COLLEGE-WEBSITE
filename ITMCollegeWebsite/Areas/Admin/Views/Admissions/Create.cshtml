@@ -1,0 +1,253 @@
+@model ITMCollegeWebsite.Models.Admission
+
+@{
+    ViewData["Title"] = "Create New Admission";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-0">Create New Admission</h1>
+        <p class="text-muted">Add a new admission application</p>
+    </div>
+    <a href="/Admin/Admissions/Index" class="btn btn-outline-secondary">
+        <i class="fas fa-arrow-left me-2"></i>Back to List
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Admission Information</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                    
+                    <!-- Personal Information -->
+                    <h6 class="border-bottom pb-2 mb-3">Personal Information</h6>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="FirstName" class="form-label"></label>
+                            <input asp-for="FirstName" class="form-control" />
+                            <span asp-validation-for="FirstName" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="LastName" class="form-label"></label>
+                            <input asp-for="LastName" class="form-control" />
+                            <span asp-validation-for="LastName" class="text-danger"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Email" class="form-label"></label>
+                            <input asp-for="Email" type="email" class="form-control" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Phone" class="form-label"></label>
+                            <input asp-for="Phone" class="form-control" />
+                            <span asp-validation-for="Phone" class="text-danger"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="DateOfBirth" class="form-label"></label>
+                            <input asp-for="DateOfBirth" type="date" class="form-control" />
+                            <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Gender" class="form-label"></label>
+                            <select asp-for="Gender" class="form-select">
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <span asp-validation-for="Gender" class="text-danger"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="Address" class="form-label"></label>
+                        <textarea asp-for="Address" class="form-control" rows="3"></textarea>
+                        <span asp-validation-for="Address" class="text-danger"></span>
+                    </div>
+                    
+                    <!-- Academic Information -->
+                    <h6 class="border-bottom pb-2 mb-3 mt-4">Academic Information</h6>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="CourseId" class="form-label"></label>
+                            <select asp-for="CourseId" class="form-select" asp-items="ViewBag.Courses">
+                                <option value="">Select Course</option>
+                            </select>
+                            <span asp-validation-for="CourseId" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="PreviousEducation" class="form-label"></label>
+                            <input asp-for="PreviousEducation" class="form-control" />
+                            <span asp-validation-for="PreviousEducation" class="text-danger"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="PreviousGrade" class="form-label"></label>
+                            <input asp-for="PreviousGrade" type="number" step="0.01" class="form-control" />
+                            <span asp-validation-for="PreviousGrade" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="PreviousInstitution" class="form-label"></label>
+                            <input asp-for="PreviousInstitution" class="form-control" />
+                            <span asp-validation-for="PreviousInstitution" class="text-danger"></span>
+                        </div>
+                    </div>
+                    
+                    <!-- Documents -->
+                    <h6 class="border-bottom pb-2 mb-3 mt-4">Documents</h6>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Academic Transcripts</label>
+                            <input type="file" class="form-control" name="Transcripts" accept=".pdf,.jpg,.png" />
+                            <div class="form-text">Upload academic transcripts (PDF, JPG, PNG)</div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">ID Document</label>
+                            <input type="file" class="form-control" name="IdDocument" accept=".pdf,.jpg,.png" />
+                            <div class="form-text">Upload ID document (PDF, JPG, PNG)</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Additional Information -->
+                    <h6 class="border-bottom pb-2 mb-3 mt-4">Additional Information</h6>
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input asp-for="HasSportsInterest" class="form-check-input" type="checkbox" />
+                            <label asp-for="HasSportsInterest" class="form-check-label">
+                                Interested in Sports Activities
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="SportsDetails" class="form-label"></label>
+                        <textarea asp-for="SportsDetails" class="form-control" rows="3" placeholder="Please specify sports interests..."></textarea>
+                        <span asp-validation-for="SportsDetails" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="AdditionalNotes" class="form-label"></label>
+                        <textarea asp-for="AdditionalNotes" class="form-control" rows="3" placeholder="Any additional information..."></textarea>
+                        <span asp-validation-for="AdditionalNotes" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="/Admin/Admissions/Index" class="btn btn-outline-secondary">
+                            <i class="fas fa-times me-2"></i>Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>Create Admission
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="mb-0">Guidelines</h6>
+            </div>
+            <div class="card-body">
+                <div class="guidelines">
+                    <div class="guideline-item mb-3">
+                        <i class="fas fa-info-circle text-info me-2"></i>
+                        <div>
+                            <strong>Required Documents</strong>
+                            <p class="mb-0 text-muted">Academic transcripts and ID document are required for processing.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="guideline-item mb-3">
+                        <i class="fas fa-file-alt text-warning me-2"></i>
+                        <div>
+                            <strong>File Formats</strong>
+                            <p class="mb-0 text-muted">Accepted formats: PDF, JPG, PNG. Maximum size: 5MB per file.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="guideline-item mb-3">
+                        <i class="fas fa-clock text-success me-2"></i>
+                        <div>
+                            <strong>Processing Time</strong>
+                            <p class="mb-0 text-muted">Applications are typically reviewed within 3-5 business days.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="guideline-item">
+                        <i class="fas fa-envelope text-primary me-2"></i>
+                        <div>
+                            <strong>Notification</strong>
+                            <p class="mb-0 text-muted">Students will receive email notifications for status updates.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-header">
+                <h6 class="mb-0">Course Information</h6>
+            </div>
+            <div class="card-body">
+                <div id="courseInfo" class="course-info">
+                    <p class="text-muted">Select a course to view information</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .guideline-item {
+        display: flex;
+        align-items: start;
+    }
+    
+    .guideline-item i {
+        margin-top: 0.25rem;
+    }
+    
+    .course-info {
+        min-height: 100px;
+    }
+</style>
+
+<script>
+    document.getElementById('CourseId').addEventListener('change', function() {
+        const courseId = this.value;
+        const courseInfo = document.getElementById('courseInfo');
+        
+        if (courseId) {
+            // Simulate course information loading
+            courseInfo.innerHTML = `
+                <div class="course-details">
+                    <h6>Course Details</h6>
+                    <p><strong>Duration:</strong> 4 Years</p>
+                    <p><strong>Fee:</strong> $2,500/semester</p>
+                    <p><strong>Requirements:</strong> High school diploma with minimum 70% grade</p>
+                </div>
+            `;
+        } else {
+            courseInfo.innerHTML = '<p class="text-muted">Select a course to view information</p>';
+        }
+    });
+</script>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

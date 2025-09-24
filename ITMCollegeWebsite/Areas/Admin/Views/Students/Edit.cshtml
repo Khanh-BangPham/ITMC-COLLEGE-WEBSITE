@@ -1,0 +1,487 @@
+@{
+    ViewData["Title"] = "Edit Student";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-user-edit text-primary me-2"></i>Edit Student</h2>
+                <div class="d-flex gap-2">
+                    <a href="/Admin/Students/Details/@ViewBag.StudentId" class="btn btn-outline-secondary">
+                        <i class="fas fa-eye me-1"></i>View Details
+                    </a>
+                    <a href="/Admin/Students/Index" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left me-1"></i>Back to Students
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <form id="editStudentForm" method="post">
+        <div class="row">
+            <div class="col-lg-8">
+                <!-- Personal Information -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5><i class="fas fa-user me-2"></i>Personal Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label class="form-label">First Name *</label>
+                                    <input type="text" class="form-control" name="firstName" value="@Model?.FirstName" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label class="form-label">Middle Name</label>
+                                    <input type="text" class="form-control" name="middleName" value="">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label class="form-label">Last Name *</label>
+                                    <input type="text" class="form-control" name="lastName" value="@Model?.LastName" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Email Address *</label>
+                                    <input type="email" class="form-control" name="email" value="@Model?.Email" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Phone Number *</label>
+                                    <input type="tel" class="form-control" name="phone" value="@Model?.PhoneNumber" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label class="form-label">Date of Birth *</label>
+                                    <input type="date" class="form-control" name="dateOfBirth" value="" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label class="form-label">Gender *</label>
+                                    <select class="form-select" name="gender" required>
+                                        <option value="">Select Gender</option>
+                                        <option value="male" selected>Male</option>
+                                        <option value="female">Female</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label class="form-label">Nationality</label>
+                                    <input type="text" class="form-control" name="nationality" value="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Address Information -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5><i class="fas fa-map-marker-alt me-2"></i>Address Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="mb-3">
+                                    <label class="form-label">Street Address *</label>
+                                    <input type="text" class="form-control" name="streetAddress" value="" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label class="form-label">City *</label>
+                                    <input type="text" class="form-control" name="city" value="" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label class="form-label">State *</label>
+                                    <input type="text" class="form-control" name="state" value="" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label class="form-label">ZIP Code *</label>
+                                    <input type="text" class="form-control" name="zipCode" value="" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Academic Information -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5><i class="fas fa-graduation-cap me-2"></i>Academic Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Student ID</label>
+                                    <input type="text" class="form-control" name="studentId" value="@ViewBag.Admission?.StudentId" readonly>
+                                    <small class="form-text text-muted">Student ID cannot be changed</small>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Admission Date *</label>
+                                    <input type="date" class="form-control" name="admissionDate" value="@ViewBag.Admission?.ApplicationDate?.ToString("yyyy-MM-dd")" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Department *</label>
+                                    <select class="form-select" name="departmentId" required>
+                                        <option value="">Select Department</option>
+                                        <option value="1" selected>Computer Science</option>
+                                        <option value="2">Business Administration</option>
+                                        <option value="3">Engineering</option>
+                                        <option value="4">Liberal Arts</option>
+                                        <option value="5">Sciences</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Program *</label>
+                                    <select class="form-select" name="programId" required>
+                                        <option value="">Select Program</option>
+                                        <option value="1" selected>Bachelor's Degree</option>
+                                        <option value="2">Master's Degree</option>
+                                        <option value="3">Doctorate</option>
+                                        <option value="4">Certificate Program</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Academic Year *</label>
+                                    <select class="form-select" name="academicYear" required>
+                                        <option value="">Select Year</option>
+                                        <option value="freshman">Freshman</option>
+                                        <option value="sophomore">Sophomore</option>
+                                        <option value="junior">Junior</option>
+                                        <option value="senior" selected>Senior</option>
+                                        <option value="graduate">Graduate</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Enrollment Status *</label>
+                                    <select class="form-select" name="enrollmentStatus" required>
+                                        <option value="">Select Status</option>
+                                        <option value="full-time" selected>Full-time</option>
+                                        <option value="part-time">Part-time</option>
+                                        <option value="inactive">Inactive</option>
+                                        <option value="graduated">Graduated</option>
+                                        <option value="withdrawn">Withdrawn</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Academic Advisor</label>
+                                    <select class="form-select" name="advisorId">
+                                        <option value="">Select Advisor</option>
+                                        <option value="1" selected>Dr. Sarah Johnson</option>
+                                        <option value="2">Dr. Michael Brown</option>
+                                        <option value="3">Dr. Emily Davis</option>
+                                        <option value="4">Dr. Robert Wilson</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Expected Graduation</label>
+                                    <input type="date" class="form-control" name="expectedGraduation" value="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emergency Contact -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5><i class="fas fa-phone me-2"></i>Emergency Contact Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Contact Name *</label>
+                                    <input type="text" class="form-control" name="emergencyContactName" value="" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Relationship *</label>
+                                    <input type="text" class="form-control" name="emergencyContactRelationship" value="" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Contact Phone *</label>
+                                    <input type="tel" class="form-control" name="emergencyContactPhone" value="" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Contact Email</label>
+                                    <input type="email" class="form-control" name="emergencyContactEmail" value="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <!-- Profile Photo -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h6><i class="fas fa-camera me-2"></i>Profile Photo</h6>
+                    </div>
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <img src="/images/default-avatar.png" alt="Current Photo" class="rounded-circle img-fluid" style="width: 120px; height: 120px; object-fit: cover;" id="profilePreview">
+                        </div>
+                        <div class="mb-3">
+                            <input type="file" class="form-control" name="profilePhoto" accept="image/*" onchange="previewPhoto(this)">
+                            <small class="form-text text-muted">Maximum file size: 2MB. Supported formats: JPG, PNG, GIF</small>
+                        </div>
+                        <button type="button" class="btn btn-outline-danger btn-sm" onclick="removePhoto()">
+                            <i class="fas fa-trash me-1"></i>Remove Photo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Account Status -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h6><i class="fas fa-user-shield me-2"></i>Account Status</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label">Account Status</label>
+                            <select class="form-select" name="accountStatus">
+                                <option value="active" selected>Active</option>
+                                <option value="inactive">Inactive</option>
+                                <option value="suspended">Suspended</option>
+                                <option value="locked">Locked</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="emailVerified" id="emailVerified" checked>
+                                <label class="form-check-label" for="emailVerified">
+                                    Email Verified
+                                </label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="canLogin" id="canLogin" checked>
+                                <label class="form-check-label" for="canLogin">
+                                    Allow Portal Access
+                                </label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="receiveNotifications" id="receiveNotifications" checked>
+                                <label class="form-check-label" for="receiveNotifications">
+                                    Receive Notifications
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Academic Performance -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h6><i class="fas fa-chart-line me-2"></i>Academic Summary</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label">Current GPA</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" name="currentGPA" value="3.85" step="0.01" min="0" max="4.0">
+                                <span class="input-group-text">/4.0</span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Total Credits Earned</label>
+                            <input type="number" class="form-control" name="totalCredits" value="128" min="0">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Current Semester Credits</label>
+                            <input type="number" class="form-control" name="currentCredits" value="14" min="0">
+                        </div>
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="text-center">
+                                    <div class="fw-bold text-success">92%</div>
+                                    <small class="text-muted">Attendance</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="text-center">
+                                    <div class="fw-bold text-primary">A-</div>
+                                    <small class="text-muted">Avg Grade</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="card">
+                    <div class="card-header">
+                        <h6><i class="fas fa-cogs me-2"></i>Administrative Actions</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <button type="button" class="btn btn-outline-primary" onclick="resetPassword()">
+                                <i class="fas fa-key me-1"></i>Reset Password
+                            </button>
+                            <button type="button" class="btn btn-outline-info" onclick="sendWelcomeEmail()">
+                                <i class="fas fa-envelope me-1"></i>Send Welcome Email
+                            </button>
+                            <button type="button" class="btn btn-outline-warning" onclick="viewLoginHistory()">
+                                <i class="fas fa-history me-1"></i>Login History
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary" onclick="exportStudentData()">
+                                <i class="fas fa-download me-1"></i>Export Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="sendUpdateNotification">
+                                <label class="form-check-label" for="sendUpdateNotification">
+                                    Send update notification to student
+                                </label>
+                            </div>
+                            <div>
+                                <button type="button" class="btn btn-secondary me-2" onclick="window.history.back()">
+                                    <i class="fas fa-times me-1"></i>Cancel
+                                </button>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save me-1"></i>Update Student
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('editStudentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Basic form validation
+            const requiredFields = this.querySelectorAll('[required]');
+            let isValid = true;
+
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    field.classList.remove('is-invalid');
+                }
+            });
+
+            if (isValid) {
+                const submitBtn = this.querySelector('button[type="submit"]');
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Updating...';
+                submitBtn.disabled = true;
+
+                // Simulate form submission
+                setTimeout(() => {
+                    alert('Student updated successfully!');
+                    window.location.href = '/Admin/Students/Details/@ViewBag.StudentId';
+                }, 2000);
+            } else {
+                alert('Please fill in all required fields.');
+            }
+        });
+
+        function previewPhoto(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('profilePreview').src = e.target.result;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function removePhoto() {
+            document.getElementById('profilePreview').src = '/images/default-avatar.png';
+            document.querySelector('input[name="profilePhoto"]').value = '';
+        }
+
+        function resetPassword() {
+            if (confirm('Are you sure you want to reset this student\'s password?')) {
+                alert('Password reset email sent to student.');
+            }
+        }
+
+        function sendWelcomeEmail() {
+            alert('Welcome email sent to student.');
+        }
+
+        function viewLoginHistory() {
+            alert('Opening login history...');
+        }
+
+        function exportStudentData() {
+            alert('Exporting student data...');
+        }
+    </script>
+}

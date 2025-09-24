@@ -1,0 +1,501 @@
+@{
+    ViewData["Title"] = "Submit Assignment";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-header">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <h3 class="page-title">Submit Assignment</h3>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="/Student/Dashboard/Index">Dashboard</a></li>
+                                <li class="breadcrumb-item"><a href="/Student/Assignments/Index">Assignments</a></li>
+                                <li class="breadcrumb-item"><a href="/Student/Assignments/Details/@ViewBag.AssignmentId">@ViewBag.AssignmentTitle</a></li>
+                                <li class="breadcrumb-item active">Submit</li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Submission Form -->
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Database Design Project</h5>
+                    <small class="text-muted">CS301 - Database Systems</small>
+                </div>
+                <div class="card-body">
+                    <form method="post" asp-action="Submit" asp-route-id="@ViewBag.AssignmentId" enctype="multipart/form-data" id="submissionForm">
+                        <!-- File Upload Section -->
+                        <div class="submission-section">
+                            <h6><i class="fas fa-upload me-2"></i>Upload Files</h6>
+                            <div class="upload-area" id="uploadArea">
+                                <div class="upload-placeholder">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <h5>Drag and drop files here</h5>
+                                    <p>or click to browse files</p>
+                                    <input type="file" id="fileInput" name="files" multiple accept=".pdf,.doc,.docx,.zip,.sql,.txt" hidden>
+                                    <button type="button" class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                                        Choose Files
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="file-list mt-3" id="fileList">
+                                <!-- Uploaded files will appear here -->
+                            </div>
+
+                            <div class="upload-requirements mt-3">
+                                <small class="text-muted">
+                                    <strong>Accepted formats:</strong> PDF, DOC, DOCX, ZIP, SQL, TXT<br>
+                                    <strong>Maximum file size:</strong> 50 MB per file<br>
+                                    <strong>Maximum total size:</strong> 200 MB
+                                </small>
+                            </div>
+                        </div>
+
+                        <!-- Submission Notes -->
+                        <div class="submission-section mt-4">
+                            <h6><i class="fas fa-sticky-note me-2"></i>Submission Notes</h6>
+                            <textarea class="form-control" name="notes" rows="4" placeholder="Add any additional notes about your submission (optional)..."></textarea>
+                        </div>
+
+                        <!-- Plagiarism Declaration -->
+                        <div class="submission-section mt-4">
+                            <h6><i class="fas fa-shield-alt me-2"></i>Academic Integrity</h6>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="plagiarismCheck" name="plagiarismAgreement" required>
+                                <label class="form-check-label" for="plagiarismCheck">
+                                    I declare that this submission is my own original work and has not been plagiarized from any source. I understand the consequences of academic dishonesty.
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Late Submission Warning -->
+                        <div class="alert alert-warning mt-4">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            <strong>Due Date:</strong> November 15, 2024 at 11:59 PM<br>
+                            <small>Late submissions will incur a penalty of 10% per day.</small>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="submission-actions mt-4">
+                            <button type="submit" class="btn btn-primary" id="submitBtn" disabled>
+                                <i class="fas fa-paper-plane me-2"></i>Submit Assignment
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary ms-2" id="saveBtn">
+                                <i class="fas fa-save me-2"></i>Save Draft
+                            </button>
+                            <a href="/Student/Assignments/Details/@ViewBag.AssignmentId" class="btn btn-outline-danger ms-2">
+                                <i class="fas fa-times me-2"></i>Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Submission Guidelines -->
+        <div class="col-lg-4">
+            <!-- Assignment Info -->
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">Assignment Information</h6>
+                </div>
+                <div class="card-body">
+                    <div class="info-item">
+                        <i class="fas fa-calendar-alt text-primary"></i>
+                        <div>
+                            <strong>Due Date</strong>
+                            <div>November 15, 2024</div>
+                            <small class="text-danger">3 days remaining</small>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-star text-success"></i>
+                        <div>
+                            <strong>Points</strong>
+                            <div>100 points</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-file-alt text-info"></i>
+                        <div>
+                            <strong>Submission Type</strong>
+                            <div>File Upload</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submission Checklist -->
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">Submission Checklist</h6>
+                </div>
+                <div class="card-body">
+                    <div class="checklist">
+                        <div class="checklist-item">
+                            <input type="checkbox" class="form-check-input" id="check1">
+                            <label for="check1">ER diagram included</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" class="form-check-input" id="check2">
+                            <label for="check2">SQL scripts provided</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" class="form-check-input" id="check3">
+                            <label for="check3">Written report completed</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" class="form-check-input" id="check4">
+                            <label for="check4">Sample queries included</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" class="form-check-input" id="check5">
+                            <label for="check5">All files properly named</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Previous Submissions -->
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">Previous Submissions</h6>
+                </div>
+                <div class="card-body">
+                    <div class="text-center py-3">
+                        <i class="fas fa-file-upload text-muted" style="font-size: 2rem;"></i>
+                        <p class="text-muted mt-2 mb-0">No previous submissions</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Help & Support -->
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">Need Help?</h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="/Student/Assignments/DownloadInstructions/@ViewBag.AssignmentId" class="btn btn-outline-primary btn-sm">
+                            <i class="fas fa-download me-2"></i>Download Instructions
+                        </a>
+                        <a href="@Url.Action("Index", "Messages", new { area = "Student", recipientType = "instructor", subject = "Assignment Question" })" class="btn btn-outline-success btn-sm">
+                            <i class="fas fa-question-circle me-2"></i>Contact Instructor
+                        </a>
+                        <a href="/Student/Support/Index" class="btn btn-outline-info btn-sm">
+                            <i class="fas fa-life-ring me-2"></i>Technical Support
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.submission-section {
+    border-left: 3px solid #e9ecef;
+    padding-left: 1rem;
+    margin-bottom: 2rem;
+}
+
+.submission-section h6 {
+    color: #495057;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.upload-area {
+    border: 2px dashed #dee2e6;
+    border-radius: 10px;
+    padding: 3rem 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.upload-area:hover {
+    border-color: #007bff;
+    background-color: #f8f9fa;
+}
+
+.upload-area.dragover {
+    border-color: #007bff;
+    background-color: #e3f2fd;
+}
+
+.upload-placeholder i {
+    font-size: 3rem;
+    color: #6c757d;
+    margin-bottom: 1rem;
+}
+
+.upload-placeholder h5 {
+    color: #495057;
+    margin-bottom: 0.5rem;
+}
+
+.upload-placeholder p {
+    color: #6c757d;
+    margin-bottom: 1rem;
+}
+
+.file-item {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    background: white;
+}
+
+.file-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 0.75rem;
+    color: white;
+}
+
+.file-info {
+    flex: 1;
+}
+
+.file-name {
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+}
+
+.file-size {
+    color: #6c757d;
+    font-size: 0.85rem;
+}
+
+.file-remove {
+    color: #dc3545;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+.file-remove:hover {
+    color: #c82333;
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.info-item:last-child {
+    margin-bottom: 0;
+}
+
+.info-item i {
+    font-size: 1.2rem;
+    margin-right: 0.75rem;
+    margin-top: 0.1rem;
+}
+
+.info-item strong {
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.checklist {
+    space-y: 0.75rem;
+}
+
+.checklist-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.checklist-item input {
+    margin-right: 0.5rem;
+}
+
+.checklist-item label {
+    margin-bottom: 0;
+    cursor: pointer;
+}
+
+.submission-actions {
+    border-top: 1px solid #e9ecef;
+    padding-top: 1rem;
+}
+
+.upload-requirements {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 8px;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const uploadArea = document.getElementById('uploadArea');
+    const fileInput = document.getElementById('fileInput');
+    const fileList = document.getElementById('fileList');
+    const submitBtn = document.getElementById('submitBtn');
+    const plagiarismCheck = document.getElementById('plagiarismCheck');
+    let files = [];
+
+    // Drag and drop functionality
+    uploadArea.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        uploadArea.classList.add('dragover');
+    });
+
+    uploadArea.addEventListener('dragleave', function(e) {
+        e.preventDefault();
+        uploadArea.classList.remove('dragover');
+    });
+
+    uploadArea.addEventListener('drop', function(e) {
+        e.preventDefault();
+        uploadArea.classList.remove('dragover');
+        const droppedFiles = Array.from(e.dataTransfer.files);
+        addFiles(droppedFiles);
+    });
+
+    uploadArea.addEventListener('click', function() {
+        fileInput.click();
+    });
+
+    fileInput.addEventListener('change', function() {
+        const selectedFiles = Array.from(fileInput.files);
+        addFiles(selectedFiles);
+    });
+
+    function addFiles(newFiles) {
+        newFiles.forEach(file => {
+            if (validateFile(file)) {
+                files.push(file);
+                displayFile(file);
+            }
+        });
+        updateSubmitButton();
+    }
+
+    function validateFile(file) {
+        const allowedTypes = ['.pdf', '.doc', '.docx', '.zip', '.sql', '.txt'];
+        const maxSize = 50 * 1024 * 1024; // 50MB
+
+        const extension = '.' + file.name.split('.').pop().toLowerCase();
+
+        if (!allowedTypes.includes(extension)) {
+            alert('File type not allowed: ' + file.name);
+            return false;
+        }
+
+        if (file.size > maxSize) {
+            alert('File too large: ' + file.name + '. Maximum size is 50MB.');
+            return false;
+        }
+
+        return true;
+    }
+
+    function displayFile(file) {
+        const fileItem = document.createElement('div');
+        fileItem.className = 'file-item';
+
+        const fileExtension = file.name.split('.').pop().toLowerCase();
+        const iconClass = getFileIcon(fileExtension);
+        const iconColor = getFileColor(fileExtension);
+
+        fileItem.innerHTML = `
+            <div class="file-icon" style="background-color: ${iconColor}">
+                <i class="${iconClass}"></i>
+            </div>
+            <div class="file-info">
+                <div class="file-name">${file.name}</div>
+                <div class="file-size">${formatFileSize(file.size)}</div>
+            </div>
+            <i class="fas fa-times file-remove" onclick="removeFile('${file.name}')"></i>
+        `;
+
+        fileList.appendChild(fileItem);
+    }
+
+    function getFileIcon(extension) {
+        const icons = {
+            'pdf': 'fas fa-file-pdf',
+            'doc': 'fas fa-file-word',
+            'docx': 'fas fa-file-word',
+            'zip': 'fas fa-file-archive',
+            'sql': 'fas fa-database',
+            'txt': 'fas fa-file-alt'
+        };
+        return icons[extension] || 'fas fa-file';
+    }
+
+    function getFileColor(extension) {
+        const colors = {
+            'pdf': '#dc3545',
+            'doc': '#2b5797',
+            'docx': '#2b5797',
+            'zip': '#fd7e14',
+            'sql': '#28a745',
+            'txt': '#6c757d'
+        };
+        return colors[extension] || '#6c757d';
+    }
+
+    function formatFileSize(bytes) {
+        if (bytes === 0) return '0 Bytes';
+        const k = 1024;
+        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    window.removeFile = function(fileName) {
+        files = files.filter(file => file.name !== fileName);
+        const fileItems = fileList.children;
+        for (let i = 0; i < fileItems.length; i++) {
+            if (fileItems[i].querySelector('.file-name').textContent === fileName) {
+                fileList.removeChild(fileItems[i]);
+                break;
+            }
+        }
+        updateSubmitButton();
+    };
+
+    function updateSubmitButton() {
+        const hasFiles = files.length > 0;
+        const hasAgreement = plagiarismCheck.checked;
+        submitBtn.disabled = !(hasFiles && hasAgreement);
+    }
+
+    plagiarismCheck.addEventListener('change', updateSubmitButton);
+
+    // Checklist functionality
+    const checklistItems = document.querySelectorAll('.checklist-item input');
+    checklistItems.forEach(item => {
+        item.addEventListener('change', function() {
+            if (this.checked) {
+                this.parentElement.style.opacity = '0.7';
+            } else {
+                this.parentElement.style.opacity = '1';
+            }
+        });
+    });
+});
+</script>

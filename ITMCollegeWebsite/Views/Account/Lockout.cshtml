@@ -1,0 +1,56 @@
+@{
+    ViewData["Title"] = "Account Locked";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="text-center">
+                <div class="lockout-icon mb-4">
+                    <i class="fas fa-lock text-danger" style="font-size: 5rem;"></i>
+                </div>
+
+                <h2 class="text-danger mb-3">Account Temporarily Locked</h2>
+                <p class="lead text-muted mb-4">Your account has been temporarily locked due to multiple failed login attempts.</p>
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h6 class="card-title">Security Measure</h6>
+                        <p class="text-muted">
+                            For your account's security, we have temporarily locked your account after detecting multiple unsuccessful login attempts.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h6 class="card-title">What to do next?</h6>
+                        <ul class="list-unstyled text-start">
+                            <li class="mb-2"><i class="fas fa-clock text-warning me-2"></i><strong>Wait:</strong> Try logging in again after a few minutes</li>
+                            <li class="mb-2"><i class="fas fa-key text-info me-2"></i><strong>Reset Password:</strong> Use the forgot password option if you think your password might be incorrect</li>
+                            <li class="mb-2"><i class="fas fa-phone text-success me-2"></i><strong>Contact Support:</strong> Reach out to our IT support team if the issue persists</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                    <a href="@Url.Action("ForgotPassword", "Account")" class="btn btn-primary">
+                        <i class="fas fa-key me-1"></i>Reset Password
+                    </a>
+                    <a href="@Url.Action("Index", "Contact")" class="btn btn-outline-info">
+                        <i class="fas fa-phone me-1"></i>Contact IT Support
+                    </a>
+                    <a href="@Url.Action("Index", "Home")" class="btn btn-outline-secondary">
+                        <i class="fas fa-home me-1"></i>Back to Home
+                    </a>
+                </div>
+
+                <div class="mt-4">
+                    <small class="text-muted">
+                        Account lockouts typically last 15-30 minutes. For immediate assistance, contact IT support at <a href="mailto:it@itm.edu.vn">it@itm.edu.vn</a>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

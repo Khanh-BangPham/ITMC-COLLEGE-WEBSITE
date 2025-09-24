@@ -1,0 +1,304 @@
+@model ITMCollegeWebsite.Areas.Student.Controllers.StudentPaymentSummaryViewModel
+
+@{
+    ViewData["Title"] = "Payments";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-credit-card text-success me-2"></i>Payments & Billing</h2>
+                <div class="d-flex gap-2">
+                    <a href="@Url.Action("Outstanding")" class="btn btn-warning">
+                        <i class="fas fa-exclamation-triangle me-1"></i>Outstanding (@(ViewBag.OutstandingCount ?? 0))
+                    </a>
+                    <a href="@Url.Action("MakePayment")" class="btn btn-success">
+                        <i class="fas fa-plus me-1"></i>Make Payment
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Summary Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-3 col-md-6">
+            <div class="card text-white bg-success">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-dollar-sign fa-2x"></i>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h4 class="mb-1">$@Model.TotalPaid.ToString("N0")</h4>
+                            <p class="mb-0">Total Paid</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card text-white bg-warning">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-clock fa-2x"></i>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h4 class="mb-1">$@Model.TotalOutstanding.ToString("N0")</h4>
+                            <p class="mb-0">Outstanding</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card text-white bg-info">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-calendar fa-2x"></i>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h4 class="mb-1">@(ViewBag.NextDueDate?.ToString("MMM dd") ?? "N/A")</h4>
+                            <p class="mb-0">Next Due Date</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card text-white bg-primary">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-percentage fa-2x"></i>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h4 class="mb-1">@(ViewBag.PaymentRate ?? 0)%</h4>
+                            <p class="mb-0">Payment Rate</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Outstanding Payments -->
+        <div class="col-lg-8">
+            <div class="card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Outstanding Payments</h5>
+                    <span class="badge bg-warning">@Model.PendingPayments.Count items</span>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                    <th>Due Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.PendingPayments != null && Model.PendingPayments.Count > 0)
+                                {
+                                    @foreach (var payment in Model.PendingPayments)
+                                    {
+                                        var isOverdue = payment.DueDate < DateTime.Now;
+                                        var statusClass = isOverdue ? "bg-danger" : "bg-warning";
+                                        var statusText = isOverdue ? "Overdue" : "Pending";
+                                        
+                                        <tr>
+                                            <td>
+                                                <div>
+                                                    <strong>@payment.Description</strong>
+                                                    <br>
+                                                    <small class="text-muted">@payment.Type</small>
+                                                </div>
+                                            </td>
+                                            <td><span class="fw-bold @(isOverdue ? "text-danger" : "text-warning")">$@payment.Amount.ToString("N2")</span></td>
+                                            <td>@payment.DueDate.ToString("MMM dd, yyyy")</td>
+                                            <td><span class="badge @statusClass">@statusText</span></td>
+                                            <td>
+                                                <a href="@Url.Action("MakePayment", new { feeId = payment.Id })" class="btn @(isOverdue ? "btn-warning" : "btn-primary") btn-sm">
+                                                    <i class="fas fa-credit-card me-1"></i>Pay Now
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="5" class="text-center py-4">
+                                            <i class="fas fa-check-circle fa-2x text-success mb-3"></i>
+                                            <h6 class="text-success">All Payments Up to Date</h6>
+                                            <p class="text-muted small">No outstanding payments at this time.</p>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Payment History -->
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Recent Payment History</h5>
+                    <a href="@Url.Action("History")" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-history me-1"></i>View All
+                    </a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                    <th>Method</th>
+                                    <th>Receipt</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.RecentPayments != null && Model.RecentPayments.Count > 0)
+                                {
+                                    @foreach (var payment in Model.RecentPayments.Take(5))
+                                    {
+                                        <tr>
+                                            <td>@payment.PaymentDate.ToString("MMM dd, yyyy")</td>
+                                            <td>@payment.Description</td>
+                                            <td><span class="text-success fw-bold">$@payment.Amount.ToString("N2")</span></td>
+                                            <td>@payment.Method</td>
+                                            <td>
+                                                <a href="@Url.Action("Receipt", new { paymentId = payment.Id })" class="btn btn-outline-secondary btn-sm">
+                                                    <i class="fas fa-receipt me-1"></i>View
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="5" class="text-center py-4">
+                                            <i class="fas fa-receipt fa-2x text-muted mb-3"></i>
+                                            <h6 class="text-muted">No Payment History</h6>
+                                            <p class="text-muted small">Your payment history will appear here.</p>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Payment Plan -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0">Payment Plan</h6>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between">
+                            <span>Monthly Plan Active</span>
+                            <span class="badge bg-success">Active</span>
+                        </div>
+                        <small class="text-muted">$475/month for 6 months</small>
+                    </div>
+                    <div class="progress mb-3">
+                        <div class="progress-bar bg-success" style="width: 65%"></div>
+                    </div>
+                    <div class="d-flex justify-content-between text-muted small">
+                        <span>Progress</span>
+                        <span>4 of 6 payments</span>
+                    </div>
+                    <div class="mt-3">
+                        <a href="@Url.Action("PaymentPlan")" class="btn btn-outline-primary btn-sm">
+                            <i class="fas fa-calendar-alt me-1"></i>View Plan Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0">Quick Actions</h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="@Url.Action("MakePayment")" class="btn btn-success">
+                            <i class="fas fa-credit-card me-1"></i>Make Payment
+                        </a>
+                        <a href="@Url.Action("SetupAutopay")" class="btn btn-outline-primary">
+                            <i class="fas fa-sync me-1"></i>Setup Autopay
+                        </a>
+                        <a href="@Url.Action("PaymentMethods")" class="btn btn-outline-secondary">
+                            <i class="fas fa-wallet me-1"></i>Payment Methods
+                        </a>
+                        <a href="@Url.Action("TaxDocuments")" class="btn btn-outline-info">
+                            <i class="fas fa-file-invoice me-1"></i>Tax Documents
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Methods -->
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0">Saved Payment Methods</h6>
+                </div>
+                <div class="card-body">
+                    <div class="payment-method mb-3">
+                        <div class="d-flex align-items-center">
+                            <i class="fab fa-cc-visa fa-2x text-info me-3"></i>
+                            <div class="flex-grow-1">
+                                <div class="fw-bold">•••• •••• •••• 1234</div>
+                                <small class="text-muted">Expires 12/26</small>
+                            </div>
+                            <span class="badge bg-primary">Primary</span>
+                        </div>
+                    </div>
+                    <div class="payment-method mb-3">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-university fa-2x text-success me-3"></i>
+                            <div class="flex-grow-1">
+                                <div class="fw-bold">Bank Account</div>
+                                <small class="text-muted">•••• •••• •••• 5678</small>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="@Url.Action("PaymentMethods")" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-plus me-1"></i>Add New Method
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Auto-refresh outstanding payments
+        setInterval(function() {
+            // Check for updated payment status
+        }, 30000);
+    </script>
+}

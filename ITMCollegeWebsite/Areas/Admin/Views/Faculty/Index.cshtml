@@ -1,0 +1,530 @@
+@model IEnumerable<ITMCollegeWebsite.Models.Faculty>
+
+@{
+    ViewData["Title"] = ViewBag.DepartmentName != null ? $"Faculty - {ViewBag.DepartmentName}" : "Manage Faculty";
+}
+
+<!-- Page Header -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-0">@(ViewBag.DepartmentName != null ? $"Faculty - {ViewBag.DepartmentName}" : "Faculty Management")</h1>
+        <p class="text-muted">@(ViewBag.DepartmentName != null ? $"Faculty members in {ViewBag.DepartmentName} department" : "Manage faculty members and their assignments")</p>
+        @if(ViewBag.DepartmentId != null)
+        {
+            <a href="/Admin/Faculty" class="btn btn-sm btn-outline-secondary">
+                <i class="fas fa-arrow-left me-1"></i>All Faculty
+            </a>
+        }
+    </div>
+    <div>
+        <button class="btn btn-outline-secondary me-2" onclick="exportFaculty()">
+            <i class="fas fa-download me-2"></i>Export
+        </button>
+        <a href="@(ViewBag.DepartmentId != null ? $"/Admin/Faculty/Create?departmentId={ViewBag.DepartmentId}" : "/Admin/Faculty/Create")" class="btn btn-primary">
+            <i class="fas fa-plus me-2"></i>Add Faculty
+        </a>
+    </div>
+</div>
+
+<!-- Stats Cards -->
+<div class="row mb-4">
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-user-tie fa-2x"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <div class="text-white-75">Total Faculty</div>
+                        <div class="h4 mb-0">@Model.Count()</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-check-circle fa-2x"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <div class="text-white-75">Active Faculty</div>
+                        <div class="h4 mb-0">@Model.Count()</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-graduation-cap fa-2x"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <div class="text-white-75">PhD Holders</div>
+                        <div class="h4 mb-0">89</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="card bg-warning text-white">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-building fa-2x"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <div class="text-white-75">Departments</div>
+                        <div class="h4 mb-0">8</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="card mb-4">
+    <div class="card-body">
+        <form class="row g-3">
+            <div class="col-md-2">
+                <label class="form-label">Department</label>
+                <select class="form-select" name="department">
+                    <option value="">All Departments</option>
+                    <option value="cse">Computer Science</option>
+                    <option value="ece">Electronics</option>
+                    <option value="me">Mechanical</option>
+                    <option value="civil">Civil</option>
+                    <option value="management">Management</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Designation</label>
+                <select class="form-select" name="designation">
+                    <option value="">All Designations</option>
+                    <option value="professor">Professor</option>
+                    <option value="associate">Associate Professor</option>
+                    <option value="assistant">Assistant Professor</option>
+                    <option value="lecturer">Lecturer</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Status</label>
+                <select class="form-select" name="status">
+                    <option value="">All Status</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                    <option value="on-leave">On Leave</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Search</label>
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Name, Email, ID..." name="search">
+                    <button class="btn btn-outline-secondary" type="submit">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">View Mode</label>
+                <div class="btn-group w-100" role="group">
+                    <input type="radio" class="btn-check" name="viewMode" id="gridView" checked>
+                    <label class="btn btn-outline-primary" for="gridView">
+                        <i class="fas fa-th"></i> Grid
+                    </label>
+                    <input type="radio" class="btn-check" name="viewMode" id="listView">
+                    <label class="btn btn-outline-primary" for="listView">
+                        <i class="fas fa-list"></i> List
+                    </label>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Faculty Grid View -->
+<div id="facultyGrid" class="row">
+    @foreach(var faculty in Model)
+    {
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card faculty-card h-100">
+                <div class="card-body text-center">
+                    <div class="faculty-avatar mb-3">
+                        <img src="@(string.IsNullOrEmpty(faculty.PhotoPath) ? $"https://ui-avatars.com/api/?name={Uri.EscapeDataString(faculty.FullName)}&background=6366F1&color=ffffff&size=80" : faculty.PhotoPath)" class="rounded-circle" alt="Faculty" onerror="this.src='https://picsum.photos/80/80?random=@faculty.Id.GetHashCode()'; this.onerror=null;">
+                        <div class="status-indicator bg-success"></div>
+                    </div>
+
+                    <h5 class="card-title mb-1">@faculty.FullName</h5>
+                    <p class="text-muted mb-2">@(faculty.Title ?? "Faculty Member")</p>
+                    <span class="badge bg-primary mb-3">@(faculty.Department?.Name ?? "No Department")</span>
+                    
+                    <div class="faculty-info text-start">
+                        <div class="info-item">
+                            <i class="fas fa-id-card text-muted me-2"></i>
+                            <span>@faculty.Id.ToString().Substring(0, 8)</span>
+                        </div>
+                        @if(!string.IsNullOrEmpty(faculty.Email))
+                        {
+                            <div class="info-item">
+                                <i class="fas fa-envelope text-muted me-2"></i>
+                                <span>@faculty.Email</span>
+                            </div>
+                        }
+                        @if(!string.IsNullOrEmpty(faculty.Phone))
+                        {
+                            <div class="info-item">
+                                <i class="fas fa-phone text-muted me-2"></i>
+                                <span>@faculty.Phone</span>
+                            </div>
+                        }
+                        @if(!string.IsNullOrEmpty(faculty.Qualifications))
+                        {
+                            <div class="info-item">
+                                <i class="fas fa-graduation-cap text-muted me-2"></i>
+                                <span>@faculty.Qualifications</span>
+                            </div>
+                        }
+                        <div class="info-item">
+                            <i class="fas fa-calendar text-muted me-2"></i>
+                            <span>Added: @faculty.CreatedAtUtc.ToString("MMM yyyy")</span>
+                        </div>
+                    </div>
+                    
+                    <div class="faculty-stats mt-3">
+                    <div class="row text-center">
+                        <div class="col-4">
+                            <div class="stat-value">-</div>
+                            <div class="stat-label">Courses</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat-value">-</div>
+                            <div class="stat-label">Students</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat-value">-</div>
+                            <div class="stat-label">Rating</div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                <div class="card-footer">
+                    <div class="d-flex justify-content-between">
+                        <a href="/Admin/Faculty/Details/@faculty.Id" class="btn btn-sm btn-outline-primary" title="View Profile">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        <button class="btn btn-sm btn-outline-info" title="Schedule" onclick="viewSchedule('@faculty.Id')">
+                            <i class="fas fa-calendar-alt"></i>
+                        </button>
+                        <a href="/Admin/Faculty/Edit/@faculty.Id" class="btn btn-sm btn-outline-success" title="Edit">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="/Admin/Faculty/Details/@faculty.Id"><i class="fas fa-user me-2"></i>View Profile</a></li>
+                                <li><button class="dropdown-item" onclick="assignCourses('@faculty.Id')"><i class="fas fa-book me-2"></i>Assign Courses</button></li>
+                                <li><button class="dropdown-item" onclick="sendEmail('@faculty.Email')"><i class="fas fa-envelope me-2"></i>Send Email</button></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><button class="dropdown-item text-danger" onclick="deactivateFaculty('@faculty.Id', '@faculty.FullName')"><i class="fas fa-ban me-2"></i>Deactivate</button></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    
+    
+    <!-- Add Faculty Card -->
+    <div class="col-lg-4 col-md-6 mb-4">
+        <div class="card faculty-card h-100 border-dashed">
+            <div class="card-body d-flex flex-column justify-content-center align-items-center text-center">
+                <i class="fas fa-plus fa-3x text-muted mb-3"></i>
+                <h5 class="text-muted">Add New Faculty</h5>
+                <p class="text-muted">Add a new faculty member</p>
+                <a href="/Admin/Faculty/Create" class="btn btn-primary">
+                    <i class="fas fa-plus me-2"></i>Add Faculty
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Faculty List View (Hidden by default) -->
+<div id="facultyList" class="card" style="display: none;">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Faculty</th>
+                        <th>Department</th>
+                        <th>Designation</th>
+                        <th>Courses</th>
+                        <th>Students</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach(var faculty in Model)
+                    {
+                        <tr data-faculty-id="@faculty.Id">
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <img src="@(string.IsNullOrEmpty(faculty.PhotoPath) ? $"https://ui-avatars.com/api/?name={Uri.EscapeDataString(faculty.FullName)}&background=6366F1&color=ffffff&size=40" : faculty.PhotoPath)" class="rounded-circle me-3" alt="Faculty" onerror="this.src='https://picsum.photos/40/40?random=@faculty.Id.GetHashCode()'; this.onerror=null;">
+                                    <div>
+                                        <div class="fw-bold">@faculty.FullName</div>
+                                        <small class="text-muted">@(faculty.Email ?? "No email")</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge bg-primary">@(faculty.Department?.Name ?? "No Department")</span></td>
+                            <td>@(faculty.Title ?? "Faculty Member")</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td><span class="badge bg-success">Active</span></td>
+                            <td>
+                                <div class="btn-group">
+                                    <a href="/Admin/Faculty/Details/@faculty.Id" class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="/Admin/Faculty/Edit/@faculty.Id" class="btn btn-sm btn-outline-success">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+                                        <i class="fas fa-ellipsis-v"></i>
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><button class="dropdown-item" onclick="viewSchedule('@faculty.Id')"><i class="fas fa-calendar me-2"></i>Schedule</button></li>
+                                        <li><button class="dropdown-item" onclick="sendEmail('@faculty.Email')"><i class="fas fa-envelope me-2"></i>Email</button></li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li><button class="dropdown-item text-danger" onclick="deleteFaculty('@faculty.Id', '@faculty.FullName')"><i class="fas fa-trash me-2"></i>Delete</button></li>
+                                        <li><button class="dropdown-item text-danger" onclick="deactivateFaculty('@faculty.Id', '@faculty.FullName')"><i class="fas fa-ban me-2"></i>Deactivate</button></li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Pagination -->
+<nav aria-label="Faculty pagination" class="mt-4">
+    <ul class="pagination justify-content-center">
+        <li class="page-item disabled">
+            <a class="page-link" href="/Admin/Faculty?page=1">Previous</a>
+        </li>
+        <li class="page-item active">
+            <a class="page-link" href="/Admin/Faculty?page=1">1</a>
+        </li>
+        <li class="page-item">
+            <a class="page-link" href="/Admin/Faculty?page=2">2</a>
+        </li>
+        <li class="page-item">
+            <a class="page-link" href="/Admin/Faculty?page=3">3</a>
+        </li>
+        <li class="page-item">
+            <a class="page-link" href="/Admin/Faculty?page=2">Next</a>
+        </li>
+    </ul>
+</nav>
+
+<style>
+    .faculty-card {
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .faculty-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    
+    .faculty-avatar {
+        position: relative;
+        display: inline-block;
+    }
+    
+    .faculty-avatar img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+    }
+    
+    .status-indicator {
+        position: absolute;
+        bottom: 5px;
+        right: 5px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 2px solid white;
+    }
+    
+    .faculty-info .info-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 0.5rem;
+        font-size: 0.9rem;
+    }
+    
+    .faculty-stats .stat-value {
+        font-size: 1.25rem;
+        font-weight: bold;
+        color: #495057;
+    }
+    
+    .faculty-stats .stat-label {
+        font-size: 0.75rem;
+        color: #6c757d;
+        text-transform: uppercase;
+    }
+    
+    .border-dashed {
+        border: 2px dashed #dee2e6 !important;
+    }
+    
+    .border-dashed:hover {
+        border-color: #007bff !important;
+    }
+</style>
+
+<script>
+    // View mode toggle
+    document.querySelectorAll('input[name="viewMode"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+            const gridView = document.getElementById('facultyGrid');
+            const listView = document.getElementById('facultyList');
+            
+            if (this.id === 'gridView') {
+                gridView.style.display = 'flex';
+                listView.style.display = 'none';
+            } else {
+                gridView.style.display = 'none';
+                listView.style.display = 'block';
+            }
+        });
+    });
+    
+    function exportFaculty() {
+        console.log('Exporting faculty data');
+    }
+
+    // Faculty action functions
+    function viewFaculty(button) {
+        const row = button.closest('tr');
+        const facultyId = row.querySelector('[data-faculty-id]')?.getAttribute('data-faculty-id');
+        if (facultyId) {
+            window.location.href = `/Admin/Faculty/Details/${facultyId}`;
+        }
+    }
+
+    function editFaculty(button) {
+        const row = button.closest('tr');
+        const facultyId = row.querySelector('[data-faculty-id]')?.getAttribute('data-faculty-id');
+        if (facultyId) {
+            window.location.href = `/Admin/Faculty/Edit/${facultyId}`;
+        }
+    }
+
+    function deleteFaculty(button) {
+        const row = button.closest('tr');
+        const facultyName = row.querySelector('.fw-bold').textContent;
+        const email = row.querySelector('small').textContent;
+        
+        if (confirm(`Are you sure you want to delete faculty member "${facultyName}" (${email})?\n\nThis action cannot be undone and will affect all assigned courses and students.`)) {
+            // Show loading state
+            const dropdownButton = row.querySelector('.dropdown-toggle');
+            dropdownButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            dropdownButton.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                row.remove();
+                showNotification(`Faculty member "${facultyName}" has been deleted successfully.`, 'success');
+            }, 1500);
+        }
+    }
+
+    // Notification function
+    function showNotification(message, type = 'info') {
+        const alertClass = type === 'success' ? 'alert-success' : 
+                          type === 'error' ? 'alert-danger' : 
+                          type === 'warning' ? 'alert-warning' : 'alert-info';
+        
+        const notification = document.createElement('div');
+        notification.className = `alert ${alertClass} alert-dismissible fade show position-fixed`;
+        notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+        notification.innerHTML = `
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        
+        document.body.appendChild(notification);
+        
+        // Auto remove after 5 seconds
+        setTimeout(() => {
+            if (notification.parentNode) {
+                notification.remove();
+            }
+        }, 5000);
+    }
+
+    function viewSchedule(facultyId) {
+        console.log('Viewing schedule for faculty:', facultyId);
+        // Redirect to faculty schedule/timetable page
+        window.location.href = `/Admin/Faculty/Schedule/${facultyId}`;
+    }
+
+    function sendEmail(email) {
+        if (email) {
+            window.location.href = `mailto:${email}`;
+        }
+    }
+
+    function deactivateFaculty(facultyId, facultyName) {
+        if (confirm(`Are you sure you want to deactivate faculty member "${facultyName}"?\n\nThis will prevent them from accessing the system.`)) {
+            console.log('Deactivating faculty:', facultyId);
+
+            // Create form to submit deactivation request
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = '/Admin/Faculty/Deactivate';
+
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = 'id';
+            input.value = facultyId;
+            form.appendChild(input);
+
+            // Add anti-forgery token if available
+            const token = document.querySelector('input[name="__RequestVerificationToken"]');
+            if (token) {
+                const tokenInput = document.createElement('input');
+                tokenInput.type = 'hidden';
+                tokenInput.name = '__RequestVerificationToken';
+                tokenInput.value = token.value;
+                form.appendChild(tokenInput);
+            }
+
+            document.body.appendChild(form);
+            form.submit();
+        }
+    }
+</script>

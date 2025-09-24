@@ -1,0 +1,477 @@
+@model IEnumerable<ITMCollegeWebsite.Models.Faculty>
+
+@{
+    ViewData["Title"] = "Faculty";
+}
+
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="/">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Faculty</li>
+                    </ol>
+                </nav>
+                <h1 class="page-title">Our Faculty</h1>
+                <p class="page-subtitle">Meet our distinguished faculty members who are dedicated to your academic success</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Faculty Section -->
+<section class="section-padding">
+    <div class="container">
+        <!-- Filter by Department -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="filter-tabs text-center">
+                    <button class="btn btn-outline-primary active" data-filter="all">All Faculty</button>
+                    <button class="btn btn-outline-primary" data-filter="computer-science">Computer Science</button>
+                    <button class="btn btn-outline-primary" data-filter="business">Business</button>
+                    <button class="btn btn-outline-primary" data-filter="data-science">Data Science</button>
+                    <button class="btn btn-outline-primary" data-filter="digital-arts">Digital Arts</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Faculty Grid -->
+        <div class="row g-4" id="facultyGrid">
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var faculty in Model)
+                {
+                    <div class="col-lg-4 col-md-6 faculty-item" data-department="@faculty.Department?.Name?.ToLower().Replace(" ", "-")">
+                        <div class="faculty-card h-100">
+                            <div class="faculty-image">
+                                <img src="@(string.IsNullOrEmpty(faculty.PhotoPath) ? "https://ui-avatars.com/api/?name=" + Uri.EscapeDataString(faculty.FullName ?? "Faculty") + "&background=6366F1&color=ffffff&size=300" : "/" + faculty.PhotoPath)" alt="@faculty.FullName" class="img-fluid" onerror="this.src='https://picsum.photos/300/300?random=' + Math.floor(Math.random() * 1000); this.onerror=null;">
+                                <div class="faculty-overlay">
+                                    <div class="social-links">
+                                        @if (!string.IsNullOrEmpty(faculty.Email))
+                                        {
+                                            <a href="mailto:@faculty.Email" class="social-link">
+                                                <i class="fas fa-envelope"></i>
+                                            </a>
+                                        }
+                                        @if (!string.IsNullOrEmpty(faculty.LinkedInUrl))
+                                        {
+                                            <a href="@faculty.LinkedInUrl" class="social-link" target="_blank">
+                                                <i class="fab fa-linkedin"></i>
+                                            </a>
+                                        }
+                                        @if (!string.IsNullOrEmpty(faculty.TwitterUrl))
+                                        {
+                                            <a href="@faculty.TwitterUrl" class="social-link" target="_blank">
+                                                <i class="fab fa-twitter"></i>
+                                            </a>
+                                        }
+                                        @if (!string.IsNullOrEmpty(faculty.PersonalWebsite))
+                                        {
+                                            <a href="@faculty.PersonalWebsite" class="social-link" target="_blank">
+                                                <i class="fas fa-globe"></i>
+                                            </a>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="faculty-info">
+                                <div class="faculty-header">
+                                    <h5 class="faculty-name">@faculty.Name</h5>
+                                    <p class="faculty-title">@faculty.Title</p>
+                                    <span class="faculty-department">@faculty.Department?.Name</span>
+                                </div>
+                                
+                                <div class="faculty-details">
+                                    <p class="faculty-bio">@faculty.Bio</p>
+                                    
+                                    <div class="faculty-qualifications">
+                                        <h6>Qualifications:</h6>
+                                        <p>@faculty.Qualifications</p>
+                                    </div>
+                                    
+                                    <div class="faculty-contact">
+                                        <div class="contact-item">
+                                            <i class="fas fa-envelope"></i>
+                                            <span>@faculty.Email</span>
+                                        </div>
+                                        @if (!string.IsNullOrEmpty(faculty.Phone))
+                                        {
+                                            <div class="contact-item">
+                                                <i class="fas fa-phone"></i>
+                                                <span>@faculty.Phone</span>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <!-- Sample Faculty Members -->
+                <div class="col-lg-4 col-md-6 faculty-item" data-department="computer-science">
+                    <div class="faculty-card h-100">
+                        <div class="faculty-image">
+                            <img src="https://ui-avatars.com/api/?name=John+Smith&background=6366F1&color=ffffff&size=300" alt="Dr. John Smith" class="img-fluid" onerror="this.src='https://picsum.photos/300/300?random=1'; this.onerror=null;">
+                            <div class="faculty-overlay">
+                                <div class="social-links">
+                                    <a href="mailto:john.smith@itmcollege.edu" class="social-link">
+                                        <i class="fas fa-envelope"></i>
+                                    </a>
+                                    <a href="#" style="display:none;" class="social-link">
+                                        <i class="fab fa-linkedin"></i>
+                                    </a>
+                                    <a href="#" style="display:none;" class="social-link">
+                                        <i class="fab fa-twitter"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="faculty-info">
+                            <div class="faculty-header">
+                                <h5 class="faculty-name">Dr. John Smith</h5>
+                                <p class="faculty-title">Professor & Department Head</p>
+                                <span class="faculty-department">Computer Science</span>
+                            </div>
+                            
+                            <div class="faculty-details">
+                                <p class="faculty-bio">Leading expert in artificial intelligence and machine learning with over 15 years of experience in academia and industry.</p>
+                                
+                                <div class="faculty-qualifications">
+                                    <h6>Qualifications:</h6>
+                                    <p>Ph.D. Computer Science, MIT<br>M.S. Software Engineering, Stanford</p>
+                                </div>
+                                
+                                <div class="faculty-contact">
+                                    <div class="contact-item">
+                                        <i class="fas fa-envelope"></i>
+                                        <span>john.smith@itmcollege.edu</span>
+                                    </div>
+                                    <div class="contact-item">
+                                        <i class="fas fa-phone"></i>
+                                        <span>+1 (555) 123-4567</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 faculty-item" data-department="data-science">
+                    <div class="faculty-card h-100">
+                        <div class="faculty-image">
+                            <img src="https://ui-avatars.com/api/?name=Sarah+Davis&background=10B981&color=ffffff&size=300" alt="Dr. Sarah Davis" class="img-fluid" onerror="this.src='https://picsum.photos/300/300?random=2'; this.onerror=null;">
+                            <div class="faculty-overlay">
+                                <div class="social-links">
+                                    <a href="mailto:sarah.davis@itmcollege.edu" class="social-link">
+                                        <i class="fas fa-envelope"></i>
+                                    </a>
+                                    <a href="#" style="display:none;" class="social-link">
+                                        <i class="fab fa-linkedin"></i>
+                                    </a>
+                                    <a href="#" style="display:none;" class="social-link">
+                                        <i class="fab fa-twitter"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="faculty-info">
+                            <div class="faculty-header">
+                                <h5 class="faculty-name">Dr. Sarah Davis</h5>
+                                <p class="faculty-title">Associate Professor</p>
+                                <span class="faculty-department">Data Science</span>
+                            </div>
+                            
+                            <div class="faculty-details">
+                                <p class="faculty-bio">Renowned data scientist specializing in big data analytics, statistical modeling, and predictive analytics.</p>
+                                
+                                <div class="faculty-qualifications">
+                                    <h6>Qualifications:</h6>
+                                    <p>Ph.D. Statistics, Harvard<br>M.S. Data Science, UC Berkeley</p>
+                                </div>
+                                
+                                <div class="faculty-contact">
+                                    <div class="contact-item">
+                                        <i class="fas fa-envelope"></i>
+                                        <span>sarah.davis@itmcollege.edu</span>
+                                    </div>
+                                    <div class="contact-item">
+                                        <i class="fas fa-phone"></i>
+                                        <span>+1 (555) 123-4568</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 faculty-item" data-department="business">
+                    <div class="faculty-card h-100">
+                        <div class="faculty-image">
+                            <img src="https://ui-avatars.com/api/?name=Michael+Johnson&background=F59E0B&color=ffffff&size=300" alt="Prof. Michael Johnson" class="img-fluid" onerror="this.src='https://picsum.photos/300/300?random=3'; this.onerror=null;">
+                            <div class="faculty-overlay">
+                                <div class="social-links">
+                                    <a href="mailto:michael.johnson@itmcollege.edu" class="social-link">
+                                        <i class="fas fa-envelope"></i>
+                                    </a>
+                                    <a href="#" style="display:none;" class="social-link">
+                                        <i class="fab fa-linkedin"></i>
+                                    </a>
+                                    <a href="#" style="display:none;" class="social-link">
+                                        <i class="fab fa-twitter"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="faculty-info">
+                            <div class="faculty-header">
+                                <h5 class="faculty-name">Prof. Michael Johnson</h5>
+                                <p class="faculty-title">Senior Lecturer</p>
+                                <span class="faculty-department">Business Administration</span>
+                            </div>
+                            
+                            <div class="faculty-details">
+                                <p class="faculty-bio">Business strategy expert with extensive experience in corporate consulting and entrepreneurship.</p>
+                                
+                                <div class="faculty-qualifications">
+                                    <h6>Qualifications:</h6>
+                                    <p>MBA Finance, Wharton<br>B.S. Business Admin, NYU</p>
+                                </div>
+                                
+                                <div class="faculty-contact">
+                                    <div class="contact-item">
+                                        <i class="fas fa-envelope"></i>
+                                        <span>michael.johnson@itmcollege.edu</span>
+                                    </div>
+                                    <div class="contact-item">
+                                        <i class="fas fa-phone"></i>
+                                        <span>+1 (555) 123-4569</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 faculty-item" data-department="digital-arts">
+                    <div class="faculty-card h-100">
+                        <div class="faculty-image">
+                            <img src="https://ui-avatars.com/api/?name=Emily+Wilson&background=EF4444&color=ffffff&size=300" alt="Prof. Emily Wilson" class="img-fluid" onerror="this.src='https://picsum.photos/300/300?random=4'; this.onerror=null;">
+                            <div class="faculty-overlay">
+                                <div class="social-links">
+                                    <a href="mailto:emily.wilson@itmcollege.edu" class="social-link">
+                                        <i class="fas fa-envelope"></i>
+                                    </a>
+                                    <a href="#" style="display:none;" class="social-link">
+                                        <i class="fab fa-linkedin"></i>
+                                    </a>
+                                    <a href="#" style="display:none;" class="social-link">
+                                        <i class="fab fa-dribbble"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="faculty-info">
+                            <div class="faculty-header">
+                                <h5 class="faculty-name">Prof. Emily Wilson</h5>
+                                <p class="faculty-title">Creative Director</p>
+                                <span class="faculty-department">Digital Arts</span>
+                            </div>
+                            
+                            <div class="faculty-details">
+                                <p class="faculty-bio">Award-winning designer and creative professional with expertise in digital media and user experience design.</p>
+                                
+                                <div class="faculty-qualifications">
+                                    <h6>Qualifications:</h6>
+                                    <p>M.F.A. Digital Arts, RISD<br>B.A. Graphic Design, Parsons</p>
+                                </div>
+                                
+                                <div class="faculty-contact">
+                                    <div class="contact-item">
+                                        <i class="fas fa-envelope"></i>
+                                        <span>emily.wilson@itmcollege.edu</span>
+                                    </div>
+                                    <div class="contact-item">
+                                        <i class="fas fa-phone"></i>
+                                        <span>+1 (555) 123-4570</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 faculty-item" data-department="computer-science">
+                    <div class="faculty-card h-100">
+                        <div class="faculty-image">
+                            <img src="https://ui-avatars.com/api/?name=Robert+Brown&background=8B5CF6&color=ffffff&size=300" alt="Dr. Robert Brown" class="img-fluid" onerror="this.src='https://picsum.photos/300/300?random=5'; this.onerror=null;">
+                            <div class="faculty-overlay">
+                                <div class="social-links">
+                                    <a href="mailto:robert.brown@itmcollege.edu" class="social-link">
+                                        <i class="fas fa-envelope"></i>
+                                    </a>
+                                    <a href="#" style="display:none;" class="social-link">
+                                        <i class="fab fa-linkedin"></i>
+                                    </a>
+                                    <a href="#" style="display:none;" class="social-link">
+                                        <i class="fab fa-github"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="faculty-info">
+                            <div class="faculty-header">
+                                <h5 class="faculty-name">Dr. Robert Brown</h5>
+                                <p class="faculty-title">Associate Professor</p>
+                                <span class="faculty-department">Computer Science</span>
+                            </div>
+                            
+                            <div class="faculty-details">
+                                <p class="faculty-bio">Cybersecurity expert and software architect with focus on secure systems and network security.</p>
+                                
+                                <div class="faculty-qualifications">
+                                    <h6>Qualifications:</h6>
+                                    <p>Ph.D. Cybersecurity, CMU<br>M.S. Computer Science, Georgia Tech</p>
+                                </div>
+                                
+                                <div class="faculty-contact">
+                                    <div class="contact-item">
+                                        <i class="fas fa-envelope"></i>
+                                        <span>robert.brown@itmcollege.edu</span>
+                                    </div>
+                                    <div class="contact-item">
+                                        <i class="fas fa-phone"></i>
+                                        <span>+1 (555) 123-4571</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 faculty-item" data-department="business">
+                    <div class="faculty-card h-100">
+                        <div class="faculty-image">
+                            <img src="https://ui-avatars.com/api/?name=Lisa+Garcia&background=06B6D4&color=ffffff&size=300" alt="Prof. Lisa Garcia" class="img-fluid" onerror="this.src='https://picsum.photos/300/300?random=6'; this.onerror=null;">
+                            <div class="faculty-overlay">
+                                <div class="social-links">
+                                    <a href="mailto:lisa.garcia@itmcollege.edu" class="social-link">
+                                        <i class="fas fa-envelope"></i>
+                                    </a>
+                                    <a href="#" style="display:none;" class="social-link">
+                                        <i class="fab fa-linkedin"></i>
+                                    </a>
+                                    <a href="#" style="display:none;" class="social-link">
+                                        <i class="fab fa-twitter"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="faculty-info">
+                            <div class="faculty-header">
+                                <h5 class="faculty-name">Prof. Lisa Garcia</h5>
+                                <p class="faculty-title">Marketing Director</p>
+                                <span class="faculty-department">Business Administration</span>
+                            </div>
+                            
+                            <div class="faculty-details">
+                                <p class="faculty-bio">Digital marketing specialist with expertise in social media strategy, content marketing, and brand management.</p>
+                                
+                                <div class="faculty-qualifications">
+                                    <h6>Qualifications:</h6>
+                                    <p>MBA Marketing, Kellogg<br>B.A. Communications, UCLA</p>
+                                </div>
+                                
+                                <div class="faculty-contact">
+                                    <div class="contact-item">
+                                        <i class="fas fa-envelope"></i>
+                                        <span>lisa.garcia@itmcollege.edu</span>
+                                    </div>
+                                    <div class="contact-item">
+                                        <i class="fas fa-phone"></i>
+                                        <span>+1 (555) 123-4572</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="faculty-stats-section">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="stat-item">
+                    <div class="stat-number">75+</div>
+                    <div class="stat-label">Faculty Members</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="stat-item">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Years Average Experience</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="stat-item">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">Hold Advanced Degrees</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Research Publications</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        // Faculty Filter Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('[data-filter]');
+            const facultyItems = document.querySelectorAll('.faculty-item');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const filter = this.dataset.filter;
+                    
+                    // Update active button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Filter faculty
+                    facultyItems.forEach(item => {
+                        if (filter === 'all' || item.dataset.department === filter) {
+                            item.style.display = 'block';
+                            item.classList.add('fade-in');
+                        } else {
+                            item.style.display = 'none';
+                            item.classList.remove('fade-in');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+}

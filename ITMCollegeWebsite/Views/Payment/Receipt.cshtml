@@ -1,0 +1,73 @@
+@{
+    ViewData["Title"] = "Payment Receipt";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header bg-success text-white text-center">
+                    <h4><i class="fas fa-check-circle me-2"></i>Payment Receipt</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h6>Receipt Details</h6>
+                            <p><strong>Receipt ID:</strong> <span class="text-muted">@ViewBag.ReceiptId</span></p>
+                            <p><strong>Transaction Date:</strong> <span class="text-muted">@DateTime.Now.ToString("MMMM dd, yyyy")</span></p>
+                            <p><strong>Status:</strong> <span class="badge bg-success">Completed</span></p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Student Information</h6>
+                            <p><strong>Student ID:</strong> <span class="text-muted">@ViewBag.StudentId</span></p>
+                            <p><strong>Name:</strong> <span class="text-muted">@ViewBag.StudentName</span></p>
+                            <p><strong>Email:</strong> <span class="text-muted">@ViewBag.Email</span></p>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h6>Payment Details</h6>
+                            <table class="table table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Description</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>@ViewBag.Description</td>
+                                        <td class="text-end">@(ViewBag.Amount?.ToString("C") ?? "$0.00")</td>
+                                    </tr>
+                                    <tr class="table-success">
+                                        <td><strong>Total Paid</strong></td>
+                                        <td class="text-end"><strong>@(ViewBag.Amount?.ToString("C") ?? "$0.00")</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <button class="btn btn-primary me-2" onclick="window.print()">
+                            <i class="fas fa-print me-1"></i>Print Receipt
+                        </button>
+                        <a href="@Url.Action("Index", "Home")" class="btn btn-outline-secondary">
+                            <i class="fas fa-home me-1"></i>Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    @@media print {
+        .btn { display: none; }
+        .card { border: none; }
+    }
+</style>

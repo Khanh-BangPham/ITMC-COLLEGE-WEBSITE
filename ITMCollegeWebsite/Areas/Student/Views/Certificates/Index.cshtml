@@ -1,0 +1,537 @@
+@{
+    ViewData["Title"] = "My Certificates";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-certificate text-warning me-2"></i>My Certificates</h2>
+                <div class="d-flex gap-2">
+                    <a href="@Url.Action("Available")" class="btn btn-outline-primary">
+                        <i class="fas fa-search me-1"></i>Browse Available
+                    </a>
+                    <a href="@Url.Action("DigitalBadges")" class="btn btn-success">
+                        <i class="fas fa-medal me-1"></i>Digital Badges
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-3 col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="bg-success bg-opacity-10 rounded-circle p-3">
+                                <i class="fas fa-trophy text-success" style="font-size: 1.5rem;"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h3 class="mb-1">5</h3>
+                            <p class="text-muted mb-0">Earned Certificates</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="bg-primary bg-opacity-10 rounded-circle p-3">
+                                <i class="fas fa-clock text-primary" style="font-size: 1.5rem;"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h3 class="mb-1">3</h3>
+                            <p class="text-muted mb-0">In Progress</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="bg-info bg-opacity-10 rounded-circle p-3">
+                                <i class="fas fa-star text-info" style="font-size: 1.5rem;"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h3 class="mb-1">12</h3>
+                            <p class="text-muted mb-0">Available Programs</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="bg-warning bg-opacity-10 rounded-circle p-3">
+                                <i class="fas fa-medal text-warning" style="font-size: 1.5rem;"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h3 class="mb-1">8</h3>
+                            <p class="text-muted mb-0">Digital Badges</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <ul class="nav nav-tabs" id="certificateTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="earned-tab" data-bs-toggle="tab" data-bs-target="#earned" type="button">
+                        <i class="fas fa-trophy me-1"></i>Earned (5)
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="progress-tab" data-bs-toggle="tab" data-bs-target="#progress" type="button">
+                        <i class="fas fa-clock me-1"></i>In Progress (3)
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="available-tab" data-bs-toggle="tab" data-bs-target="#available" type="button">
+                        <i class="fas fa-plus me-1"></i>Available (12)
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Tab Content -->
+    <div class="tab-content" id="certificateTabContent">
+        <!-- Earned Certificates -->
+        <div class="tab-pane fade show active" id="earned" role="tabpanel">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">Earned Certificates</h5>
+                            <button class="btn btn-outline-primary btn-sm" onclick="downloadAllCertificates()">
+                                <i class="fas fa-download me-1"></i>Download All
+                            </button>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="certificate-list">
+                                <!-- Certificate 1 -->
+                                <div class="certificate-item p-3 border-bottom">
+                                    <div class="row align-items-center">
+                                        <div class="col-md-2 text-center">
+                                            <div class="certificate-icon">
+                                                <i class="fas fa-certificate fa-3x text-warning"></i>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-7">
+                                            <h6 class="mb-1">Web Development Fundamentals</h6>
+                                            <p class="text-muted mb-1">Completed comprehensive training in HTML, CSS, JavaScript, and responsive design principles.</p>
+                                            <div class="d-flex align-items-center text-muted small">
+                                                <i class="fas fa-calendar me-1"></i>
+                                                <span class="me-3">Earned: Nov 15, 2024</span>
+                                                <i class="fas fa-clock me-1"></i>
+                                                <span class="me-3">40 Hours</span>
+                                                <i class="fas fa-star me-1"></i>
+                                                <span>Grade: A+</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3 text-end">
+                                            <div class="btn-group-vertical d-grid gap-1">
+                                                <a href="@Url.Action("Download", new { certificateId = 1 })" class="btn btn-warning btn-sm">
+                                                    <i class="fas fa-download me-1"></i>Download
+                                                </a>\n                                                <a href="@Url.Action("Share", new { certificateId = 1 })" class="btn btn-outline-primary btn-sm">
+                                                    <i class="fas fa-share me-1"></i>Share
+                                                </a>
+                                                <a href="@Url.Action("Verify", new { certificateCode = "WDF2024001" })" class="btn btn-outline-success btn-sm">
+                                                    <i class="fas fa-check-circle me-1"></i>Verify
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Certificate 2 -->
+                                <div class="certificate-item p-3 border-bottom">
+                                    <div class="row align-items-center">
+                                        <div class="col-md-2 text-center">
+                                            <div class="certificate-icon">
+                                                <i class="fas fa-certificate fa-3x text-success"></i>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-7">
+                                            <h6 class="mb-1">Database Management Systems</h6>
+                                            <p class="text-muted mb-1">Advanced certificate in SQL, database design, and data management best practices.</p>
+                                            <div class="d-flex align-items-center text-muted small">
+                                                <i class="fas fa-calendar me-1"></i>
+                                                <span class="me-3">Earned: Oct 22, 2024</span>
+                                                <i class="fas fa-clock me-1"></i>
+                                                <span class="me-3">35 Hours</span>
+                                                <i class="fas fa-star me-1"></i>
+                                                <span>Grade: A</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3 text-end">
+                                            <div class="btn-group-vertical d-grid gap-1">
+                                                <a href="@Url.Action("Download", new { certificateId = 2 })" class="btn btn-success btn-sm">
+                                                    <i class="fas fa-download me-1"></i>Download
+                                                </a>
+                                                <a href="@Url.Action("Share", new { certificateId = 2 })" class="btn btn-outline-primary btn-sm">
+                                                    <i class="fas fa-share me-1"></i>Share
+                                                </a>
+                                                <a href="@Url.Action("Verify", new { certificateCode = "DMS2024002" })" class="btn btn-outline-success btn-sm">
+                                                    <i class="fas fa-check-circle me-1"></i>Verify
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Certificate 3 -->
+                                <div class="certificate-item p-3">
+                                    <div class="row align-items-center">
+                                        <div class="col-md-2 text-center">
+                                            <div class="certificate-icon">
+                                                <i class="fas fa-certificate fa-3x text-primary"></i>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-7">
+                                            <h6 class="mb-1">Digital Marketing Specialist</h6>
+                                            <p class="text-muted mb-1">Certification in SEO, social media marketing, content strategy, and analytics.</p>
+                                            <div class="d-flex align-items-center text-muted small">
+                                                <i class="fas fa-calendar me-1"></i>
+                                                <span class="me-3">Earned: Sep 18, 2024</span>
+                                                <i class="fas fa-clock me-1"></i>
+                                                <span class="me-3">50 Hours</span>
+                                                <i class="fas fa-star me-1"></i>
+                                                <span>Grade: A-</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3 text-end">
+                                            <div class="btn-group-vertical d-grid gap-1">
+                                                <a href="@Url.Action("Download", new { certificateId = 3 })" class="btn btn-primary btn-sm">
+                                                    <i class="fas fa-download me-1"></i>Download
+                                                </a>
+                                                <a href="@Url.Action("Share", new { certificateId = 3 })" class="btn btn-outline-primary btn-sm">
+                                                    <i class="fas fa-share me-1"></i>Share
+                                                </a>
+                                                <a href="@Url.Action("Verify", new { certificateCode = "DMS2024003" })" class="btn btn-outline-success btn-sm">
+                                                    <i class="fas fa-check-circle me-1"></i>Verify
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar for Earned -->
+                <div class="col-lg-4">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h6 class="mb-0">Certificate Portfolio</h6>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-muted mb-3">Showcase your achievements to employers</p>
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-primary" onclick="createPortfolio()">
+                                    <i class="fas fa-folder me-1"></i>Create Portfolio
+                                </button>
+                                <button class="btn btn-outline-secondary" onclick="exportToLinkedIn()">
+                                    <i class="fab fa-linkedin me-1"></i>Export to LinkedIn
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h6 class="mb-0">Quick Actions</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-grid gap-2">
+                                <a href="@Url.Action("Transcript")" class="btn btn-outline-info">
+                                    <i class="fas fa-file-alt me-1"></i>View Transcript
+                                </a>
+                                <button class="btn btn-outline-warning" onclick="requestOfficialCopy()">
+                                    <i class="fas fa-stamp me-1"></i>Request Official Copy
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- In Progress Certificates -->
+        <div class="tab-pane fade" id="progress" role="tabpanel">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Certificates In Progress</h5>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="certificate-list">
+                                <!-- Progress Certificate 1 -->
+                                <div class="certificate-item p-3 border-bottom">
+                                    <div class="row align-items-center">
+                                        <div class="col-md-2 text-center">
+                                            <div class="progress-circle">
+                                                <div class="progress-value">75%</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-7">
+                                            <h6 class="mb-1">Cybersecurity Fundamentals</h6>
+                                            <p class="text-muted mb-2">Learn security protocols, threat analysis, and network protection strategies.</p>
+                                            <div class="progress mb-2" style="height: 8px;">
+                                                <div class="progress-bar bg-info" style="width: 75%"></div>
+                                            </div>
+                                            <div class="d-flex align-items-center text-muted small">
+                                                <i class="fas fa-clock me-1"></i>
+                                                <span class="me-3">15/20 modules completed</span>
+                                                <i class="fas fa-calendar me-1"></i>
+                                                <span>Deadline: Jan 30, 2025</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3 text-end">
+                                            <div class="d-grid gap-1">
+                                                <a href="@Url.Action("Details", new { certificateId = 4 })" class="btn btn-primary btn-sm">
+                                                    <i class="fas fa-play me-1"></i>Continue
+                                                </a>
+                                                <a href="@Url.Action("Requirements", new { certificateId = 4 })" class="btn btn-outline-secondary btn-sm">
+                                                    <i class="fas fa-list me-1"></i>Requirements
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Progress Certificate 2 -->
+                                <div class="certificate-item p-3 border-bottom">
+                                    <div class="row align-items-center">
+                                        <div class="col-md-2 text-center">
+                                            <div class="progress-circle">
+                                                <div class="progress-value">45%</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-7">
+                                            <h6 class="mb-1">Project Management Professional</h6>
+                                            <p class="text-muted mb-2">Comprehensive project management methodologies and best practices.</p>
+                                            <div class="progress mb-2" style="height: 8px;">
+                                                <div class="progress-bar bg-warning" style="width: 45%"></div>
+                                            </div>
+                                            <div class="d-flex align-items-center text-muted small">
+                                                <i class="fas fa-clock me-1"></i>
+                                                <span class="me-3">9/20 modules completed</span>
+                                                <i class="fas fa-calendar me-1"></i>
+                                                <span>Deadline: Feb 15, 2025</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3 text-end">
+                                            <div class="d-grid gap-1">
+                                                <a href="@Url.Action("Details", new { certificateId = 5 })" class="btn btn-warning btn-sm">
+                                                    <i class="fas fa-play me-1"></i>Continue
+                                                </a>
+                                                <a href="@Url.Action("Requirements", new { certificateId = 5 })" class="btn btn-outline-secondary btn-sm">
+                                                    <i class="fas fa-list me-1"></i>Requirements
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar for Progress -->
+                <div class="col-lg-4">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h6 class="mb-0">Study Tips</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="tip-item mb-3">
+                                <i class="fas fa-lightbulb text-warning me-2"></i>
+                                <small>Set daily study goals to maintain consistent progress</small>
+                            </div>
+                            <div class="tip-item mb-3">
+                                <i class="fas fa-clock text-info me-2"></i>
+                                <small>Use the Pomodoro technique for better focus</small>
+                            </div>
+                            <div class="tip-item">
+                                <i class="fas fa-users text-success me-2"></i>
+                                <small>Join study groups for collaborative learning</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h6 class="mb-0">Progress Summary</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Overall Progress</span>
+                                <span class="fw-bold">60%</span>
+                            </div>
+                            <div class="progress mb-3" style="height: 10px;">
+                                <div class="progress-bar bg-success" style="width: 60%"></div>
+                            </div>
+                            <small class="text-muted">Keep up the great work! You're on track to complete your certificates on time.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Available Certificates -->
+        <div class="tab-pane fade" id="available" role="tabpanel">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Available Certificate Programs</h5>
+                    <a href="@Url.Action("Available")" class="btn btn-primary">
+                        <i class="fas fa-search me-1"></i>Browse All
+                    </a>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <!-- Available Certificate 1 -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="text-center mb-3">
+                                        <i class="fas fa-robot fa-3x text-primary"></i>
+                                    </div>
+                                    <h6 class="card-title text-center">Artificial Intelligence Basics</h6>
+                                    <p class="card-text small text-muted">Introduction to AI concepts, machine learning, and practical applications.</p>
+                                    <div class="text-center small text-muted mb-3">
+                                        <i class="fas fa-clock me-1"></i>30 Hours
+                                        <i class="fas fa-star ms-3 me-1"></i>Beginner
+                                    </div>
+                                </div>
+                                <div class="card-footer text-center">
+                                    <a href="@Url.Action("Apply", new { certificateId = 6 })" class="btn btn-primary btn-sm">
+                                        <i class="fas fa-plus me-1"></i>Enroll Now
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Available Certificate 2 -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="text-center mb-3">
+                                        <i class="fas fa-cloud fa-3x text-info"></i>
+                                    </div>
+                                    <h6 class="card-title text-center">Cloud Computing Fundamentals</h6>
+                                    <p class="card-text small text-muted">Learn AWS, Azure, and cloud architecture principles.</p>
+                                    <div class="text-center small text-muted mb-3">
+                                        <i class="fas fa-clock me-1"></i>40 Hours
+                                        <i class="fas fa-star ms-3 me-1"></i>Intermediate
+                                    </div>
+                                </div>
+                                <div class="card-footer text-center">
+                                    <a href="@Url.Action("Apply", new { certificateId = 7 })" class="btn btn-info btn-sm">
+                                        <i class="fas fa-plus me-1"></i>Enroll Now
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Available Certificate 3 -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="text-center mb-3">
+                                        <i class="fas fa-mobile-alt fa-3x text-success"></i>
+                                    </div>
+                                    <h6 class="card-title text-center">Mobile App Development</h6>
+                                    <p class="card-text small text-muted">Build iOS and Android apps using React Native and Flutter.</p>
+                                    <div class="text-center small text-muted mb-3">
+                                        <i class="fas fa-clock me-1"></i>45 Hours
+                                        <i class="fas fa-star ms-3 me-1"></i>Advanced
+                                    </div>
+                                </div>
+                                <div class="card-footer text-center">
+                                    <a href="@Url.Action("Apply", new { certificateId = 8 })" class="btn btn-success btn-sm">
+                                        <i class="fas fa-plus me-1"></i>Enroll Now
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function downloadAllCertificates() {
+            alert('Downloading all certificates as a ZIP file...');
+        }
+
+        function createPortfolio() {
+            alert('Creating your certificate portfolio...');
+        }
+
+        function exportToLinkedIn() {
+            alert('Redirecting to LinkedIn to add certificates...');
+        }
+
+        function requestOfficialCopy() {
+            alert('Official copy request submitted. You will receive it within 5-7 business days.');
+        }
+    </script>
+
+    <style>
+        .progress-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 4px solid #e9ecef;
+            border-top: 4px solid #007bff;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .progress-value {
+            font-size: 12px;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        .certificate-item:hover {
+            background-color: rgba(0,0,0,0.02);
+        }
+
+        .tip-item {
+            display: flex;
+            align-items: start;
+        }
+    </style>
+}

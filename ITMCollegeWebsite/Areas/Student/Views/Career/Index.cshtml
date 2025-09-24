@@ -1,0 +1,281 @@
+@{
+    ViewData["Title"] = "Career Services";
+}
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Career Services</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <div class="btn-group me-2">
+            <a href="@Url.Action("Schedule", "Career", new { area = "Student" })" class="btn btn-sm btn-primary">
+                <i class="fas fa-calendar me-1"></i>Schedule Appointment
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5>Career Development Resources</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-file-alt text-primary"></i>
+                            </div>
+                            <h6>Resume Building</h6>
+                            <p>Get help creating and optimizing your resume for your target industry.</p>
+                            <a href="@Url.Action("Resume", "Career", new { area = "Student" })" class="btn btn-sm btn-outline-primary">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-comments text-success"></i>
+                            </div>
+                            <h6>Interview Preparation</h6>
+                            <p>Practice interviews and get feedback to improve your interview skills.</p>
+                            <a href="@Url.Action("Interview", "Career", new { area = "Student" })" class="btn btn-sm btn-outline-success">Practice Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-search text-info"></i>
+                            </div>
+                            <h6>Job Search</h6>
+                            <p>Access job boards and get guidance on finding opportunities in your field.</p>
+                            <a href="@Url.Action("Jobs", "Career", new { area = "Student" })" class="btn btn-sm btn-outline-info">Browse Jobs</a>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-users text-warning"></i>
+                            </div>
+                            <h6>Networking</h6>
+                            <p>Connect with alumni and industry professionals in your field.</p>
+                            <a href="@Url.Action("Network", "Career", new { area = "Student" })" class="btn btn-sm btn-outline-warning">Start Networking</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5>Upcoming Career Events</h5>
+            </div>
+            <div class="card-body">
+                <div class="event-item">
+                    <div class="event-date">
+                        <span class="day">15</span>
+                        <span class="month">JAN</span>
+                    </div>
+                    <div class="event-details">
+                        <h6>Tech Career Fair 2025</h6>
+                        <p class="text-muted">Meet with top technology companies and explore career opportunities.</p>
+                        <small class="text-muted"><i class="fas fa-clock me-1"></i>10:00 AM - 4:00 PM | Main Auditorium</small>
+                    </div>
+                    <div class="event-actions">
+                        <a href="@Url.Action("Register", "Career", new { area = "Student", eventId = 1 })" class="btn btn-sm btn-primary">Register</a>
+                    </div>
+                </div>
+
+                <div class="event-item">
+                    <div class="event-date">
+                        <span class="day">22</span>
+                        <span class="month">JAN</span>
+                    </div>
+                    <div class="event-details">
+                        <h6>Resume Workshop</h6>
+                        <p class="text-muted">Learn how to create a compelling resume that gets noticed by employers.</p>
+                        <small class="text-muted"><i class="fas fa-clock me-1"></i>2:00 PM - 4:00 PM | Career Center</small>
+                    </div>
+                    <div class="event-actions">
+                        <a href="@Url.Action("Register", "Career", new { area = "Student", eventId = 2 })" class="btn btn-sm btn-primary">Register</a>
+                    </div>
+                </div>
+
+                <div class="event-item">
+                    <div class="event-date">
+                        <span class="day">28</span>
+                        <span class="month">JAN</span>
+                    </div>
+                    <div class="event-details">
+                        <h6>Interview Skills Seminar</h6>
+                        <p class="text-muted">Master the art of interviewing with tips from industry professionals.</p>
+                        <small class="text-muted"><i class="fas fa-clock me-1"></i>3:00 PM - 5:00 PM | Room 301</small>
+                    </div>
+                    <div class="event-actions">
+                        <a href="@Url.Action("Register", "Career", new { area = "Student", eventId = 3 })" class="btn btn-sm btn-primary">Register</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h6>Quick Actions</h6>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="@Url.Action("Upload", "Career", new { area = "Student" })" class="btn btn-outline-primary">
+                        <i class="fas fa-upload me-2"></i>Upload Resume
+                    </a>
+                    <a href="@Url.Action("Assessment", "Career", new { area = "Student" })" class="btn btn-outline-secondary">
+                        <i class="fas fa-chart-line me-2"></i>Career Assessment
+                    </a>
+                    <a href="@Url.Action("Counseling", "Career", new { area = "Student" })" class="btn btn-outline-info">
+                        <i class="fas fa-user-tie me-2"></i>Career Counseling
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-header">
+                <h6>Success Stories</h6>
+            </div>
+            <div class="card-body">
+                <div class="success-story">
+                    <div class="student-avatar">
+                        <img src="https://ui-avatars.com/api/?name=Sarah+Johnson&background=007bff&color=ffffff&size=50" alt="Sarah" class="rounded-circle">
+                    </div>
+                    <div class="story-content">
+                        <h6>Sarah Johnson</h6>
+                        <p class="small">Computer Science '24</p>
+                        <p class="small text-muted">"The career services team helped me land my dream job at a top tech company!"</p>
+                    </div>
+                </div>
+
+                <div class="success-story">
+                    <div class="student-avatar">
+                        <img src="https://ui-avatars.com/api/?name=Michael+Lee&background=28a745&color=ffffff&size=50" alt="Michael" class="rounded-circle">
+                    </div>
+                    <div class="story-content">
+                        <h6>Michael Lee</h6>
+                        <p class="small">Business Admin '23</p>
+                        <p class="small text-muted">"Resume workshop and mock interviews were game-changers for my job search."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-header">
+                <h6>Contact Career Services</h6>
+            </div>
+            <div class="card-body">
+                <p><strong>Career Center</strong></p>
+                <p class="small">
+                    <i class="fas fa-map-marker-alt me-2"></i>Building A, Room 105<br>
+                    <i class="fas fa-phone me-2"></i>+84 28 3930 0665<br>
+                    <i class="fas fa-envelope me-2"></i>career@itm.edu.vn
+                </p>
+                <p class="small">
+                    <strong>Hours:</strong><br>
+                    Mon-Fri: 8:00 AM - 6:00 PM<br>
+                    Sat: 9:00 AM - 2:00 PM
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.service-item {
+    text-align: center;
+    padding: 20px;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    height: 100%;
+}
+
+.service-icon {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.event-item {
+    display: flex;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.event-item:last-child {
+    border-bottom: none;
+}
+
+.event-date {
+    flex-shrink: 0;
+    text-align: center;
+    margin-right: 15px;
+    padding: 10px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    min-width: 60px;
+}
+
+.event-date .day {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #007bff;
+}
+
+.event-date .month {
+    display: block;
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+
+.event-details {
+    flex-grow: 1;
+}
+
+.event-actions {
+    flex-shrink: 0;
+}
+
+.success-story {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.success-story:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.student-avatar {
+    flex-shrink: 0;
+    margin-right: 10px;
+}
+
+.story-content {
+    flex-grow: 1;
+}
+
+.story-content h6 {
+    margin-bottom: 2px;
+}
+
+.story-content p {
+    margin-bottom: 2px;
+}
+</style>

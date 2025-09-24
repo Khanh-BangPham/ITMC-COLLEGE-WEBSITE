@@ -1,0 +1,55 @@
+@{
+    ViewData["Title"] = "Logout - ITM College";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Simple Logout Section -->
+<div class="container mt-5 pt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-body text-center p-5">
+                    <div class="mb-4">
+                        <i class="fas fa-sign-out-alt text-success" style="font-size: 3rem;"></i>
+                    </div>
+                    
+                    <h2 class="mb-3 text-success">Successfully Logged Out</h2>
+                    <p class="text-muted mb-4">
+                        Thank you for using ITM College portal. You have been successfully logged out of your account.
+                    </p>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                        <a href="@Url.Action("Login", "Account")" class="btn btn-primary btn-lg me-md-2">
+                            <i class="fas fa-sign-in-alt me-2"></i>Sign In Again
+                        </a>
+                        <a href="@Url.Action("Index", "Home")" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-home me-2"></i>Go Home
+                        </a>
+                    </div>
+                    
+                    <div class="alert alert-info mt-4" role="alert">
+                        <i class="fas fa-shield-alt me-2"></i>
+                        <strong>Security Tip:</strong> Close your browser completely if you're using a shared computer.
+                    </div>
+                    
+                    <!-- Quick Links -->
+                    <div class="mt-4 pt-3 border-top">
+                        <p class="text-muted small mb-3">Explore ITM College:</p>
+                        <div class="d-flex flex-wrap justify-content-center gap-2">
+                            <a href="@Url.Action("Index", "Catalog")" class="btn btn-sm btn-outline-secondary">
+                                <i class="fas fa-book me-1"></i>Courses
+                            </a>
+                            <a href="@Url.Action("Apply", "Admission")" class="btn btn-sm btn-outline-success">
+                                <i class="fas fa-paper-plane me-1"></i>Apply Now
+                            </a>
+                            <a href="@Url.Action("Index", "Contact")" class="btn btn-sm btn-outline-info">
+                                <i class="fas fa-envelope me-1"></i>Contact
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

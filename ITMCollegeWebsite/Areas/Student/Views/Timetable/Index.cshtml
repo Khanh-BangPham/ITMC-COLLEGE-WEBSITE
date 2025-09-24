@@ -1,0 +1,634 @@
+@model ITMCollegeWebsite.ViewModels.StudentTimetableViewModel
+
+@{
+    ViewData["Title"] = "My Timetable";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-0">My Timetable</h1>
+        <p class="text-muted">@Model.CourseName • Semester @Model.CurrentSemester</p>
+    </div>
+    <div>
+        <button class="btn btn-outline-secondary me-2" onclick="exportTimetable()">
+            <i class="fas fa-download me-2"></i>Export
+        </button>
+        <button class="btn btn-outline-info me-2" onclick="printTimetable()">
+            <i class="fas fa-print me-2"></i>Print
+        </button>
+        <div class="btn-group" role="group">
+            <input type="radio" class="btn-check" name="viewMode" id="weekView" checked>
+            <label class="btn btn-outline-primary" for="weekView">Week</label>
+            
+            <input type="radio" class="btn-check" name="viewMode" id="dayView">
+            <label class="btn btn-outline-primary" for="dayView">Day</label>
+        </div>
+    </div>
+</div>
+
+<!-- Current Week Info -->
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h5 class="mb-0">Week of @DateTime.Now.ToString("MMMM dd, yyyy")</h5>
+                <p class="text-muted mb-0">Academic Year 2024-25 • Week 12</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <div class="week-navigation">
+                    <button class="btn btn-sm btn-outline-secondary" onclick="previousWeek()">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <span class="mx-3">Current Week</span>
+                    <button class="btn btn-sm btn-outline-secondary" onclick="nextWeek()">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Week View -->
+<div id="weekView" class="timetable-container">
+    <div class="card">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table timetable-table mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="time-column">Time</th>
+                            <th class="text-center">Monday</th>
+                            <th class="text-center">Tuesday</th>
+                            <th class="text-center">Wednesday</th>
+                            <th class="text-center">Thursday</th>
+                            <th class="text-center">Friday</th>
+                            <th class="text-center">Saturday</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="time-slot">9:00 AM</td>
+                            <td class="class-slot">
+                                <div class="class-item mathematics">
+                                    <div class="class-title">Mathematics</div>
+                                    <div class="class-info">
+                                        <div class="class-teacher">Dr. Smith</div>
+                                        <div class="class-room">Room A-101</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="class-slot">
+                                <div class="class-item physics">
+                                    <div class="class-title">Physics</div>
+                                    <div class="class-info">
+                                        <div class="class-teacher">Dr. Johnson</div>
+                                        <div class="class-room">Room B-205</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="class-slot">
+                                <div class="class-item mathematics">
+                                    <div class="class-title">Mathematics</div>
+                                    <div class="class-info">
+                                        <div class="class-teacher">Dr. Smith</div>
+                                        <div class="class-room">Room A-101</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="class-slot">
+                                <div class="class-item chemistry">
+                                    <div class="class-title">Chemistry</div>
+                                    <div class="class-info">
+                                        <div class="class-teacher">Dr. Brown</div>
+                                        <div class="class-room">Lab C-301</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="class-slot">
+                                <div class="class-item programming">
+                                    <div class="class-title">Programming</div>
+                                    <div class="class-info">
+                                        <div class="class-teacher">Prof. Wilson</div>
+                                        <div class="class-room">Lab D-401</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="class-slot empty"></td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="time-slot">10:30 AM</td>
+                            <td class="class-slot">
+                                <div class="class-item physics">
+                                    <div class="class-title">Physics</div>
+                                    <div class="class-info">
+                                        <div class="class-teacher">Dr. Johnson</div>
+                                        <div class="class-room">Room B-205</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="class-slot">
+                                <div class="class-item english">
+                                    <div class="class-title">English</div>
+                                    <div class="class-info">
+                                        <div class="class-teacher">Ms. Davis</div>
+                                        <div class="class-room">Room A-102</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="class-slot">
+                                <div class="class-item chemistry">
+                                    <div class="class-title">Chemistry Lab</div>
+                                    <div class="class-info">
+                                        <div class="class-teacher">Dr. Brown</div>
+                                        <div class="class-room">Lab C-301</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="class-slot">
+                                <div class="class-item programming">
+                                    <div class="class-title">Programming</div>
+                                    <div class="class-info">
+                                        <div class="class-teacher">Prof. Wilson</div>
+                                        <div class="class-room">Lab D-401</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="class-slot">
+                                <div class="class-item mathematics">
+                                    <div class="class-title">Mathematics</div>
+                                    <div class="class-info">
+                                        <div class="class-teacher">Dr. Smith</div>
+                                        <div class="class-room">Room A-101</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="class-slot empty"></td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="time-slot">12:00 PM</td>
+                            <td class="class-slot break-time" colspan="6">
+                                <div class="break-item">
+                                    <i class="fas fa-utensils me-2"></i>Lunch Break
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="time-slot">2:00 PM</td>
+                            <td class="class-slot">
+                                <div class="class-item programming">
+                                    <div class="class-title">Programming Lab</div>
+                                    <div class="class-info">
+                                        <div class="class-teacher">Prof. Wilson</div>
+                                        <div class="class-room">Lab D-401</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="class-slot">
+                                <div class="class-item chemistry">
+                                    <div class="class-title">Chemistry</div>
+                                    <div class="class-info">
+                                        <div class="class-teacher">Dr. Brown</div>
+                                        <div class="class-room">Lab C-301</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="class-slot">
+                                <div class="class-item physics">
+                                    <div class="class-title">Physics Lab</div>
+                                    <div class="class-info">
+                                        <div class="class-teacher">Dr. Johnson</div>
+                                        <div class="class-room">Lab B-301</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="class-slot">
+                                <div class="class-item english">
+                                    <div class="class-title">English</div>
+                                    <div class="class-info">
+                                        <div class="class-teacher">Ms. Davis</div>
+                                        <div class="class-room">Room A-102</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="class-slot empty"></td>
+                            <td class="class-slot empty"></td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="time-slot">3:30 PM</td>
+                            <td class="class-slot">
+                                <div class="class-item english">
+                                    <div class="class-title">English</div>
+                                    <div class="class-info">
+                                        <div class="class-teacher">Ms. Davis</div>
+                                        <div class="class-room">Room A-102</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="class-slot empty"></td>
+                            <td class="class-slot">
+                                <div class="class-item sports">
+                                    <div class="class-title">Sports</div>
+                                    <div class="class-info">
+                                        <div class="class-teacher">Coach Miller</div>
+                                        <div class="class-room">Playground</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="class-slot empty"></td>
+                            <td class="class-slot empty"></td>
+                            <td class="class-slot empty"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Day View (Hidden by default) -->
+<div id="dayView" class="timetable-container" style="display: none;">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Today's Classes - Monday, March 18, 2024</h5>
+                </div>
+                <div class="card-body">
+                    <div class="daily-schedule">
+                        <div class="schedule-item current">
+                            <div class="schedule-time">9:00 AM - 10:30 AM</div>
+                            <div class="schedule-content">
+                                <h6>Mathematics</h6>
+                                <p class="mb-1">Dr. Smith • Room A-101</p>
+                                <span class="badge bg-success">Current Class</span>
+                            </div>
+                        </div>
+                        
+                        <div class="schedule-item">
+                            <div class="schedule-time">10:30 AM - 12:00 PM</div>
+                            <div class="schedule-content">
+                                <h6>Physics</h6>
+                                <p class="mb-1">Dr. Johnson • Room B-205</p>
+                                <span class="badge bg-primary">Next Class</span>
+                            </div>
+                        </div>
+                        
+                        <div class="schedule-item break">
+                            <div class="schedule-time">12:00 PM - 2:00 PM</div>
+                            <div class="schedule-content">
+                                <h6><i class="fas fa-utensils me-2"></i>Lunch Break</h6>
+                                <p class="mb-0 text-muted">Free time</p>
+                            </div>
+                        </div>
+                        
+                        <div class="schedule-item">
+                            <div class="schedule-time">2:00 PM - 4:00 PM</div>
+                            <div class="schedule-content">
+                                <h6>Programming Lab</h6>
+                                <p class="mb-1">Prof. Wilson • Lab D-401</p>
+                                <span class="badge bg-info">Lab Session</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0">Today's Summary</h6>
+                </div>
+                <div class="card-body">
+                    <div class="summary-stats">
+                        <div class="stat-item mb-3">
+                            <div class="d-flex justify-content-between">
+                                <span>Total Classes</span>
+                                <span class="fw-bold">4</span>
+                            </div>
+                        </div>
+                        <div class="stat-item mb-3">
+                            <div class="d-flex justify-content-between">
+                                <span>Lab Sessions</span>
+                                <span class="fw-bold">1</span>
+                            </div>
+                        </div>
+                        <div class="stat-item mb-3">
+                            <div class="d-flex justify-content-between">
+                                <span>Free Time</span>
+                                <span class="fw-bold">2 hours</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="d-flex justify-content-between">
+                                <span>Next Class</span>
+                                <span class="fw-bold">10:30 AM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h6 class="mb-0">Quick Actions</h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-primary">
+                            <i class="fas fa-calendar-plus me-2"></i>Add to Calendar
+                        </button>
+                        <button class="btn btn-outline-info">
+                            <i class="fas fa-bell me-2"></i>Set Reminders
+                        </button>
+                        <button class="btn btn-outline-success">
+                            <i class="fas fa-map-marker-alt me-2"></i>Room Locations
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Class Details Modal -->
+<div class="modal fade" id="classDetailsModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Class Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="classDetailsContent">
+                    <!-- Class details will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .timetable-table {
+        font-size: 0.9rem;
+    }
+    
+    .time-column {
+        width: 100px;
+        background: #f8f9fa;
+        font-weight: 600;
+    }
+    
+    .time-slot {
+        background: #f8f9fa;
+        font-weight: 600;
+        text-align: center;
+        vertical-align: middle;
+    }
+    
+    .class-slot {
+        padding: 0.5rem;
+        vertical-align: top;
+        height: 80px;
+        position: relative;
+    }
+    
+    .class-slot.empty {
+        background: #fafafa;
+    }
+    
+    .class-slot.break-time {
+        background: #e3f2fd;
+        text-align: center;
+        vertical-align: middle;
+    }
+    
+    .class-item {
+        padding: 0.5rem;
+        border-radius: 6px;
+        height: 100%;
+        cursor: pointer;
+        transition: all 0.2s;
+        border-left: 4px solid;
+    }
+    
+    .class-item:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .class-item.mathematics {
+        background: #e8f5e8;
+        border-left-color: #28a745;
+        color: #155724;
+    }
+    
+    .class-item.physics {
+        background: #e3f2fd;
+        border-left-color: #007bff;
+        color: #004085;
+    }
+    
+    .class-item.chemistry {
+        background: #fff3e0;
+        border-left-color: #fd7e14;
+        color: #8a4100;
+    }
+    
+    .class-item.programming {
+        background: #f3e5f5;
+        border-left-color: #6f42c1;
+        color: #4a235a;
+    }
+    
+    .class-item.english {
+        background: #fce4ec;
+        border-left-color: #e91e63;
+        color: #880e4f;
+    }
+    
+    .class-item.sports {
+        background: #e0f2f1;
+        border-left-color: #009688;
+        color: #00695c;
+    }
+    
+    .class-title {
+        font-weight: 600;
+        font-size: 0.85rem;
+        margin-bottom: 0.25rem;
+    }
+    
+    .class-info {
+        font-size: 0.75rem;
+        opacity: 0.8;
+    }
+    
+    .class-teacher {
+        margin-bottom: 0.1rem;
+    }
+    
+    .class-room {
+        font-size: 0.7rem;
+    }
+    
+    .break-item {
+        color: #1976d2;
+        font-weight: 500;
+    }
+    
+    .daily-schedule {
+        max-height: 600px;
+        overflow-y: auto;
+    }
+    
+    .schedule-item {
+        display: flex;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        background: #f8f9fa;
+        border-radius: 8px;
+        border-left: 4px solid #dee2e6;
+    }
+    
+    .schedule-item.current {
+        background: #e7f3ff;
+        border-left-color: #007bff;
+    }
+    
+    .schedule-item.break {
+        background: #e3f2fd;
+        border-left-color: #2196f3;
+    }
+    
+    .schedule-time {
+        min-width: 130px;
+        font-weight: 600;
+        color: #495057;
+    }
+    
+    .schedule-content {
+        flex: 1;
+        margin-left: 1rem;
+    }
+    
+    .schedule-content h6 {
+        margin-bottom: 0.25rem;
+        color: #212529;
+    }
+    
+    .summary-stats .stat-item {
+        padding: 0.5rem 0;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .summary-stats .stat-item:last-child {
+        border-bottom: none;
+    }
+    
+    .week-navigation {
+        display: flex;
+        align-items: center;
+    }
+    
+    @@media (max-width: 768px) {
+        .timetable-table {
+            font-size: 0.75rem;
+        }
+        
+        .class-slot {
+            height: 60px;
+        }
+        
+        .class-item {
+            padding: 0.25rem;
+        }
+        
+        .class-title {
+            font-size: 0.75rem;
+        }
+        
+        .class-info {
+            font-size: 0.7rem;
+        }
+    }
+</style>
+
+<script>
+    // View mode toggle
+    document.querySelectorAll('input[name="viewMode"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+            const weekView = document.getElementById('weekView');
+            const dayView = document.getElementById('dayView');
+            
+            if (this.id === 'weekView') {
+                weekView.style.display = 'block';
+                dayView.style.display = 'none';
+            } else {
+                weekView.style.display = 'none';
+                dayView.style.display = 'block';
+            }
+        });
+    });
+    
+    // Class item click handler
+    document.querySelectorAll('.class-item').forEach(item => {
+        item.addEventListener('click', function() {
+            showClassDetails(this);
+        });
+    });
+    
+    function showClassDetails(element) {
+        const title = element.querySelector('.class-title').textContent;
+        const teacher = element.querySelector('.class-teacher').textContent;
+        const room = element.querySelector('.class-room').textContent;
+        
+        const content = `
+            <div class="class-detail-info">
+                <h6>${title}</h6>
+                <p><strong>Instructor:</strong> ${teacher}</p>
+                <p><strong>Location:</strong> ${room}</p>
+                <p><strong>Duration:</strong> 1.5 hours</p>
+                <p><strong>Type:</strong> Lecture</p>
+            </div>
+            <div class="class-actions mt-3">
+                <button class="btn btn-sm btn-outline-primary me-2">
+                    <i class="fas fa-map-marker-alt me-1"></i>Get Directions
+                </button>
+                <button class="btn btn-sm btn-outline-info me-2">
+                    <i class="fas fa-bell me-1"></i>Set Reminder
+                </button>
+                <button class="btn btn-sm btn-outline-success">
+                    <i class="fas fa-calendar-plus me-1"></i>Add to Calendar
+                </button>
+            </div>
+        `;
+        
+        document.getElementById('classDetailsContent').innerHTML = content;
+        new bootstrap.Modal(document.getElementById('classDetailsModal')).show();
+    }
+    
+    function exportTimetable() {
+        console.log('Exporting timetable...');
+        // Implement export functionality
+    }
+    
+    function printTimetable() {
+        window.print();
+    }
+    
+    function previousWeek() {
+        console.log('Loading previous week...');
+        // Implement week navigation
+    }
+    
+    function nextWeek() {
+        console.log('Loading next week...');
+        // Implement week navigation
+    }
+</script>

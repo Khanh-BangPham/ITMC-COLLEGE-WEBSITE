@@ -1,0 +1,536 @@
+@{
+    ViewData["Title"] = "Student Support";
+    ViewData["Breadcrumb"] = "Support";
+}
+
+<!-- Support Header -->
+<div class="dashboard-header">
+    <div class="row align-items-center">
+        <div class="col-md-6">
+            <h2 class="mb-1">Student Support</h2>
+            <p class="text-muted mb-0">Get help with academic, technical, and personal issues.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+            <div class="d-flex flex-wrap gap-2 justify-content-md-end">
+                <button class="btn btn-outline-primary" onclick="viewTickets()">
+                    <i class="fas fa-ticket-alt me-1"></i>My Tickets
+                </button>
+                <button class="btn btn-primary-custom" data-bs-toggle="modal" data-bs-target="#newTicketModal">
+                    <i class="fas fa-plus me-1"></i>New Ticket
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Support Options -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h6>Quick Support</h6>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="d-grid">
+                            <button class="btn btn-outline-primary" onclick="emergencySupport()">
+                                <i class="fas fa-exclamation-triangle fa-2x mb-2"></i>
+                                <br>Emergency Support
+                                <small class="d-block text-muted">24/7 Crisis Support</small>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="d-grid">
+                            <button class="btn btn-outline-success" onclick="liveChat()">
+                                <i class="fas fa-comments fa-2x mb-2"></i>
+                                <br>Live Chat
+                                <small class="d-block text-muted">Instant Support</small>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="d-grid">
+                            <button class="btn btn-outline-info" onclick="scheduleAppointment()">
+                                <i class="fas fa-calendar fa-2x mb-2"></i>
+                                <br>Schedule Appointment
+                                <small class="d-block text-muted">Meet with Advisor</small>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Support Categories -->
+<div class="row g-4 mb-4">
+    <!-- Academic Support -->
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-graduation-cap text-primary me-2"></i>Academic Support
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group list-group-flush">
+                    <a href="javascript:void(0)" class="list-group-item list-group-item-action" onclick="openSupportType('academic-advising')">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">Academic Advising</h6>
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                        <p class="mb-1">Course planning, degree requirements, graduation planning</p>
+                    </a>
+                    <a href="javascript:void(0)" class="list-group-item list-group-item-action" onclick="openSupportType('tutoring')">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">Tutoring Services</h6>
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                        <p class="mb-1">Subject-specific tutoring and study groups</p>
+                    </a>
+                    <a href="javascript:void(0)" class="list-group-item list-group-item-action" onclick="openSupportType('writing-center')">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">Writing Center</h6>
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                        <p class="mb-1">Essay writing, research papers, citations</p>
+                    </a>
+                    <a href="javascript:void(0)" class="list-group-item list-group-item-action" onclick="openSupportType('accessibility')">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">Accessibility Services</h6>
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                        <p class="mb-1">Accommodations and disability support</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technical Support -->
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-laptop text-success me-2"></i>Technical Support
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group list-group-flush">
+                    <a href="javascript:void(0)" class="list-group-item list-group-item-action" onclick="openSupportType('it-help')">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">IT Help Desk</h6>
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                        <p class="mb-1">Computer issues, software, network problems</p>
+                    </a>
+                    <a href="javascript:void(0)" class="list-group-item list-group-item-action" onclick="openSupportType('account-issues')">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">Account Issues</h6>
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                        <p class="mb-1">Login problems, password reset, account access</p>
+                    </a>
+                    <a href="javascript:void(0)" class="list-group-item list-group-item-action" onclick="openSupportType('lms-support')">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">LMS Support</h6>
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                        <p class="mb-1">Learning management system help</p>
+                    </a>
+                    <a href="javascript:void(0)" class="list-group-item list-group-item-action" onclick="openSupportType('email-issues')">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">Email Issues</h6>
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                        <p class="mb-1">Student email setup and troubleshooting</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Personal Support -->
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-heart text-danger me-2"></i>Personal Support
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group list-group-flush">
+                    <a href="javascript:void(0)" class="list-group-item list-group-item-action" onclick="openSupportType('counseling')">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">Counseling Services</h6>
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                        <p class="mb-1">Mental health support and counseling</p>
+                    </a>
+                    <a href="javascript:void(0)" class="list-group-item list-group-item-action" onclick="openSupportType('health-services')">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">Health Services</h6>
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                        <p class="mb-1">Medical support and health resources</p>
+                    </a>
+                    <a href="javascript:void(0)" class="list-group-item list-group-item-action" onclick="openSupportType('financial-aid')">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">Financial Aid</h6>
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                        <p class="mb-1">Scholarships, loans, payment plans</p>
+                    </a>
+                    <a href="javascript:void(0)" class="list-group-item list-group-item-action" onclick="openSupportType('career-services')">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">Career Services</h6>
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                        <p class="mb-1">Job search, resume help, career planning</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Administrative Support -->
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-clipboard text-warning me-2"></i>Administrative Support
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group list-group-flush">
+                    <a href="javascript:void(0)" class="list-group-item list-group-item-action" onclick="openSupportType('registrar')">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">Registrar Office</h6>
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                        <p class="mb-1">Transcripts, enrollment verification, records</p>
+                    </a>
+                    <a href="javascript:void(0)" class="list-group-item list-group-item-action" onclick="openSupportType('student-accounts')">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">Student Accounts</h6>
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                        <p class="mb-1">Billing, payments, refunds</p>
+                    </a>
+                    <a href="javascript:void(0)" class="list-group-item list-group-item-action" onclick="openSupportType('housing')">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">Housing Services</h6>
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                        <p class="mb-1">Dormitory issues, room assignments</p>
+                    </a>
+                    <a href="javascript:void(0)" class="list-group-item list-group-item-action" onclick="openSupportType('international')">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">International Student Services</h6>
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                        <p class="mb-1">Visa support, immigration assistance</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Tickets -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-ticket-alt text-info me-2"></i>Recent Support Tickets
+                </h5>
+                <a href="javascript:void(0)" class="btn btn-sm btn-outline-primary" onclick="viewAllTickets()">View All</a>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Ticket #</th>
+                                <th>Subject</th>
+                                <th>Category</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                                <th>Last Update</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>#ST-2024-001</strong></td>
+                                <td>Cannot access course materials</td>
+                                <td><span class="badge bg-success">Technical</span></td>
+                                <td><span class="badge bg-warning">In Progress</span></td>
+                                <td>Jan 15, 2024</td>
+                                <td>2 hours ago</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="viewTicket('ST-2024-001')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>#ST-2024-002</strong></td>
+                                <td>Grade inquiry for CS-401</td>
+                                <td><span class="badge bg-primary">Academic</span></td>
+                                <td><span class="badge bg-success">Resolved</span></td>
+                                <td>Jan 12, 2024</td>
+                                <td>1 day ago</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="viewTicket('ST-2024-002')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>#ST-2024-003</strong></td>
+                                <td>Financial aid question</td>
+                                <td><span class="badge bg-danger">Personal</span></td>
+                                <td><span class="badge bg-info">Open</span></td>
+                                <td>Jan 10, 2024</td>
+                                <td>3 days ago</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="viewTicket('ST-2024-003')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Contact Information -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-phone text-success me-2"></i>Emergency Contacts
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="text-center p-3 bg-danger bg-opacity-10 rounded">
+                            <i class="fas fa-exclamation-triangle fa-2x text-danger mb-2"></i>
+                            <h6>Emergency</h6>
+                            <p class="mb-0"><strong>911</strong></p>
+                            <small class="text-muted">Life-threatening emergencies</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-center p-3 bg-warning bg-opacity-10 rounded">
+                            <i class="fas fa-shield-alt fa-2x text-warning mb-2"></i>
+                            <h6>Campus Security</h6>
+                            <p class="mb-0"><strong>(555) 123-SAFE</strong></p>
+                            <small class="text-muted">24/7 Campus Safety</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-center p-3 bg-info bg-opacity-10 rounded">
+                            <i class="fas fa-headset fa-2x text-info mb-2"></i>
+                            <h6>Student Support</h6>
+                            <p class="mb-0"><strong>(555) 123-HELP</strong></p>
+                            <small class="text-muted">Mon-Fri 8AM-6PM</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-center p-3 bg-success bg-opacity-10 rounded">
+                            <i class="fas fa-comments fa-2x text-success mb-2"></i>
+                            <h6>Crisis Hotline</h6>
+                            <p class="mb-0"><strong>(555) 123-CARE</strong></p>
+                            <small class="text-muted">24/7 Mental Health</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- New Ticket Modal -->
+<div class="modal fade" id="newTicketModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Create Support Ticket</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="newTicketForm">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Category</label>
+                                <select class="form-select" name="category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="academic">Academic Support</option>
+                                    <option value="technical">Technical Support</option>
+                                    <option value="personal">Personal Support</option>
+                                    <option value="administrative">Administrative</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Priority</label>
+                                <select class="form-select" name="priority" required>
+                                    <option value="low">Low - General inquiry</option>
+                                    <option value="medium" selected>Medium - Standard request</option>
+                                    <option value="high">High - Urgent issue</option>
+                                    <option value="emergency">Emergency - Immediate attention</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Subject</label>
+                        <input type="text" class="form-control" name="subject" required maxlength="100">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" name="description" rows="6" required placeholder="Please provide detailed information about your issue..."></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Attachments</label>
+                        <input type="file" class="form-control" name="attachments" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.txt">
+                        <div class="form-text">You can attach screenshots, documents, or other relevant files (max 10MB each)</div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="emailUpdates" id="emailUpdates" checked>
+                            <label class="form-check-label" for="emailUpdates">
+                                Send me email updates about this ticket
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-outline-primary" onclick="saveDraft()">Save Draft</button>
+                <button type="button" class="btn btn-primary" onclick="submitTicket()">Submit Ticket</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function emergencySupport() {
+            if (confirm('This will redirect you to emergency support. For life-threatening emergencies, please call 911.')) {
+                window.open('/Student/Support/Emergency', '_blank');
+            }
+        }
+
+        function liveChat() {
+            // This would typically open a chat widget
+            alert('Live chat is currently available. A support agent will be with you shortly.');
+            window.open('/Student/Support/LiveChat', '_blank');
+        }
+
+        function scheduleAppointment() {
+            window.location.href = '/Student/Support/ScheduleAppointment';
+        }
+
+        function openSupportType(type) {
+            window.location.href = `/Student/Support/Category/${type}`;
+        }
+
+        function viewTickets() {
+            window.location.href = '/Student/Support/Tickets';
+        }
+
+        function viewAllTickets() {
+            window.location.href = '/Student/Support/Tickets';
+        }
+
+        function viewTicket(ticketId) {
+            window.location.href = `/Student/Support/Ticket/${ticketId}`;
+        }
+
+        function submitTicket() {
+            const form = document.getElementById('newTicketForm');
+            const formData = new FormData(form);
+
+            fetch('/Student/Support/CreateTicket', {
+                method: 'POST',
+                body: formData
+            }).then(response => {
+                if (response.ok) {
+                    return response.json();
+                }
+                throw new Error('Failed to create ticket');
+            }).then(data => {
+                $('#newTicketModal').modal('hide');
+                alert(`Support ticket created successfully! Ticket #${data.ticketNumber}`);
+                form.reset();
+                location.reload();
+            }).catch(error => {
+                console.error('Error:', error);
+                alert('Error creating support ticket. Please try again.');
+            });
+        }
+
+        function saveDraft() {
+            const form = document.getElementById('newTicketForm');
+            const formData = new FormData(form);
+            formData.append('isDraft', 'true');
+
+            fetch('/Student/Support/SaveDraft', {
+                method: 'POST',
+                body: formData
+            }).then(response => {
+                if (response.ok) {
+                    alert('Draft saved successfully!');
+                } else {
+                    alert('Error saving draft.');
+                }
+            });
+        }
+
+        // File size validation
+        document.querySelector('input[type="file"]').addEventListener('change', function() {
+            const files = Array.from(this.files);
+            const maxSize = 10 * 1024 * 1024; // 10MB
+            const invalidFiles = files.filter(file => file.size > maxSize);
+
+            if (invalidFiles.length > 0) {
+                alert(`The following files exceed the 10MB limit: ${invalidFiles.map(f => f.name).join(', ')}`);
+                this.value = '';
+            }
+        });
+
+        // Auto-populate subject based on category
+        document.querySelector('[name="category"]').addEventListener('change', function() {
+            const subjectField = document.querySelector('[name="subject"]');
+            if (!subjectField.value) {
+                const category = this.value;
+                const suggestions = {
+                    'academic': 'Course/Grade Inquiry - ',
+                    'technical': 'Technical Issue - ',
+                    'personal': 'Support Request - ',
+                    'administrative': 'Administrative Request - '
+                };
+                if (suggestions[category]) {
+                    subjectField.value = suggestions[category];
+                    subjectField.focus();
+                    subjectField.setSelectionRange(subjectField.value.length, subjectField.value.length);
+                }
+            }
+        });
+    </script>
+}

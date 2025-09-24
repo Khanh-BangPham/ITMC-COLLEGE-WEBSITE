@@ -1,0 +1,616 @@
+@{
+    ViewData["Title"] = "Course Registration";
+    ViewData["Breadcrumb"] = "Registration";
+}
+
+<!-- Registration Header -->
+<div class="dashboard-header">
+    <div class="row align-items-center">
+        <div class="col-md-6">
+            <h2 class="mb-1">Course Registration</h2>
+            <p class="text-muted mb-0">Register for courses for the upcoming semester.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+            <div class="d-flex flex-wrap gap-2 justify-content-md-end">
+                <button class="btn btn-outline-primary" onclick="printSchedule()">
+                    <i class="fas fa-print me-1"></i>Print Schedule
+                </button>
+                <button class="btn btn-primary-custom" onclick="submitRegistration()">
+                    <i class="fas fa-check me-1"></i>Submit Registration
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Registration Status -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="text-center p-3 bg-success bg-opacity-10 rounded">
+                            <h4 class="text-success mb-1">Spring 2024</h4>
+                            <small class="text-muted">Registration Period</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-center p-3 bg-info bg-opacity-10 rounded">
+                            <h4 class="text-info mb-1">Jan 15 - Feb 5</h4>
+                            <small class="text-muted">Registration Dates</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-center p-3 bg-warning bg-opacity-10 rounded">
+                            <h4 class="text-warning mb-1">5 / 6</h4>
+                            <small class="text-muted">Courses Selected</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-center p-3 bg-primary bg-opacity-10 rounded">
+                            <h4 class="text-primary mb-1">15</h4>
+                            <small class="text-muted">Credit Hours</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Important Notice -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="alert alert-warning" role="alert">
+            <h6 class="alert-heading"><i class="fas fa-exclamation-triangle me-2"></i>Important Registration Information</h6>
+            <p class="mb-0">
+                Registration closes on <strong>February 5, 2024 at 11:59 PM</strong>.
+                You must have a minimum of 12 credit hours and maximum of 18 credit hours.
+                Prerequisites must be met for all courses. Contact your advisor if you need assistance.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Course Search and Filter -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h6>Course Search</h6>
+            </div>
+            <div class="card-body">
+                <form id="courseSearch" class="row g-3">
+                    <div class="col-md-3">
+                        <label class="form-label">Department</label>
+                        <select class="form-select" name="department">
+                            <option value="">All Departments</option>
+                            <option value="CS">Computer Science</option>
+                            <option value="MA">Mathematics</option>
+                            <option value="EN">English</option>
+                            <option value="PH">Physics</option>
+                            <option value="BU">Business</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Course Level</label>
+                        <select class="form-select" name="level">
+                            <option value="">All Levels</option>
+                            <option value="100">100-level</option>
+                            <option value="200">200-level</option>
+                            <option value="300">300-level</option>
+                            <option value="400">400-level</option>
+                            <option value="500">500-level</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Time</label>
+                        <select class="form-select" name="time">
+                            <option value="">Any Time</option>
+                            <option value="morning">Morning (8:00-12:00)</option>
+                            <option value="afternoon">Afternoon (12:00-17:00)</option>
+                            <option value="evening">Evening (17:00-21:00)</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Search</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" name="search" placeholder="Course code or name">
+                            <button class="btn btn-primary" type="submit">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Current Registration -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-list text-success me-2"></i>Current Registration (5 courses, 15 credits)
+                </h5>
+                <button class="btn btn-sm btn-outline-danger" onclick="clearAllRegistrations()">
+                    <i class="fas fa-trash me-1"></i>Clear All
+                </button>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Course</th>
+                                <th>Title</th>
+                                <th>Credits</th>
+                                <th>Schedule</th>
+                                <th>Instructor</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>CS-401</strong></td>
+                                <td>Machine Learning</td>
+                                <td>3</td>
+                                <td>MWF 10:00-11:30</td>
+                                <td>Dr. Rodriguez</td>
+                                <td><span class="badge bg-success">Registered</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="dropCourse('CS-401')">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>CS-301</strong></td>
+                                <td>Data Structures</td>
+                                <td>3</td>
+                                <td>MW 16:00-17:30</td>
+                                <td>Prof. Wilson</td>
+                                <td><span class="badge bg-success">Registered</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="dropCourse('CS-301')">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>MA-301</strong></td>
+                                <td>Statistics</td>
+                                <td>3</td>
+                                <td>TTh 14:00-15:30</td>
+                                <td>Dr. Johnson</td>
+                                <td><span class="badge bg-success">Registered</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="dropCourse('MA-301')">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>EN-201</strong></td>
+                                <td>Technical Writing</td>
+                                <td>3</td>
+                                <td>TTh 10:00-11:30</td>
+                                <td>Prof. Brown</td>
+                                <td><span class="badge bg-warning">Waitlisted</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="dropCourse('EN-201')">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>CS-499</strong></td>
+                                <td>Senior Project</td>
+                                <td>3</td>
+                                <td>F 14:00-17:00</td>
+                                <td>Dr. Davis</td>
+                                <td><span class="badge bg-success">Registered</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="dropCourse('CS-499')">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Available Courses -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-search text-primary me-2"></i>Available Courses
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Course</th>
+                                <th>Title</th>
+                                <th>Credits</th>
+                                <th>Schedule</th>
+                                <th>Instructor</th>
+                                <th>Seats</th>
+                                <th>Prerequisites</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>CS-501</strong></td>
+                                <td>Advanced AI</td>
+                                <td>3</td>
+                                <td>TTh 14:00-15:30</td>
+                                <td>Dr. Rodriguez</td>
+                                <td><span class="text-success">12/30</span></td>
+                                <td>CS-401</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="addCourse('CS-501')">
+                                        <i class="fas fa-plus"></i> Add
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>CS-350</strong></td>
+                                <td>Software Engineering</td>
+                                <td>3</td>
+                                <td>MWF 14:00-15:00</td>
+                                <td>Prof. Taylor</td>
+                                <td><span class="text-warning">28/30</span></td>
+                                <td>CS-301</td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning" onclick="waitlistCourse('CS-350')">
+                                        <i class="fas fa-clock"></i> Waitlist
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>CS-370</strong></td>
+                                <td>Computer Networks</td>
+                                <td>3</td>
+                                <td>MW 16:00-17:30</td>
+                                <td>Dr. Anderson</td>
+                                <td><span class="text-danger">0/25</span></td>
+                                <td>CS-301</td>
+                                <td>
+                                    <button class="btn btn-sm btn-secondary" disabled>
+                                        <i class="fas fa-ban"></i> Full
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>BU-201</strong></td>
+                                <td>Business Fundamentals</td>
+                                <td>3</td>
+                                <td>TTh 10:00-11:30</td>
+                                <td>Prof. White</td>
+                                <td><span class="text-success">15/40</span></td>
+                                <td>None</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="addCourse('BU-201')">
+                                        <i class="fas fa-plus"></i> Add
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="table-warning">
+                                <td><strong>PH-301</strong></td>
+                                <td>Quantum Physics</td>
+                                <td>4</td>
+                                <td>MWF 9:00-10:30</td>
+                                <td>Dr. Miller</td>
+                                <td><span class="text-success">8/20</span></td>
+                                <td>PH-201, MA-251</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-secondary" disabled title="Prerequisites not met">
+                                        <i class="fas fa-lock"></i> Locked
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <nav aria-label="Courses pagination" class="mt-3">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item disabled">
+                            <span class="page-link">Previous</span>
+                        </li>
+                        <li class="page-item active"><span class="page-link">1</span></li>
+                        <li class="page-item"><a class="page-link" href="@Url.Action("Index", "Registration", new { area = "Student", page = 2 })">2</a></li>
+                        <li class="page-item"><a class="page-link" href="@Url.Action("Index", "Registration", new { area = "Student", page = 3 })">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="@Url.Action("Index", "Registration", new { area = "Student", page = 2 })">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Weekly Schedule Preview -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-calendar text-info me-2"></i>Weekly Schedule Preview
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Monday</th>
+                                <th>Tuesday</th>
+                                <th>Wednesday</th>
+                                <th>Thursday</th>
+                                <th>Friday</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>8:00-9:00</strong></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td><strong>9:00-10:00</strong></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td><strong>10:00-11:00</strong></td>
+                                <td class="table-primary">CS-401<br><small>Machine Learning</small></td>
+                                <td class="table-warning">EN-201<br><small>Tech Writing</small></td>
+                                <td class="table-primary">CS-401<br><small>Machine Learning</small></td>
+                                <td class="table-warning">EN-201<br><small>Tech Writing</small></td>
+                                <td class="table-primary">CS-401<br><small>Machine Learning</small></td>
+                            </tr>
+                            <tr>
+                                <td><strong>11:00-12:00</strong></td>
+                                <td class="table-primary">CS-401<br><small>Machine Learning</small></td>
+                                <td></td>
+                                <td class="table-primary">CS-401<br><small>Machine Learning</small></td>
+                                <td></td>
+                                <td class="table-primary">CS-401<br><small>Machine Learning</small></td>
+                            </tr>
+                            <tr>
+                                <td><strong>12:00-13:00</strong></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td><strong>13:00-14:00</strong></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td><strong>14:00-15:00</strong></td>
+                                <td></td>
+                                <td class="table-success">MA-301<br><small>Statistics</small></td>
+                                <td></td>
+                                <td class="table-success">MA-301<br><small>Statistics</small></td>
+                                <td class="table-info">CS-499<br><small>Senior Project</small></td>
+                            </tr>
+                            <tr>
+                                <td><strong>15:00-16:00</strong></td>
+                                <td></td>
+                                <td class="table-success">MA-301<br><small>Statistics</small></td>
+                                <td></td>
+                                <td class="table-success">MA-301<br><small>Statistics</small></td>
+                                <td class="table-info">CS-499<br><small>Senior Project</small></td>
+                            </tr>
+                            <tr>
+                                <td><strong>16:00-17:00</strong></td>
+                                <td class="table-secondary">CS-301<br><small>Data Structures</small></td>
+                                <td></td>
+                                <td class="table-secondary">CS-301<br><small>Data Structures</small></td>
+                                <td></td>
+                                <td class="table-info">CS-499<br><small>Senior Project</small></td>
+                            </tr>
+                            <tr>
+                                <td><strong>17:00-18:00</strong></td>
+                                <td class="table-secondary">CS-301<br><small>Data Structures</small></td>
+                                <td></td>
+                                <td class="table-secondary">CS-301<br><small>Data Structures</small></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .schedule-table td {
+            vertical-align: middle;
+            text-align: center;
+            height: 60px;
+        }
+
+        .schedule-table .table-primary {
+            background-color: rgba(13, 110, 253, 0.15) !important;
+        }
+
+        .schedule-table .table-success {
+            background-color: rgba(25, 135, 84, 0.15) !important;
+        }
+
+        .schedule-table .table-warning {
+            background-color: rgba(255, 193, 7, 0.15) !important;
+        }
+
+        .schedule-table .table-info {
+            background-color: rgba(13, 202, 240, 0.15) !important;
+        }
+
+        .schedule-table .table-secondary {
+            background-color: rgba(108, 117, 125, 0.15) !important;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        function addCourse(courseCode) {
+            if (confirm(`Add ${courseCode} to your registration?`)) {
+                fetch('/Student/Registration/AddCourse', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ courseCode: courseCode })
+                }).then(response => {
+                    if (response.ok) {
+                        alert('Course added successfully!');
+                        location.reload();
+                    } else {
+                        alert('Error adding course. Please check for conflicts or prerequisites.');
+                    }
+                });
+            }
+        }
+
+        function dropCourse(courseCode) {
+            if (confirm(`Drop ${courseCode} from your registration?`)) {
+                fetch('/Student/Registration/DropCourse', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ courseCode: courseCode })
+                }).then(response => {
+                    if (response.ok) {
+                        alert('Course dropped successfully!');
+                        location.reload();
+                    } else {
+                        alert('Error dropping course.');
+                    }
+                });
+            }
+        }
+
+        function waitlistCourse(courseCode) {
+            if (confirm(`Join waitlist for ${courseCode}?`)) {
+                fetch('/Student/Registration/WaitlistCourse', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ courseCode: courseCode })
+                }).then(response => {
+                    if (response.ok) {
+                        alert('Added to waitlist successfully!');
+                        location.reload();
+                    } else {
+                        alert('Error joining waitlist.');
+                    }
+                });
+            }
+        }
+
+        function clearAllRegistrations() {
+            if (confirm('Are you sure you want to clear all course registrations? This action cannot be undone.')) {
+                fetch('/Student/Registration/ClearAll', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                }).then(response => {
+                    if (response.ok) {
+                        alert('All registrations cleared!');
+                        location.reload();
+                    } else {
+                        alert('Error clearing registrations.');
+                    }
+                });
+            }
+        }
+
+        function submitRegistration() {
+            const totalCredits = 15; // This would be calculated dynamically
+
+            if (totalCredits < 12) {
+                alert('You must register for at least 12 credit hours.');
+                return;
+            }
+
+            if (totalCredits > 18) {
+                alert('You cannot register for more than 18 credit hours without approval.');
+                return;
+            }
+
+            if (confirm('Submit your course registration? You will not be able to make changes after the deadline.')) {
+                fetch('/Student/Registration/Submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                }).then(response => {
+                    if (response.ok) {
+                        alert('Registration submitted successfully!');
+                        location.reload();
+                    } else {
+                        alert('Error submitting registration.');
+                    }
+                });
+            }
+        }
+
+        function printSchedule() {
+            window.open('/Student/Registration/PrintSchedule', '_blank');
+        }
+
+        // Course search form submission
+        document.getElementById('courseSearch').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const params = new URLSearchParams(formData);
+            window.location.href = window.location.pathname + '?' + params.toString();
+        });
+
+        // Real-time credit hour calculation
+        function updateCreditHours() {
+            // This would be implemented to update credit hours as courses are added/dropped
+            const creditHours = document.querySelectorAll('.registered-course').length * 3; // Simplified
+            document.querySelector('.credit-hours-display').textContent = creditHours;
+        }
+    </script>
+}

@@ -1,0 +1,479 @@
+@{
+    ViewData["Title"] = "Course Details";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-book text-primary me-2"></i>Course Details</h2>
+                <div class="d-flex gap-2">
+                    <a href="/Admin/Courses" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left me-1"></i>Back to Courses
+                    </a>
+                    <a href="/Admin/Courses/Edit/@ViewBag.CourseId" class="btn btn-primary">
+                        <i class="fas fa-edit me-1"></i>Edit Course
+                    </a>
+                    <div class="dropdown">
+                        <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0)" onclick="duplicateCourse()">
+                                <i class="fas fa-copy me-1"></i>Duplicate Course
+                            </a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)" onclick="exportCourse()">
+                                <i class="fas fa-download me-1"></i>Export Details
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="javascript:void(0)" onclick="archiveCourse()">
+                                <i class="fas fa-archive me-1"></i>Archive Course
+                            </a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Course Information -->
+        <div class="col-lg-8">
+            <!-- Basic Course Info -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">@ViewBag.CourseName</h5>
+                        <div class="d-flex gap-2">
+                            <span class="badge bg-success">@ViewBag.Status</span>
+                            <span class="badge bg-primary">@ViewBag.Semester</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="row mb-2">
+                                <div class="col-4"><strong>Course Code:</strong></div>
+                                <div class="col-8">@ViewBag.CourseCode</div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-4"><strong>Credits:</strong></div>
+                                <div class="col-8">@ViewBag.Credits Credit Hours</div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-4"><strong>Department:</strong></div>
+                                <div class="col-8">@ViewBag.Department</div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-4"><strong>Level:</strong></div>
+                                <div class="col-8">@ViewBag.Level</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="row mb-2">
+                                <div class="col-4"><strong>Instructor:</strong></div>
+                                <div class="col-8">@ViewBag.Instructor</div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-4"><strong>Capacity:</strong></div>
+                                <div class="col-8">@ViewBag.EnrolledCount / @ViewBag.MaxCapacity students</div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-4"><strong>Schedule:</strong></div>
+                                <div class="col-8">@ViewBag.Schedule</div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-4"><strong>Location:</strong></div>
+                                <div class="col-8">@ViewBag.Location</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <h6>Course Description:</h6>
+                        <p class="text-muted">@ViewBag.Description</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enrolled Students -->
+            <div class="card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Enrolled Students</h5>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-outline-primary btn-sm" onclick="addStudent()">
+                            <i class="fas fa-user-plus me-1"></i>Add Student
+                        </button>
+                        <button class="btn btn-outline-secondary btn-sm" onclick="exportEnrollments()">
+                            <i class="fas fa-download me-1"></i>Export List
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Student ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Grade</th>
+                                    <th>Attendance</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>2024CS001</td>
+                                    <td>John Smith</td>
+                                    <td>john.smith@student.itm.edu</td>
+                                    <td><span class="badge bg-success">A</span></td>
+                                    <td>95%</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <a href="/Admin/Students/Details/1" class="btn btn-outline-primary">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            <button class="btn btn-outline-warning" onclick="dropStudent(1)">
+                                                <i class="fas fa-user-minus"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2024CS002</td>
+                                    <td>Emily Johnson</td>
+                                    <td>emily.johnson@student.itm.edu</td>
+                                    <td><span class="badge bg-primary">A-</span></td>
+                                    <td>92%</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <a href="/Admin/Students/Details/2" class="btn btn-outline-primary">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            <button class="btn btn-outline-warning" onclick="dropStudent(2)">
+                                                <i class="fas fa-user-minus"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2024CS003</td>
+                                    <td>Michael Davis</td>
+                                    <td>michael.davis@student.itm.edu</td>
+                                    <td><span class="badge bg-warning">B+</span></td>
+                                    <td>88%</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <a href="/Admin/Students/Details/3" class="btn btn-outline-primary">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            <button class="btn btn-outline-warning" onclick="dropStudent(3)">
+                                                <i class="fas fa-user-minus"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">Showing 3 of 28 enrolled students</small>
+                        <nav>
+                            <ul class="pagination pagination-sm mb-0">
+                                <li class="page-item disabled">
+                                    <a class="page-link" href="javascript:void(0)">Previous</a>
+                                </li>
+                                <li class="page-item active"><a class="page-link" href="javascript:void(0)">1</a></li>
+                                <li class="page-item"><a class="page-link" href="javascript:void(0)">2</a></li>
+                                <li class="page-item"><a class="page-link" href="javascript:void(0)">3</a></li>
+                                <li class="page-item">
+                                    <a class="page-link" href="javascript:void(0)">Next</a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course Materials -->
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Course Materials</h5>
+                    <button class="btn btn-outline-primary btn-sm" onclick="manageMaterials()">
+                        <i class="fas fa-folder-plus me-1"></i>Manage Materials
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center p-2 border rounded">
+                                <i class="fas fa-file-powerpoint fa-2x text-danger me-3"></i>
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1">Week 1: Introduction to HTML</h6>
+                                    <small class="text-muted">PowerPoint Presentation • 2.5 MB</small>
+                                </div>
+                                <button class="btn btn-sm btn-outline-secondary">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center p-2 border rounded">
+                                <i class="fas fa-file-pdf fa-2x text-danger me-3"></i>
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1">Assignment 1: Basic Webpage</h6>
+                                    <small class="text-muted">PDF Document • 1.2 MB</small>
+                                </div>
+                                <button class="btn btn-sm btn-outline-secondary">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center p-2 border rounded">
+                                <i class="fas fa-video fa-2x text-primary me-3"></i>
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1">CSS Fundamentals Video</h6>
+                                    <small class="text-muted">Video Lecture • 45 minutes</small>
+                                </div>
+                                <button class="btn btn-sm btn-outline-secondary">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center p-2 border rounded">
+                                <i class="fas fa-code fa-2x text-success me-3"></i>
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1">JavaScript Examples</h6>
+                                    <small class="text-muted">Code Repository • GitHub</small>
+                                </div>
+                                <button class="btn btn-sm btn-outline-secondary">
+                                    <i class="fas fa-external-link-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Course Statistics -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0">Course Statistics</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-6">
+                            <div class="border-end">
+                                <h4 class="text-primary mb-1">28</h4>
+                                <small class="text-muted">Enrolled</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <h4 class="text-success mb-1">3.2</h4>
+                            <small class="text-muted">Avg Grade</small>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row text-center">
+                        <div class="col-6">
+                            <div class="border-end">
+                                <h4 class="text-info mb-1">91%</h4>
+                                <small class="text-muted">Attendance</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <h4 class="text-warning mb-1">24</h4>
+                            <small class="text-muted">Materials</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grade Distribution -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0">Grade Distribution</h6>
+                </div>
+                <div class="card-body">
+                    <div class="mb-2">
+                        <div class="d-flex justify-content-between">
+                            <span>A (90-100%)</span>
+                            <span class="fw-bold">12 students</span>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-success" style="width: 43%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <div class="d-flex justify-content-between">
+                            <span>B (80-89%)</span>
+                            <span class="fw-bold">10 students</span>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-primary" style="width: 36%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <div class="d-flex justify-content-between">
+                            <span>C (70-79%)</span>
+                            <span class="fw-bold">4 students</span>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-warning" style="width: 14%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <div class="d-flex justify-content-between">
+                            <span>D (60-69%)</span>
+                            <span class="fw-bold">2 students</span>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-danger" style="width: 7%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0">Quick Actions</h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-primary" onclick="createAnnouncement()">
+                            <i class="fas fa-bullhorn me-1"></i>Create Announcement
+                        </button>
+                        <button class="btn btn-outline-success" onclick="manageGrades()">
+                            <i class="fas fa-chart-line me-1"></i>Manage Grades
+                        </button>
+                        <button class="btn btn-outline-info" onclick="viewAttendance()">
+                            <i class="fas fa-calendar-check me-1"></i>View Attendance
+                        </button>
+                        <button class="btn btn-outline-warning" onclick="generateReport()">
+                            <i class="fas fa-file-alt me-1"></i>Generate Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prerequisites -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0">Prerequisites</h6>
+                </div>
+                <div class="card-body">
+                    <div class="prerequisite-item mb-2">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-arrow-right text-muted me-2"></i>
+                            <span>CS-201: Programming Fundamentals</span>
+                        </div>
+                    </div>
+                    <div class="prerequisite-item mb-2">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-arrow-right text-muted me-2"></i>
+                            <span>CS-250: Data Structures</span>
+                        </div>
+                    </div>
+                    <small class="text-muted">Students must complete all prerequisites before enrolling</small>
+                </div>
+            </div>
+
+            <!-- Course Schedule -->
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0">Weekly Schedule</h6>
+                </div>
+                <div class="card-body">
+                    <div class="schedule-item mb-2">
+                        <div class="d-flex justify-content-between">
+                            <span><strong>Monday</strong></span>
+                            <span class="text-muted">10:00-11:00 AM</span>
+                        </div>
+                        <small class="text-muted">Room 201, CS Building</small>
+                    </div>
+                    <div class="schedule-item mb-2">
+                        <div class="d-flex justify-content-between">
+                            <span><strong>Wednesday</strong></span>
+                            <span class="text-muted">10:00-11:00 AM</span>
+                        </div>
+                        <small class="text-muted">Room 201, CS Building</small>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="d-flex justify-content-between">
+                            <span><strong>Friday</strong></span>
+                            <span class="text-muted">10:00-11:00 AM</span>
+                        </div>
+                        <small class="text-muted">Room 201, CS Building</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function duplicateCourse() {
+            if (confirm('Are you sure you want to duplicate this course?')) {
+                alert('Course duplicated successfully.');
+            }
+        }
+
+        function exportCourse() {
+            alert('Exporting course details...');
+        }
+
+        function archiveCourse() {
+            if (confirm('Are you sure you want to archive this course? This action cannot be undone.')) {
+                alert('Course archived successfully.');
+            }
+        }
+
+        function addStudent() {
+            alert('Opening student enrollment dialog...');
+        }
+
+        function dropStudent(studentId) {
+            if (confirm('Are you sure you want to drop this student from the course?')) {
+                alert('Student dropped from course.');
+            }
+        }
+
+        function exportEnrollments() {
+            alert('Exporting enrollment list...');
+        }
+
+        function manageMaterials() {
+            alert('Opening materials management...');
+        }
+
+        function createAnnouncement() {
+            alert('Creating new announcement...');
+        }
+
+        function manageGrades() {
+            alert('Opening grade management...');
+        }
+
+        function viewAttendance() {
+            alert('Opening attendance records...');
+        }
+
+        function generateReport() {
+            alert('Generating course report...');
+        }
+    </script>
+}

@@ -1,0 +1,172 @@
+@model IEnumerable<ITMCollegeWebsite.Models.Course>
+
+@{
+    ViewData["Title"] = "Courses";
+}
+
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="/">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Courses</li>
+                    </ol>
+                </nav>
+                <h1 class="page-title">Our Courses</h1>
+                <p class="page-subtitle">Explore our comprehensive range of academic programs designed to prepare you for success</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Courses Section -->
+<section class="section-padding">
+    <div class="container">
+        <!-- Filter Options -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="filter-tabs text-center">
+                    <button class="btn btn-outline-primary active" data-filter="all">All Courses</button>
+                    <button class="btn btn-outline-primary" data-filter="computer-science">Computer Science</button>
+                    <button class="btn btn-outline-primary" data-filter="business">Business</button>
+                    <button class="btn btn-outline-primary" data-filter="data-science">Data Science</button>
+                    <button class="btn btn-outline-primary" data-filter="digital-marketing">Digital Marketing</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Courses Grid -->
+        <div class="row g-4" id="coursesGrid">
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var course in Model)
+                {
+                    <div class="col-lg-4 col-md-6 course-item" data-category="@course.Department?.Name?.ToLower().Replace(" ", "-")">
+                        <div class="course-card h-100">
+                            <div class="card-header">
+                                <div class="course-badge">@course.Department?.Name</div>
+                                <div class="course-duration">@course.DurationMonths months</div>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="course-title">@course.Name</h5>
+                                <p class="course-description">@course.Description</p>
+                                
+                                <div class="course-features">
+                                    <div class="feature-item">
+                                        <i class="fas fa-book"></i>
+                                        <span>@course.Subjects?.Count() Subjects</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-users"></i>
+                                        <span>30 Students Max</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-certificate"></i>
+                                        <span>Certificate Included</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="course-subjects">
+                                    <h6>Key Subjects:</h6>
+                                    <div class="subject-tags">
+                                        @if (course.Subjects != null)
+                                        {
+                                            @foreach (var subject in course.Subjects.Take(3))
+                                            {
+                                                <span class="subject-tag">@subject.Name</span>
+                                            }
+                                            @if (course.Subjects.Count() > 3)
+                                            {
+                                                <span class="subject-tag more">+@(course.Subjects.Count() - 3) more</span>
+                                            }
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <div class="course-price">
+                                    <span class="price">$@course.Fee</span>
+                                    <span class="period">Total Fee</span>
+                                </div>
+                                <a href="@Url.Action("Apply", "Admission", new { courseId = course.Id })" class="btn btn-primary-custom">
+                                    Apply Now
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <!-- No courses available -->
+                <div class="col-12">
+                    <div class="text-center py-5">
+                        <div class="empty-state">
+                            <i class="fas fa-graduation-cap fa-3x text-muted mb-3"></i>
+                            <h4 class="text-muted">No Courses Available</h4>
+                            <p class="text-muted">We're currently updating our course catalog. Please check back later or contact our admissions office for more information.</p>
+                            <a href="@Url.Action("Contact", "Home")" class="btn btn-primary">
+                                <i class="fas fa-phone me-2"></i>Contact Admissions
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="cta-section">
+    <div class="container">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8">
+                <h2 class="mb-4">Ready to Start Your Journey?</h2>
+                <p class="mb-4">Join thousands of students who have transformed their careers through our comprehensive programs.</p>
+                <div class="cta-buttons">
+                    <a href="@Url.Action("Apply", "Admission", new { })" class="btn btn-primary-custom btn-lg me-3">
+                        Apply Now
+                    </a>
+                    <a href="@Url.Action("Index", "Contact", new { })" class="btn btn-outline-primary btn-lg">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        // Course Filter Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('[data-filter]');
+            const courseItems = document.querySelectorAll('.course-item');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const filter = this.dataset.filter;
+                    
+                    // Update active button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Filter courses
+                    courseItems.forEach(item => {
+                        if (filter === 'all' || item.dataset.category === filter) {
+                            item.style.display = 'block';
+                            item.classList.add('fade-in');
+                        } else {
+                            item.style.display = 'none';
+                            item.classList.remove('fade-in');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+}

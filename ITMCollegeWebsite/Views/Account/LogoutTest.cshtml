@@ -1,0 +1,79 @@
+@{
+    ViewData["Title"] = "Logout Test - ITM College";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5 pt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0"><i class="fas fa-sign-out-alt me-2"></i>Logout Test Page</h3>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted mb-4">Test logout functionality from different layouts:</p>
+                    
+                    <div class="row">
+                        <!-- Root AccountController Logout -->
+                        <div class="col-md-6 mb-3">
+                            <div class="card border">
+                                <div class="card-body">
+                                    <h5 class="card-title">Root AccountController</h5>
+                                    <p class="card-text">Test logout using root level AccountController</p>
+                                    <form action="/Account/LogoutPost" method="post" class="logout-form">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-outline-danger">
+                                            <i class="fas fa-sign-out-alt me-2"></i>Test Root Logout
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Admin Area AccountController Logout -->
+                        <div class="col-md-6 mb-3">
+                            <div class="card border">
+                                <div class="card-body">
+                                    <h5 class="card-title">Admin Area AccountController</h5>
+                                    <p class="card-text">Test logout using Admin Area AccountController</p>
+                                    <form action="/Admin/Account/LogoutPost" method="post" class="logout-form">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-outline-danger">
+                                            <i class="fas fa-sign-out-alt me-2"></i>Test Admin Logout
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="alert alert-info">
+                                <h6><i class="fas fa-info-circle me-2"></i>Current User Information:</h6>
+                                <p class="mb-1"><strong>Name:</strong> @User.Identity.Name</p>
+                                <p class="mb-1"><strong>Is Authenticated:</strong> @User.Identity.IsAuthenticated</p>
+                                <p class="mb-0"><strong>Authentication Type:</strong> @User.Identity.AuthenticationType</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <div class="alert alert-warning">
+                                <h6><i class="fas fa-exclamation-triangle me-2"></i>Layout Information:</h6>
+                                <p class="mb-0">This page uses the main layout (_Layout.cshtml). All layouts now have logout functionality:</p>
+                                <ul class="mb-0 mt-2">
+                                    <li><strong>Main Layout:</strong> Uses Root AccountController</li>
+                                    <li><strong>Student Layout:</strong> Uses Root AccountController</li>
+                                    <li><strong>Admin Layout (Views/Shared):</strong> Uses Root AccountController</li>
+                                    <li><strong>Admin Layout (Areas/Admin):</strong> Uses Admin Area AccountController</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

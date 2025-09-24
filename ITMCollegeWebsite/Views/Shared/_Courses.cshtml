@@ -1,0 +1,269 @@
+@{
+    ViewData["Title"] = "Courses Section";
+}
+
+<!-- Featured Courses Section -->
+<section class="section-padding">
+    <div class="container">
+        <div class="section-title">
+            <h2 class="fade-in-up">Featured <span class="gradient-text">Courses</span></h2>
+            <p class="fade-in-up">Discover our most popular and industry-relevant programs</p>
+        </div>
+        
+        <div class="row g-4">
+            <!-- Course 1: Computer Science -->
+            <div class="col-lg-4 col-md-6">
+                <div class="course-card fade-in-up">
+                    <div class="card-header text-center">
+                        <div class="d-flex align-items-center justify-content-center mb-2">
+                            <i class="fas fa-laptop-code me-2" style="font-size: 2rem;"></i>
+                            <h5 class="mb-0">Computer Science</h5>
+                        </div>
+                        <p class="mb-0 opacity-90">Bachelor of Technology</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="course-price">$12,000</div>
+                            <div class="course-duration">
+                                <i class="fas fa-clock me-1"></i>4 Years
+                            </div>
+                        </div>
+                        
+                        <p class="card-text mb-3">Comprehensive program covering software development, algorithms, AI, and emerging technologies.</p>
+                        
+                        <ul class="course-features">
+                            <li><i class="fas fa-check"></i> Programming Languages (Python, Java, C++)</li>
+                            <li><i class="fas fa-check"></i> Data Structures & Algorithms</li>
+                            <li><i class="fas fa-check"></i> Machine Learning & AI</li>
+                            <li><i class="fas fa-check"></i> Web Development</li>
+                            <li><i class="fas fa-check"></i> Industry Internships</li>
+                        </ul>
+                        
+                        <div class="d-flex align-items-center justify-content-between mt-4">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-users text-primary me-2"></i>
+                                <small class="text-muted">120 seats available</small>
+                            </div>
+                            <a href="@Url.Action("Details", "Catalog", new { id = "computer-science" })" class="btn btn-primary-custom">
+                                <i class="fas fa-info-circle me-1"></i>Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Course 2: Business Administration -->
+            <div class="col-lg-4 col-md-6">
+                <div class="course-card fade-in-up">
+                    <div class="card-header text-center">
+                        <div class="d-flex align-items-center justify-content-center mb-2">
+                            <i class="fas fa-chart-line me-2" style="font-size: 2rem;"></i>
+                            <h5 class="mb-0">Business Administration</h5>
+                        </div>
+                        <p class="mb-0 opacity-90">Master of Business Administration</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="course-price">$15,000</div>
+                            <div class="course-duration">
+                                <i class="fas fa-clock me-1"></i>2 Years
+                            </div>
+                        </div>
+                        
+                        <p class="card-text mb-3">Strategic management program focusing on leadership, finance, marketing, and global business.</p>
+                        
+                        <ul class="course-features">
+                            <li><i class="fas fa-check"></i> Strategic Management</li>
+                            <li><i class="fas fa-check"></i> Financial Analysis</li>
+                            <li><i class="fas fa-check"></i> Digital Marketing</li>
+                            <li><i class="fas fa-check"></i> Leadership Development</li>
+                            <li><i class="fas fa-check"></i> Global Business Exposure</li>
+                        </ul>
+                        
+                        <div class="d-flex align-items-center justify-content-between mt-4">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-users text-primary me-2"></i>
+                                <small class="text-muted">60 seats available</small>
+                            </div>
+                            <a href="@Url.Action("Details", "Catalog", new { id = "business-administration" })" class="btn btn-primary-custom">
+                                <i class="fas fa-info-circle me-1"></i>Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Course 3: Data Science -->
+            <div class="col-lg-4 col-md-6">
+                <div class="course-card fade-in-up">
+                    <div class="card-header text-center">
+                        <div class="d-flex align-items-center justify-content-center mb-2">
+                            <i class="fas fa-database me-2" style="font-size: 2rem;"></i>
+                            <h5 class="mb-0">Data Science</h5>
+                        </div>
+                        <p class="mb-0 opacity-90">Master of Science</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="course-price">$14,000</div>
+                            <div class="course-duration">
+                                <i class="fas fa-clock me-1"></i>2 Years
+                            </div>
+                        </div>
+                        
+                        <p class="card-text mb-3">Advanced program in data analytics, machine learning, and big data technologies.</p>
+                        
+                        <ul class="course-features">
+                            <li><i class="fas fa-check"></i> Statistical Analysis</li>
+                            <li><i class="fas fa-check"></i> Machine Learning</li>
+                            <li><i class="fas fa-check"></i> Big Data Technologies</li>
+                            <li><i class="fas fa-check"></i> Data Visualization</li>
+                            <li><i class="fas fa-check"></i> Industry Projects</li>
+                        </ul>
+                        
+                        <div class="d-flex align-items-center justify-content-between mt-4">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-users text-primary me-2"></i>
+                                <small class="text-muted">80 seats available</small>
+                            </div>
+                            <a href="@Url.Action("Details", "Catalog", new { id = "data-science" })" class="btn btn-primary-custom">
+                                <i class="fas fa-info-circle me-1"></i>Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Course 4: Digital Marketing -->
+            <div class="col-lg-4 col-md-6">
+                <div class="course-card fade-in-up">
+                    <div class="card-header text-center">
+                        <div class="d-flex align-items-center justify-content-center mb-2">
+                            <i class="fas fa-bullhorn me-2" style="font-size: 2rem;"></i>
+                            <h5 class="mb-0">Digital Marketing</h5>
+                        </div>
+                        <p class="mb-0 opacity-90">Professional Diploma</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="course-price">$8,000</div>
+                            <div class="course-duration">
+                                <i class="fas fa-clock me-1"></i>1 Year
+                            </div>
+                        </div>
+                        
+                        <p class="card-text mb-3">Intensive program covering all aspects of modern digital marketing and social media strategy.</p>
+                        
+                        <ul class="course-features">
+                            <li><i class="fas fa-check"></i> SEO & SEM</li>
+                            <li><i class="fas fa-check"></i> Social Media Marketing</li>
+                            <li><i class="fas fa-check"></i> Content Marketing</li>
+                            <li><i class="fas fa-check"></i> Analytics & Reporting</li>
+                            <li><i class="fas fa-check"></i> Live Campaign Projects</li>
+                        </ul>
+                        
+                        <div class="d-flex align-items-center justify-content-between mt-4">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-users text-primary me-2"></i>
+                                <small class="text-muted">100 seats available</small>
+                            </div>
+                            <a href="@Url.Action("Details", "Catalog", new { id = "digital-marketing" })" class="btn btn-primary-custom">
+                                <i class="fas fa-info-circle me-1"></i>Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Course 5: Cybersecurity -->
+            <div class="col-lg-4 col-md-6">
+                <div class="course-card fade-in-up">
+                    <div class="card-header text-center">
+                        <div class="d-flex align-items-center justify-content-center mb-2">
+                            <i class="fas fa-shield-alt me-2" style="font-size: 2rem;"></i>
+                            <h5 class="mb-0">Cybersecurity</h5>
+                        </div>
+                        <p class="mb-0 opacity-90">Master of Science</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="course-price">$16,000</div>
+                            <div class="course-duration">
+                                <i class="fas fa-clock me-1"></i>2 Years
+                            </div>
+                        </div>
+                        
+                        <p class="card-text mb-3">Specialized program in network security, ethical hacking, and information security management.</p>
+                        
+                        <ul class="course-features">
+                            <li><i class="fas fa-check"></i> Network Security</li>
+                            <li><i class="fas fa-check"></i> Ethical Hacking</li>
+                            <li><i class="fas fa-check"></i> Forensic Analysis</li>
+                            <li><i class="fas fa-check"></i> Risk Management</li>
+                            <li><i class="fas fa-check"></i> Industry Certifications</li>
+                        </ul>
+                        
+                        <div class="d-flex align-items-center justify-content-between mt-4">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-users text-primary me-2"></i>
+                                <small class="text-muted">50 seats available</small>
+                            </div>
+                            <a href="@Url.Action("Details", "Catalog", new { id = "cybersecurity" })" class="btn btn-primary-custom">
+                                <i class="fas fa-info-circle me-1"></i>Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Course 6: Artificial Intelligence -->
+            <div class="col-lg-4 col-md-6">
+                <div class="course-card fade-in-up">
+                    <div class="card-header text-center">
+                        <div class="d-flex align-items-center justify-content-center mb-2">
+                            <i class="fas fa-robot me-2" style="font-size: 2rem;"></i>
+                            <h5 class="mb-0">Artificial Intelligence</h5>
+                        </div>
+                        <p class="mb-0 opacity-90">Master of Technology</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="course-price">$18,000</div>
+                            <div class="course-duration">
+                                <i class="fas fa-clock me-1"></i>2 Years
+                            </div>
+                        </div>
+                        
+                        <p class="card-text mb-3">Cutting-edge program in AI, machine learning, deep learning, and neural networks.</p>
+                        
+                        <ul class="course-features">
+                            <li><i class="fas fa-check"></i> Machine Learning</li>
+                            <li><i class="fas fa-check"></i> Deep Learning</li>
+                            <li><i class="fas fa-check"></i> Neural Networks</li>
+                            <li><i class="fas fa-check"></i> Computer Vision</li>
+                            <li><i class="fas fa-check"></i> Research Projects</li>
+                        </ul>
+                        
+                        <div class="d-flex align-items-center justify-content-between mt-4">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-users text-primary me-2"></i>
+                                <small class="text-muted">40 seats available</small>
+                            </div>
+                            <a href="@Url.Action("Details", "Catalog", new { id = "artificial-intelligence" })" class="btn btn-primary-custom">
+                                <i class="fas fa-info-circle me-1"></i>Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- View All Courses Button -->
+        <div class="text-center mt-5">
+            <a href="@Url.Action("Index", "Catalog", new { })" class="btn btn-primary-custom btn-lg-custom">
+                <i class="fas fa-book me-2"></i>
+                View All Courses
+            </a>
+        </div>
+    </div>
+</section>

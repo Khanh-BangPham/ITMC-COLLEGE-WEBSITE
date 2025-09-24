@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ITM College Student Portal</title>
+    <meta name="description" content="ITM College Student Portal - Your Academic Journey">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Bootstrap & Custom CSS -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/student.css" asp-append-version="true" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="~/favicon.ico">
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="student-layout">
+    <!-- Student Header -->
+    <header class="student-header fixed-top">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid">
+                <!-- Brand & Toggle -->
+                <div class="d-flex align-items-center">
+                    <button class="btn btn-link sidebar-toggle me-3" id="sidebarToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <a class="navbar-brand d-flex align-items-center" href="/Student/Dashboard/Index">
+                        <i class="fas fa-graduation-cap me-2"></i>
+                        <span>ITM Student Portal</span>
+                    </a>
+                </div>
+
+                <!-- Header Actions -->
+                <div class="d-flex align-items-center">
+                    <!-- Search -->
+                    <div class="search-box me-3 d-none d-md-block">
+                        <input type="text" class="form-control" placeholder="Search courses, assignments...">
+                        <i class="fas fa-search"></i>
+                    </div>
+
+                    <!-- Notifications -->
+                    <div class="dropdown me-3">
+                        <button class="btn btn-link position-relative notification-btn" type="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-bell"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                2
+                            </span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end notification-dropdown">
+                            <li><h6 class="dropdown-header">Notifications</h6></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)">
+                                <div class="notification-item">
+                                    <i class="fas fa-calendar text-primary"></i>
+                                    <div>
+                                        <strong>Assignment Due</strong>
+                                        <p>Database Design project due tomorrow</p>
+                                        <small>2 hours ago</small>
+                                    </div>
+                                </div>
+                            </a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)">
+                                <div class="notification-item">
+                                    <i class="fas fa-check-circle text-success"></i>
+                                    <div>
+                                        <strong>Grade Posted</strong>
+                                        <p>Web Development Quiz - 85/100</p>
+                                        <small>1 day ago</small>
+                                    </div>
+                                </div>
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-center" href="javascript:void(0)">View All Notifications</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- User Profile -->
+                    <div class="dropdown">
+                        <button class="btn btn-link user-profile-btn" type="button" data-bs-toggle="dropdown">
+                            <div class="user-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <span class="ms-2 d-none d-md-inline">@User.Identity.Name</span>
+                            <i class="fas fa-chevron-down ms-1"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="/Student/Profile/Index">
+                                <i class="fas fa-user me-2"></i>My Profile
+                            </a></li>
+                            <li><a class="dropdown-item" href="/Student/Profile/Settings">
+                                <i class="fas fa-cog me-2"></i>Settings
+                            </a></li>
+                            <li><a class="dropdown-item" href="/">
+                                <i class="fas fa-external-link-alt me-2"></i>Public Site
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <form action="/Account/LogoutPost" method="post" class="d-inline logout-form">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="dropdown-item border-0 bg-transparent">
+                                        <i class="fas fa-sign-out-alt me-2"></i>Logout
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Student Sidebar -->
+    <aside class="student-sidebar" id="studentSidebar">
+        <div class="sidebar-content">
+            <!-- Student Info -->
+            <div class="student-info">
+                <div class="student-avatar">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="student-details">
+                    <h6>@User.Identity.Name</h6>
+                    <span class="student-id">Student Portal</span>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="quick-stats">
+                <div class="stat-item">
+                    <i class="fas fa-book text-primary"></i>
+                    <div>
+                        <span class="stat-number">6</span>
+                        <span class="stat-label">Courses</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-tasks text-warning"></i>
+                    <div>
+                        <span class="stat-number">3</span>
+                        <span class="stat-label">Pending</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-chart-line text-success"></i>
+                    <div>
+                        <span class="stat-number">3.7</span>
+                        <span class="stat-label">GPA</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="sidebar-nav">
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Student/Dashboard/Index">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+
+                    <!-- Academic -->
+                    <li class="nav-item">
+                        <a class="nav-link dropdown-toggle" href="#academicMenu" data-bs-toggle="collapse" role="button">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Academics</span>
+                        </a>
+                        <div class="collapse" id="academicMenu">
+                            <ul class="nav flex-column ms-3">
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Student/Courses/Index">
+                                        <i class="fas fa-book"></i>
+                                        My Courses
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Student/Timetable/Index">
+                                        <i class="fas fa-calendar-alt"></i>
+                                        Timetable
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Student/Grades/Index">
+                                        <i class="fas fa-chart-bar"></i>
+                                        Grades
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Student/Assignments/Index">
+                                        <i class="fas fa-tasks"></i>
+                                        Assignments
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- Resources -->
+                    <li class="nav-item">
+                        <a class="nav-link dropdown-toggle" href="#resourcesMenu" data-bs-toggle="collapse" role="button">
+                            <i class="fas fa-book-open"></i>
+                            <span>Resources</span>
+                        </a>
+                        <div class="collapse" id="resourcesMenu">
+                            <ul class="nav flex-column ms-3">
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Student/Library/Index">
+                                        <i class="fas fa-books"></i>
+                                        Digital Library
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Student/Materials/Index">
+                                        <i class="fas fa-file-alt"></i>
+                                        Course Materials
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Student/Downloads/Index">
+                                        <i class="fas fa-download"></i>
+                                        Downloads
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- Communication -->
+                    <li class="nav-item">
+                        <a class="nav-link dropdown-toggle" href="#communicationMenu" data-bs-toggle="collapse" role="button">
+                            <i class="fas fa-comments"></i>
+                            <span>Communication</span>
+                        </a>
+                        <div class="collapse" id="communicationMenu">
+                            <ul class="nav flex-column ms-3">
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Student/Messages/Index">
+                                        <i class="fas fa-envelope"></i>
+                                        Messages
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Student/Announcements/Index">
+                                        <i class="fas fa-bullhorn"></i>
+                                        Announcements
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Student/Forums/Index">
+                                        <i class="fas fa-users"></i>
+                                        Discussion Forums
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- Services -->
+                    <li class="nav-item">
+                        <a class="nav-link dropdown-toggle" href="#servicesMenu" data-bs-toggle="collapse" role="button">
+                            <i class="fas fa-hands-helping"></i>
+                            <span>Services</span>
+                        </a>
+                        <div class="collapse" id="servicesMenu">
+                            <ul class="nav flex-column ms-3">
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Student/Payments/Index">
+                                        <i class="fas fa-credit-card"></i>
+                                        Fee Payments
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Student/Registration/Index">
+                                        <i class="fas fa-clipboard-list"></i>
+                                        Course Registration
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Student/Certificates/Index">
+                                        <i class="fas fa-certificate"></i>
+                                        Certificates
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Student/Support/Index">
+                                        <i class="fas fa-life-ring"></i>
+                                        Support Center
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- Profile -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Student/Profile/Index">
+                            <i class="fas fa-user-edit"></i>
+                            <span>My Profile</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+            <div class="help-section">
+                <a href="/Student/Help/Index" class="btn btn-outline-primary w-100">
+                    <i class="fas fa-question-circle me-2"></i>Need Help?
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="student-main">
+        <div class="content-wrapper">
+            @RenderBody()
+        </div>
+    </main>
+
+    <!-- Mobile Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/student.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

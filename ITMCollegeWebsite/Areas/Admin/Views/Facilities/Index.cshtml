@@ -1,0 +1,548 @@
+@model IEnumerable<ITMCollegeWebsite.Models.Facility>
+
+@{
+    ViewData["Title"] = "Manage Facilities";
+}
+
+<!-- Page Header -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-0">Facilities Management</h1>
+        <p class="text-muted">Manage campus facilities and infrastructure</p>
+    </div>
+    <div>
+        <button class="btn btn-outline-info me-2" onclick="generateReport()">
+            <i class="fas fa-chart-bar me-2"></i>Report
+        </button>
+        <a href="/Admin/Facilities/Create" class="btn btn-primary">
+            <i class="fas fa-plus me-2"></i>Add Facility
+        </a>
+    </div>
+</div>
+
+<!-- Facility Categories -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                        <div class="facility-category text-center">
+                            <div class="category-icon bg-primary">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <h6>Classrooms</h6>
+                            <span class="text-muted">45 Rooms</span>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                        <div class="facility-category text-center">
+                            <div class="category-icon bg-success">
+                                <i class="fas fa-flask"></i>
+                            </div>
+                            <h6>Laboratories</h6>
+                            <span class="text-muted">18 Labs</span>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                        <div class="facility-category text-center">
+                            <div class="category-icon bg-info">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <h6>Library</h6>
+                            <span class="text-muted">3 Floors</span>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                        <div class="facility-category text-center">
+                            <div class="category-icon bg-warning">
+                                <i class="fas fa-dumbbell"></i>
+                            </div>
+                            <h6>Sports</h6>
+                            <span class="text-muted">8 Areas</span>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                        <div class="facility-category text-center">
+                            <div class="category-icon bg-danger">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <h6>Cafeteria</h6>
+                            <span class="text-muted">2 Halls</span>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                        <div class="facility-category text-center">
+                            <div class="category-icon bg-secondary">
+                                <i class="fas fa-bed"></i>
+                            </div>
+                            <h6>Hostel</h6>
+                            <span class="text-muted">4 Blocks</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="card mb-4">
+    <div class="card-body">
+        <form class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label">Category</label>
+                <select class="form-select" name="category">
+                    <option value="">All Categories</option>
+                    <option value="classroom">Classrooms</option>
+                    <option value="laboratory">Laboratories</option>
+                    <option value="library">Library</option>
+                    <option value="sports">Sports</option>
+                    <option value="cafeteria">Cafeteria</option>
+                    <option value="hostel">Hostel</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Status</label>
+                <select class="form-select" name="status">
+                    <option value="">All Status</option>
+                    <option value="available">Available</option>
+                    <option value="occupied">Occupied</option>
+                    <option value="maintenance">Maintenance</option>
+                    <option value="closed">Closed</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Building</label>
+                <select class="form-select" name="building">
+                    <option value="">All Buildings</option>
+                    <option value="block-a">Block A</option>
+                    <option value="block-b">Block B</option>
+                    <option value="block-c">Block C</option>
+                    <option value="main">Main Building</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Search</label>
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Room number, name..." name="search">
+                    <button class="btn btn-outline-secondary" type="submit">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">View</label>
+                <div class="btn-group w-100" role="group">
+                    <input type="radio" class="btn-check" name="view" id="cardView" checked>
+                    <label class="btn btn-outline-primary" for="cardView">
+                        <i class="fas fa-th"></i>
+                    </label>
+                    <input type="radio" class="btn-check" name="view" id="tableView">
+                    <label class="btn btn-outline-primary" for="tableView">
+                        <i class="fas fa-list"></i>
+                    </label>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Facilities Grid -->
+<div id="facilitiesGrid" class="row">
+    <div class="col-lg-4 col-md-6 mb-4">
+        <div class="card facility-card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                    <div class="facility-icon bg-primary me-2">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-0">Room A-101</h6>
+                        <small class="text-muted">Classroom</small>
+                    </div>
+                </div>
+                <span class="badge bg-success">Available</span>
+            </div>
+            <div class="card-body">
+                <div class="facility-image mb-3">
+                    <img src="https://picsum.photos/300/150?random=900" class="img-fluid rounded" alt="Classroom" onerror="this.src='https://ui-avatars.com/api/?name=Classroom&background=6366F1&color=ffffff&size=300x150&format=png'; this.onerror=null;">
+                </div>
+                
+                <div class="facility-details">
+                    <div class="detail-item mb-2">
+                        <i class="fas fa-map-marker-alt text-muted me-2"></i>
+                        <span>Block A, Floor 1</span>
+                    </div>
+                    <div class="detail-item mb-2">
+                        <i class="fas fa-users text-muted me-2"></i>
+                        <span>Capacity: 60 students</span>
+                    </div>
+                    <div class="detail-item mb-2">
+                        <i class="fas fa-tv text-muted me-2"></i>
+                        <span>Smart Board, Projector</span>
+                    </div>
+                    <div class="detail-item mb-2">
+                        <i class="fas fa-snowflake text-muted me-2"></i>
+                        <span>Air Conditioned</span>
+                    </div>
+                </div>
+                
+                <div class="booking-info mt-3">
+                    <h6 class="text-primary">Current Schedule</h6>
+                    <div class="schedule-item">
+                        <span class="time">9:00 AM - 10:30 AM</span>
+                        <span class="subject">Mathematics - Dr. Smith</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span class="time">11:00 AM - 12:30 PM</span>
+                        <span class="subject">Physics - Dr. Johnson</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="d-flex justify-content-between">
+                        <a href="/Admin/Facilities/Details/1" class="btn btn-sm btn-outline-primary" title="View Details">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        <button class="btn btn-sm btn-outline-info" title="Schedule" onclick="viewSchedule('Room A-101')">
+                            <i class="fas fa-calendar-alt"></i>
+                        </button>
+                        <a href="/Admin/Facilities/Edit/1" class="btn btn-sm btn-outline-success" title="Edit">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0)" onclick="bookRoom(this)"><i class="fas fa-book me-2"></i>Book Room</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)" onclick="scheduleMaintenance(this)"><i class="fas fa-wrench me-2"></i>Maintenance</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)" onclick="addPhotos(this)"><i class="fas fa-camera me-2"></i>Add Photos</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="javascript:void(0)" onclick="markUnavailable(this)"><i class="fas fa-ban me-2"></i>Mark Unavailable</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4 col-md-6 mb-4">
+        <div class="card facility-card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                    <div class="facility-icon bg-success me-2">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-0">Lab B-201</h6>
+                        <small class="text-muted">Computer Lab</small>
+                    </div>
+                </div>
+                <span class="badge bg-warning">Occupied</span>
+            </div>
+            <div class="card-body">
+                <div class="facility-image mb-3">
+                    <img src="https://picsum.photos/300/150?random=901" class="img-fluid rounded" alt="Computer Lab" onerror="this.src='https://ui-avatars.com/api/?name=Computer+Lab&background=10B981&color=ffffff&size=300x150&format=png'; this.onerror=null;">
+                </div>
+                
+                <div class="facility-details">
+                    <div class="detail-item mb-2">
+                        <i class="fas fa-map-marker-alt text-muted me-2"></i>
+                        <span>Block B, Floor 2</span>
+                    </div>
+                    <div class="detail-item mb-2">
+                        <i class="fas fa-desktop text-muted me-2"></i>
+                        <span>40 Computers</span>
+                    </div>
+                    <div class="detail-item mb-2">
+                        <i class="fas fa-wifi text-muted me-2"></i>
+                        <span>High-Speed Internet</span>
+                    </div>
+                    <div class="detail-item mb-2">
+                        <i class="fas fa-tools text-muted me-2"></i>
+                        <span>Latest Software</span>
+                    </div>
+                </div>
+                
+                <div class="booking-info mt-3">
+                    <h6 class="text-primary">Current Schedule</h6>
+                    <div class="schedule-item active">
+                        <span class="time">2:00 PM - 4:00 PM</span>
+                        <span class="subject">Programming Lab - Prof. Wilson</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span class="time">4:30 PM - 6:00 PM</span>
+                        <span class="subject">Database Lab - Dr. Brown</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="d-flex justify-content-between">
+                        <a href="/Admin/Facilities/Details/1" class="btn btn-sm btn-outline-primary" title="View Details">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        <button class="btn btn-sm btn-outline-info" title="Schedule" onclick="viewSchedule('Room A-101')">
+                            <i class="fas fa-calendar-alt"></i>
+                        </button>
+                        <a href="/Admin/Facilities/Edit/1" class="btn btn-sm btn-outline-success" title="Edit">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0)" onclick="bookRoom(this)"><i class="fas fa-book me-2"></i>Book Room</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)" onclick="scheduleMaintenance(this)"><i class="fas fa-wrench me-2"></i>Maintenance</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)" onclick="addPhotos(this)"><i class="fas fa-camera me-2"></i>Add Photos</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="javascript:void(0)" onclick="markUnavailable(this)"><i class="fas fa-ban me-2"></i>Mark Unavailable</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add Facility Card -->
+    <div class="col-lg-4 col-md-6 mb-4">
+        <div class="card facility-card h-100 border-dashed">
+            <div class="card-body d-flex flex-column justify-content-center align-items-center text-center">
+                <i class="fas fa-plus fa-3x text-muted mb-3"></i>
+                <h5 class="text-muted">Add New Facility</h5>
+                <p class="text-muted">Register a new facility</p>
+                <a href="/Admin/Facilities/Create" class="btn btn-primary">
+                    <i class="fas fa-plus me-2"></i>Add Facility
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Facilities Table (Hidden by default) -->
+<div id="facilitiesTable" class="card" style="display: none;">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Facility</th>
+                        <th>Category</th>
+                        <th>Location</th>
+                        <th>Capacity</th>
+                        <th>Status</th>
+                        <th>Current Booking</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="facility-icon bg-primary me-3">
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold">Room A-101</div>
+                                    <small class="text-muted">Smart Classroom</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="badge bg-primary">Classroom</span></td>
+                        <td>Block A, Floor 1</td>
+                        <td>60 students</td>
+                        <td><span class="badge bg-success">Available</span></td>
+                        <td>
+                            <small>Next: 3:00 PM<br>Mathematics</small>
+                        </td>
+                        <td>
+                            <div class="btn-group">
+                                <button class="btn btn-sm btn-outline-primary">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-info">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-success">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .facility-category {
+        padding: 1rem;
+    }
+    
+    .category-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+        margin: 0 auto 1rem;
+    }
+    
+    .facility-card {
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .facility-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    
+    .facility-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.1rem;
+    }
+    
+    .facility-image img {
+        height: 150px;
+        object-fit: cover;
+        width: 100%;
+    }
+    
+    .detail-item {
+        display: flex;
+        align-items: center;
+        font-size: 0.9rem;
+    }
+    
+    .schedule-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.25rem 0;
+        font-size: 0.85rem;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .schedule-item.active {
+        background-color: #fff3cd;
+        padding: 0.5rem;
+        border-radius: 4px;
+        border: 1px solid #ffeaa7;
+    }
+    
+    .schedule-item .time {
+        font-weight: 600;
+        color: #495057;
+    }
+    
+    .schedule-item .subject {
+        color: #6c757d;
+    }
+    
+    .border-dashed {
+        border: 2px dashed #dee2e6 !important;
+    }
+    
+    .border-dashed:hover {
+        border-color: #007bff !important;
+    }
+</style>
+
+<script>
+    // View toggle
+    document.querySelectorAll('input[name="view"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+            const gridView = document.getElementById('facilitiesGrid');
+            const tableView = document.getElementById('facilitiesTable');
+            
+            if (this.id === 'cardView') {
+                gridView.style.display = 'flex';
+                tableView.style.display = 'none';
+            } else {
+                gridView.style.display = 'none';
+                tableView.style.display = 'block';
+            }
+        });
+    });
+    
+    function generateReport() {
+        const btn = event.target;
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Generating...';
+        btn.disabled = true;
+        
+        setTimeout(() => {
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+            showNotification('Facilities report generated successfully!', 'success');
+        }, 2000);
+    }
+    
+    function viewSchedule(facilityName) {
+        showNotification(`Opening schedule for ${facilityName}`, 'info');
+        // Here you would open schedule modal or navigate to schedule page
+    }
+    
+    function bookRoom(button) {
+        const card = button.closest('.facility-card');
+        const roomName = card.querySelector('h6').textContent;
+        showNotification(`Opening booking form for ${roomName}`, 'info');
+        // Here you would open booking modal
+    }
+    
+    function scheduleMaintenance(button) {
+        const card = button.closest('.facility-card');
+        const roomName = card.querySelector('h6').textContent;
+        showNotification(`Scheduling maintenance for ${roomName}`, 'info');
+        // Here you would open maintenance scheduling
+    }
+    
+    function addPhotos(button) {
+        const card = button.closest('.facility-card');
+        const roomName = card.querySelector('h6').textContent;
+        showNotification(`Opening photo upload for ${roomName}`, 'info');
+        // Here you would open photo upload modal
+    }
+    
+    function markUnavailable(button) {
+        const card = button.closest('.facility-card');
+        const roomName = card.querySelector('h6').textContent;
+        if (confirm(`Mark ${roomName} as unavailable?`)) {
+            showNotification(`${roomName} marked as unavailable`, 'warning');
+        }
+    }
+    
+    function showNotification(message, type = 'info') {
+        const alertClass = type === 'success' ? 'alert-success' : 
+                          type === 'error' ? 'alert-danger' : 
+                          type === 'warning' ? 'alert-warning' : 'alert-info';
+        
+        const notification = document.createElement('div');
+        notification.className = `alert ${alertClass} alert-dismissible fade show position-fixed`;
+        notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+        notification.innerHTML = `
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        
+        document.body.appendChild(notification);
+        
+        // Auto remove after 5 seconds
+        setTimeout(() => {
+            if (notification.parentNode) {
+                notification.remove();
+            }
+        }, 5000);
+    }
+</script>

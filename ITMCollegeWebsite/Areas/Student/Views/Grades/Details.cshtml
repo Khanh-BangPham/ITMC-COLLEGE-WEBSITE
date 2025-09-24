@@ -1,0 +1,602 @@
+@{
+    ViewData["Title"] = "Course Grades - Computer Science";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-header">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <h3 class="page-title">Course Grades</h3>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="/Student/Dashboard">Dashboard</a></li>
+                                <li class="breadcrumb-item"><a href="/Student/Grades">Grades</a></li>
+                                <li class="breadcrumb-item active">CS301 - Database Systems</li>
+                            </ol>
+                        </nav>
+                    </div>
+                    <div class="col-auto">
+                        <button class="btn btn-outline-primary" onclick="window.print()">
+                            <i class="fas fa-print me-2"></i>Print Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Course Overview -->
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <h5 class="card-title mb-0">CS301 - Database Systems</h5>
+                            <small class="text-muted">Fall 2024 • Dr. Sarah Johnson</small>
+                        </div>
+                        <div class="col-auto">
+                            <h4 class="current-grade">
+                                <span class="badge bg-success">B+ (87.5%)</span>
+                            </h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <!-- Grade Breakdown -->
+                    <div class="grade-breakdown">
+                        <h6><i class="fas fa-chart-pie me-2"></i>Grade Breakdown</h6>
+                        <div class="breakdown-item">
+                            <div class="breakdown-info">
+                                <span class="category">Assignments (40%)</span>
+                                <span class="score">88.5% (354/400 pts)</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-success" style="width: 88.5%"></div>
+                            </div>
+                        </div>
+                        <div class="breakdown-item">
+                            <div class="breakdown-info">
+                                <span class="category">Midterm Exam (25%)</span>
+                                <span class="score">85.0% (85/100 pts)</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-info" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="breakdown-item">
+                            <div class="breakdown-info">
+                                <span class="category">Final Project (25%)</span>
+                                <span class="score">90.0% (90/100 pts)</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-primary" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="breakdown-item">
+                            <div class="breakdown-info">
+                                <span class="category">Participation (10%)</span>
+                                <span class="score">95.0% (95/100 pts)</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-warning" style="width: 95%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Grades -->
+                    <div class="mt-4">
+                        <h6><i class="fas fa-list me-2"></i>Detailed Grades</h6>
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Assignment</th>
+                                        <th>Category</th>
+                                        <th>Due Date</th>
+                                        <th>Score</th>
+                                        <th>Grade</th>
+                                        <th>Feedback</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <strong>Database Design Project</strong>
+                                            <br><small class="text-muted">Final submission</small>
+                                        </td>
+                                        <td><span class="badge bg-primary">Project</span></td>
+                                        <td>Nov 15, 2024</td>
+                                        <td>90/100</td>
+                                        <td><span class="grade-badge grade-a">A-</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-info" data-bs-toggle="modal" data-bs-target="#feedbackModal">
+                                                <i class="fas fa-comment"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <strong>SQL Optimization Lab</strong>
+                                            <br><small class="text-muted">Lab exercise</small>
+                                        </td>
+                                        <td><span class="badge bg-success">Assignment</span></td>
+                                        <td>Nov 1, 2024</td>
+                                        <td>85/100</td>
+                                        <td><span class="grade-badge grade-b">B</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-info">
+                                                <i class="fas fa-comment"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <strong>Midterm Examination</strong>
+                                            <br><small class="text-muted">Written exam</small>
+                                        </td>
+                                        <td><span class="badge bg-warning">Exam</span></td>
+                                        <td>Oct 15, 2024</td>
+                                        <td>85/100</td>
+                                        <td><span class="grade-badge grade-b">B</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-info">
+                                                <i class="fas fa-comment"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <strong>Normalization Exercise</strong>
+                                            <br><small class="text-muted">Practice problems</small>
+                                        </td>
+                                        <td><span class="badge bg-success">Assignment</span></td>
+                                        <td>Oct 1, 2024</td>
+                                        <td>92/100</td>
+                                        <td><span class="grade-badge grade-a">A-</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-info">
+                                                <i class="fas fa-comment"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <strong>ER Diagram Assignment</strong>
+                                            <br><small class="text-muted">Design exercise</small>
+                                        </td>
+                                        <td><span class="badge bg-success">Assignment</span></td>
+                                        <td>Sep 15, 2024</td>
+                                        <td>88/100</td>
+                                        <td><span class="grade-badge grade-b">B+</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-info">
+                                                <i class="fas fa-comment"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Grade Trend Chart -->
+                    <div class="mt-4">
+                        <h6><i class="fas fa-chart-line me-2"></i>Grade Trend</h6>
+                        <canvas id="gradeTrendChart" height="80"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grade Summary Sidebar -->
+        <div class="col-lg-4">
+            <!-- Current Standing -->
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">Current Standing</h6>
+                </div>
+                <div class="card-body">
+                    <div class="standing-item">
+                        <i class="fas fa-trophy text-warning"></i>
+                        <div>
+                            <strong>Overall Grade</strong>
+                            <div>B+ (87.5%)</div>
+                        </div>
+                    </div>
+                    <div class="standing-item">
+                        <i class="fas fa-users text-info"></i>
+                        <div>
+                            <strong>Class Rank</strong>
+                            <div>8 of 35 students</div>
+                        </div>
+                    </div>
+                    <div class="standing-item">
+                        <i class="fas fa-chart-bar text-success"></i>
+                        <div>
+                            <strong>Class Average</strong>
+                            <div>82.3%</div>
+                        </div>
+                    </div>
+                    <div class="standing-item">
+                        <i class="fas fa-target text-primary"></i>
+                        <div>
+                            <strong>Points Needed for A</strong>
+                            <div>12.5 points</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upcoming Assessments -->
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">Upcoming Assessments</h6>
+                </div>
+                <div class="card-body">
+                    <div class="upcoming-item">
+                        <div class="upcoming-date">
+                            <span class="date">Dec 15</span>
+                            <span class="month">2024</span>
+                        </div>
+                        <div class="upcoming-info">
+                            <strong>Final Exam</strong>
+                            <small class="text-muted">Comprehensive exam • 25%</small>
+                        </div>
+                    </div>
+                    <div class="upcoming-item">
+                        <div class="upcoming-date">
+                            <span class="date">Dec 8</span>
+                            <span class="month">2024</span>
+                        </div>
+                        <div class="upcoming-info">
+                            <strong>Project Presentation</strong>
+                            <small class="text-muted">15-minute presentation • 10%</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grade Distribution -->
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">Class Grade Distribution</h6>
+                </div>
+                <div class="card-body">
+                    <canvas id="gradeDistributionChart" height="200"></canvas>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">Quick Actions</h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="/Student/Assignments" class="btn btn-outline-primary btn-sm">
+                            <i class="fas fa-tasks me-2"></i>View Assignments
+                        </a>
+                        <button class="btn btn-outline-success btn-sm" data-bs-toggle="modal" data-bs-target="#gradeReviewModal">
+                            <i class="fas fa-question-circle me-2"></i>Request Grade Review
+                        </button>
+                        <a href="@Url.Action("Index", "Messages", new { area = "Student", recipientType = "instructor", courseId = "CS301" })" class="btn btn-outline-info btn-sm">
+                            <i class="fas fa-envelope me-2"></i>Contact Instructor
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback Modal -->
+<div class="modal fade" id="feedbackModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Assignment Feedback</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <h6>Database Design Project</h6>
+                <div class="feedback-section">
+                    <strong>Overall Score: 90/100 (A-)</strong>
+                    <p class="mt-2">Excellent work on your database design project. Your ER diagram is well-structured and shows a clear understanding of entity relationships.</p>
+
+                    <h6 class="mt-3">Strengths:</h6>
+                    <ul>
+                        <li>Clear and logical database design</li>
+                        <li>Proper normalization to 3NF</li>
+                        <li>Good use of constraints and relationships</li>
+                        <li>Well-documented SQL scripts</li>
+                    </ul>
+
+                    <h6 class="mt-3">Areas for Improvement:</h6>
+                    <ul>
+                        <li>Could have included more complex queries</li>
+                        <li>Report could be more detailed in explaining design choices</li>
+                    </ul>
+
+                    <h6 class="mt-3">Detailed Breakdown:</h6>
+                    <div class="feedback-breakdown">
+                        <div class="feedback-item">
+                            <span>ER Diagram (25 pts)</span>
+                            <span class="score">23/25</span>
+                        </div>
+                        <div class="feedback-item">
+                            <span>Normalization (20 pts)</span>
+                            <span class="score">20/20</span>
+                        </div>
+                        <div class="feedback-item">
+                            <span>SQL Implementation (30 pts)</span>
+                            <span class="score">27/30</span>
+                        </div>
+                        <div class="feedback-item">
+                            <span>Report Quality (15 pts)</span>
+                            <span class="score">12/15</span>
+                        </div>
+                        <div class="feedback-item">
+                            <span>Documentation (10 pts)</span>
+                            <span class="score">8/10</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Grade Review Modal -->
+<div class="modal fade" id="gradeReviewModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Request Grade Review</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" asp-action="SubmitGradeReview">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Assignment/Exam</label>
+                        <select class="form-select" name="gradeId" required>
+                            <option value="">Select assignment...</option>
+                            <option value="1">Database Design Project</option>
+                            <option value="2">SQL Optimization Lab</option>
+                            <option value="3">Midterm Examination</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Reason for Review</label>
+                        <textarea class="form-control" rows="4" name="reason" placeholder="Please explain why you believe your grade should be reviewed..." required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+.current-grade .badge {
+    font-size: 1.1rem;
+    padding: 0.5rem 1rem;
+}
+
+.grade-breakdown {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 1.5rem;
+}
+
+.breakdown-item {
+    margin-bottom: 1rem;
+}
+
+.breakdown-item:last-child {
+    margin-bottom: 0;
+}
+
+.breakdown-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.breakdown-info .category {
+    font-weight: 500;
+}
+
+.breakdown-info .score {
+    color: #28a745;
+    font-weight: 600;
+}
+
+.progress {
+    height: 8px;
+    border-radius: 4px;
+}
+
+.grade-badge {
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+.grade-a {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.grade-b {
+    background-color: #d1ecf1;
+    color: #0c5460;
+}
+
+.grade-c {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.standing-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.standing-item:last-child {
+    margin-bottom: 0;
+}
+
+.standing-item i {
+    font-size: 1.5rem;
+    margin-right: 1rem;
+    width: 30px;
+}
+
+.standing-item strong {
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.upcoming-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.upcoming-item:last-child {
+    margin-bottom: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.upcoming-date {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 0.75rem;
+    border-radius: 8px;
+    text-align: center;
+    margin-right: 1rem;
+    min-width: 60px;
+}
+
+.upcoming-date .date {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.upcoming-date .month {
+    display: block;
+    font-size: 0.8rem;
+}
+
+.upcoming-info strong {
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.feedback-breakdown {
+    background: #f8f9fa;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.feedback-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.feedback-item:last-child {
+    border-bottom: none;
+}
+
+.feedback-item .score {
+    font-weight: 600;
+    color: #28a745;
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Grade Trend Chart
+    const gradeTrendCtx = document.getElementById('gradeTrendChart').getContext('2d');
+    new Chart(gradeTrendCtx, {
+        type: 'line',
+        data: {
+            labels: ['Week 1', 'Week 3', 'Week 5', 'Week 7', 'Week 9', 'Week 11'],
+            datasets: [{
+                label: 'Your Grade',
+                data: [88, 92, 85, 88, 90, 87.5],
+                borderColor: '#007bff',
+                backgroundColor: 'rgba(0, 123, 255, 0.1)',
+                tension: 0.4
+            }, {
+                label: 'Class Average',
+                data: [82, 84, 81, 83, 85, 82.3],
+                borderColor: '#6c757d',
+                backgroundColor: 'rgba(108, 117, 125, 0.1)',
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: false,
+                    min: 70,
+                    max: 100
+                }
+            },
+            plugins: {
+                legend: {
+                    display: true,
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+
+    // Grade Distribution Chart
+    const gradeDistCtx = document.getElementById('gradeDistributionChart').getContext('2d');
+    new Chart(gradeDistCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['A', 'B', 'C', 'D', 'F'],
+            datasets: [{
+                data: [8, 15, 8, 3, 1],
+                backgroundColor: [
+                    '#28a745',
+                    '#007bff',
+                    '#ffc107',
+                    '#fd7e14',
+                    '#dc3545'
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+});
+</script>

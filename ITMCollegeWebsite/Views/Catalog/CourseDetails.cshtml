@@ -1,0 +1,108 @@
+@model ITMCollegeWebsite.Models.Course
+
+@{
+    ViewData["Title"] = Model.Name + " - Course Details";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title mb-0">@Model.Name</h2>
+                    <span class="badge badge-primary">@Model.Department?.Name</span>
+                </div>
+                <div class="card-body">
+                    <h5>Course Information</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Course Code:</strong> @Model.Code</p>
+                            <p><strong>Duration:</strong> @Model.DurationMonths months</p>
+                            <p><strong>Fee:</strong> $@Model.Fee.ToString("N2")</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Department:</strong> @Model.Department?.Name</p>
+                            <p><strong>Total Subjects:</strong> @(Model.Subjects?.Count ?? 0)</p>
+                        </div>
+                    </div>
+                    
+                    @if (!string.IsNullOrEmpty(Model.Description))
+                    {
+                        <h5 class="mt-4">Description</h5>
+                        <p>@Model.Description</p>
+                    }
+
+                    @if (Model.Subjects != null && Model.Subjects.Any())
+                    {
+                        <h5 class="mt-4">Subjects</h5>
+                        <div class="row">
+                            @foreach (var subject in Model.Subjects)
+                            {
+                                <div class="col-md-6 mb-3">
+                                    <div class="card border-left-primary">
+                                        <div class="card-body">
+                                            <h6 class="card-title">@subject.Name</h6>
+                                            <p class="card-text small">
+                                                <strong>Code:</strong> @subject.Code<br>
+                                                <strong>Credits:</strong> @subject.Credits
+                                            </p>
+                                            @if (!string.IsNullOrEmpty(subject.Description))
+                                            {
+                                                <p class="card-text">@subject.Description</p>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <a href="@Url.Action("Requirements", "Admission")" class="btn btn-primary btn-block mb-2">
+                        <i class="fas fa-graduation-cap"></i> Admission Requirements
+                    </a>
+                    <a href="@Url.Action("Index", "Catalog")" class="btn btn-secondary btn-block mb-2">
+                        <i class="fas fa-arrow-left"></i> Back to Catalog
+                    </a>
+                    <a href="@Url.Action("Courses", "Catalog")" class="btn btn-outline-primary btn-block">
+                        <i class="fas fa-list"></i> All Courses
+                    </a>
+                </div>
+            </div>
+
+            @if (Model.Department != null)
+            {
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h6>Department Information</h6>
+                    </div>
+                    <div class="card-body">
+                        <h6>@Model.Department.Name</h6>
+                        @if (!string.IsNullOrEmpty(Model.Department.Description))
+                        {
+                            <p class="small">@Model.Department.Description</p>
+                        }
+                        <a href="@Url.Action("Details", "Catalog", new { id = Model.Department.Code })" 
+                           class="btn btn-sm btn-outline-secondary">
+                            View Department Details
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+.border-left-primary {
+    border-left: 4px solid #007bff !important;
+}
+</style>

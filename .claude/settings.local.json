@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir:*)",
+      "Bash(dotnet build)",
+      "Bash(find:*)",
+      "Bash(tasklist)",
+      "Bash(taskkill:*)",
+      "Bash(dotnet add package:*)",
+      "Bash(dotnet run:*)",
+      "Bash(dotnet ef migrations:*)",
+      "Bash(dotnet ef database:*)",
+      "Bash(dotnet build:*)",
+      "Bash(netstat:*)",
+      "Bash(/bashes)",
+      "Bash(dir:*)",
+      "Bash(TASKKILL /F /PID 60856)",
+      "Bash(TASKKILL /F /PID 13492)",
+      "Bash(dotnet clean:*)",
+      "Bash(findstr:*)",
+      "Bash(curl:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

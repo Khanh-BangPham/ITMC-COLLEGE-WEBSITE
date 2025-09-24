@@ -1,0 +1,105 @@
+@model ITMCollegeWebsite.ViewModels.ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Error Section -->
+<section class="error-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <div class="error-content">
+                    <div class="error-illustration mb-4">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    
+                    <h1 class="error-title">Oops! Something went wrong</h1>
+                    <p class="error-description">
+                        We encountered an unexpected error while processing your request. 
+                        Our team has been notified and is working to fix the issue.
+                    </p>
+                    
+                    @if (Model?.ShowRequestId == true)
+                    {
+                        <div class="error-details">
+                            <p class="text-muted">
+                                <strong>Request ID:</strong> @Model.RequestId
+                            </p>
+                        </div>
+                    }
+                    
+                    <div class="error-actions mt-4">
+                        <a href="/" class="btn btn-primary-custom btn-lg me-3">
+                            <i class="fas fa-home me-2"></i>Go Home
+                        </a>
+                        <button onclick="history.back()" class="btn btn-outline-secondary btn-lg">
+                            <i class="fas fa-arrow-left me-2"></i>Go Back
+                        </button>
+                    </div>
+                    
+                    <div class="help-section mt-5">
+                        <h5>Need immediate help?</h5>
+                        <div class="help-options">
+                            <a href="@Url.Action("Index", "Contact")" class="help-link">
+                                <i class="fas fa-envelope me-2"></i>Contact Support
+                            </a>
+                            <a href="tel:+15551234567" class="help-link">
+                                <i class="fas fa-phone me-2"></i>Call Us
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .error-section {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 2rem 0;
+    }
+    
+    .error-illustration {
+        width: 120px;
+        height: 120px;
+        background: linear-gradient(135deg, #fbbf24, #f59e0b);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        color: white;
+        font-size: 3rem;
+    }
+    
+    .error-title {
+        color: #1f2937;
+        margin-bottom: 1rem;
+    }
+    
+    .error-description {
+        color: #6b7280;
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+    }
+    
+    .help-options {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        margin-top: 1rem;
+    }
+    
+    .help-link {
+        color: #6366f1;
+        text-decoration: none;
+    }
+    
+    .help-link:hover {
+        text-decoration: underline;
+    }
+</style>

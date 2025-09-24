@@ -1,0 +1,108 @@
+@{
+    ViewData["Title"] = "Hero Section";
+}
+
+<!-- Hero Section -->
+<section class="hero-section gradient-overlay">
+    <div class="container">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-6 hero-content">
+                <div class="fade-in-up">
+                    <h1 class="hero-title">
+                        Excellence in <span class="gradient-text">Education</span>
+                        <br>Innovation in <span class="gradient-text">Technology</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Join ITM College and embark on a transformative journey towards academic excellence and professional success. Our cutting-edge programs and world-class faculty prepare you for the future.
+                    </p>
+                    
+                    <!-- CTA Buttons -->
+                    <div class="d-flex flex-wrap gap-3 mb-4">
+                        <a href="@Url.Action("Apply", "Admission", new { })" class="btn btn-primary-custom btn-lg-custom">
+                            <i class="fas fa-paper-plane me-2"></i>
+                            Apply Now
+                        </a>
+                        <a href="@Url.Action("Index", "Catalog", new { })" class="btn btn-outline-custom btn-lg-custom">
+                            <i class="fas fa-book me-2"></i>
+                            Browse Courses
+                        </a>
+                        <a href="@Url.Action("CheckStatus", "Status", new { })" class="btn btn-white-custom btn-lg-custom">
+                            <i class="fas fa-search me-2"></i>
+                            Check Status
+                        </a>
+                    </div>
+                    
+                    <!-- Hero Stats -->
+                    <div class="hero-stats">
+                        <div class="hero-stat fade-in-up">
+                            <span class="hero-stat-number">5000+</span>
+                            <span class="hero-stat-label">Students</span>
+                        </div>
+                        <div class="hero-stat fade-in-up">
+                            <span class="hero-stat-number">50+</span>
+                            <span class="hero-stat-label">Programs</span>
+                        </div>
+                        <div class="hero-stat fade-in-up">
+                            <span class="hero-stat-number">200+</span>
+                            <span class="hero-stat-label">Faculty</span>
+                        </div>
+                        <div class="hero-stat fade-in-up">
+                            <span class="hero-stat-number">95%</span>
+                            <span class="hero-stat-label">Success Rate</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="fade-in-right">
+                    <div class="hero-image-container position-relative">
+                        <!-- Placeholder for hero image/animation -->
+                        <div class="hero-graphic d-flex align-items-center justify-content-center" style="height: 500px; background: rgba(255,255,255,0.1); border-radius: 20px; backdrop-filter: blur(10px);">
+                            <div class="text-center">
+                                <i class="fas fa-graduation-cap" style="font-size: 8rem; opacity: 0.3;"></i>
+                                <div class="mt-3">
+                                    <h3 class="text-white">Your Future Starts Here</h3>
+                                    <p class="text-white-50">Join thousands of successful graduates</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Floating Cards -->
+                        <div class="position-absolute" style="top: 20px; right: -20px;">
+                            <div class="card shadow-lg border-0" style="width: 200px; background: rgba(255,255,255,0.95);">
+                                <div class="card-body text-center py-3">
+                                    <i class="fas fa-trophy text-warning mb-2" style="font-size: 2rem;"></i>
+                                    <h6 class="card-title mb-0">Top Ranked</h6>
+                                    <small class="text-muted">College in Region</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="position-absolute" style="bottom: 20px; left: -20px;">
+                            <div class="card shadow-lg border-0" style="width: 180px; background: rgba(255,255,255,0.95);">
+                                <div class="card-body text-center py-3">
+                                    <i class="fas fa-users text-primary mb-2" style="font-size: 2rem;"></i>
+                                    <h6 class="card-title mb-0">Expert Faculty</h6>
+                                    <small class="text-muted">Industry Leaders</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Scroll Indicator -->
+    <div class="position-absolute bottom-0 start-50 translate-middle-x mb-4">
+        <div class="scroll-indicator">
+            <a href="#stats" class="text-white text-decoration-none">
+                <div class="d-flex flex-column align-items-center">
+                    <small class="mb-2 opacity-75">Scroll to explore</small>
+                    <i class="fas fa-chevron-down pulse-animation"></i>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>

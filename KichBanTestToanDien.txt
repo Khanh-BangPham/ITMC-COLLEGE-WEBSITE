@@ -1,0 +1,1603 @@
+# 🧪 KỊCH BẢN TEST TOÀN DIỆN - ITM COLLEGE WEBSITE
+
+## 📋 Tổng quan Test
+**Mục đích:** Test toàn bộ tính năng theo đúng logic trong prompt.txt
+**Phương pháp:** Test thủ công từng chức năng một cách chi tiết
+**Không phụ thuộc:** Database hiện tại (test như fresh install)
+
+---
+
+## 🌐 PHẦN 1: TEST GUEST (VISITOR - PUBLIC AREA)
+
+### 1.1 📍 TEST TRANG HOME
+**Kịch bản:** Visitor truy cập trang chủ
+
+**Bước thực hiện:**
+1. Mở trình duyệt, truy cập `http://localhost:5161`
+2. Kiểm tra Hero section hiển thị
+3. Kiểm tra Events section
+4. Kiểm tra Achievements section
+5. Kiểm tra New Courses section
+6. Kiểm tra Merit List link
+
+**Kết quả mong đợi:**
+- [ ] Hero banner hiển thị thông tin college
+- [ ] Events hiển thị từ database (ít nhất 3 events)
+- [ ] Achievements hiển thị (ít nhất 3 achievements)
+- [ ] New Courses hiển thị (ít nhất 5 courses)
+- [ ] Merit List link dẫn đến `/Merit`
+- [ ] Responsive design hoạt động tốt trên mobile
+- [ ] Tốc độ tải trang < 3 giây
+
+**Test thực tế:**
+- [ ] ✅ Passed / ❌ Failed
+- **Ghi chú lỗi:** ________________________________
+
+---
+
+### 1.2 📚 TEST DANH SÁCH KHOÁ HỌC
+**Kịch bản:** Visitor xem danh sách các khoá học
+
+**Bước thực hiện:**
+1. Truy cập `/Catalog/Courses`
+2. Kiểm tra danh sách courses hiển thị
+3. Click vào từng course để xem chi tiết
+4. Kiểm tra thông tin duration, fee, subjects
+
+**Kết quả mong đợi:**
+- [ ] Hiển thị tất cả courses đang active
+- [ ] Mỗi course hiển thị: Name, Code, Duration (months), Fee, Department
+- [ ] Thumbnail images hiển thị
+- [ ] Course detail page hoạt động
+- [ ] Subjects của course hiển thị
+- [ ] Filter by department hoạt động
+- [ ] Search functionality hoạt động
+
+**Test thực tế:**
+- [ ] ✅ Passed / ❌ Failed
+- **Ghi chú lỗi:** ________________________________
+
+---
+
+### 1.3 🏛️ TEST DANH SÁCH KHOA
+**Kịch bản:** Visitor xem thông tin các khoa
+
+**Bước thực hiện:**
+1. Truy cập `/Catalog/Departments`
+2. Kiểm tra danh sách departments
+3. Click vào từng department xem chi tiết
+
+**Kết quả mong đợi:**
+- [ ] Hiển thị tất cả departments với descriptions
+- [ ] Faculty count per department
+- [ ] Course count per department
+- [ ] Department detail pages hoạt động
+- [ ] Contact information hiển thị
+
+**Test thực tế:**
+- [ ] ✅ Passed / ❌ Failed
+- **Ghi chú lỗi:** ________________________________
+
+---
+
+### 1.4 👨‍🏫 TEST DANH SÁCH GIẢNG VIÊN
+**Kịch bản:** Visitor xem thông tin giảng viên
+
+**Bước thực hiện:**
+1. Truy cập `/Catalog/Faculty`
+2. Kiểm tra faculty list theo departments
+3. Click vào faculty profile
+
+**Kết quả mong đợi:**
+- [ ] Faculty list hiển thị theo department
+- [ ] Photos hiển thị cho mỗi faculty
+- [ ] Qualifications hiển thị
+- [ ] Contact info (email, phone)
+- [ ] Social media links hoạt động
+- [ ] Bio/expertise areas hiển thị
+
+**Test thực tế:**
+- [ ] ✅ Passed / ❌ Failed
+- **Ghi chú lỗi:** ________________________________
+
+---
+
+### 1.5 🏢 TEST CƠ SỞ VẬT CHẤT
+**Kịch bản:** Visitor xem thông tin facilities
+
+**Bước thực hiện:**
+1. Truy cập `/Catalog/Facilities`
+2. Kiểm tra các facilities: canteen, hostel, library, gym
+
+**Kết quả mong đợi:**
+- [ ] Tất cả facility categories hiển thị
+- [ ] Facility descriptions chi tiết
+- [ ] Photos/virtual tours hoạt động
+- [ ] Operating hours hiển thị
+- [ ] Contact details
+- [ ] Booking/reservation info (nếu có)
+
+**Test thực tế:**
+- [ ] ✅ Passed / ❌ Failed
+- **Ghi chú lỗi:** ________________________________
+
+---
+
+### 1.6 🏆 TEST MERIT LIST
+**Kịch bản:** Visitor xem bảng xếp hạng sinh viên
+
+**Bước thực hiện:**
+1. Truy cập `/Merit`
+2. Kiểm tra danh sách top students
+3. Test sort by score/name/course
+4. Test filter by course/department
+5. Test export PDF
+6. Test export Excel
+
+**Kết quả mong đợi:**
+- [ ] Student rankings hiển thị với score
+- [ ] Sort by score (cao → thấp) hoạt động
+- [ ] Sort by name (A → Z) hoạt động
+- [ ] Sort by course hoạt động
+- [ ] Filter by course hoạt động
+- [ ] Filter by department hoạt động
+- [ ] Export PDF button hoạt động → file tải về
+- [ ] Export Excel button hoạt động → file tải về
+- [ ] Pagination cho large lists
+- [ ] Search by student name hoạt động
+
+**Test thực tế:**
+- [ ] ✅ Passed / ❌ Failed
+- **Export PDF:** [ ] ✅ Success / ❌ Failed
+- **Export Excel:** [ ] ✅ Success / ❌ Failed
+- **Ghi chú lỗi:** ________________________________
+
+---
+
+### 1.7 📞 TEST CONTACT FORM
+**Kịch bản:** Visitor gửi thông tin liên hệ
+
+**Bước thực hiện:**
+1. Truy cập `/Contact`
+2. Điền form: Name, Email, Message
+3. Kiểm tra Google Maps integration
+4. Submit form
+
+**Kết quả mong đợi:**
+- [ ] Form validation hoạt động (required fields)
+- [ ] Email format validation
+- [ ] Message character limits
+- [ ] Google Maps hiển thị địa chỉ college
+- [ ] Form submission thành công
+- [ ] Thank you message hiển thị
+- [ ] Email notification gửi đến admin
+
+**Test thực tế:**
+- [ ] ✅ Passed / ❌ Failed
+- **Validation:** [ ] ✅ Success / ❌ Failed
+- **Email sent:** [ ] ✅ Success / ❌ Failed
+- **Ghi chú lỗi:** ________________________________
+
+---
+
+### 1.8 💬 TEST FEEDBACK FORM
+**Kịch bản:** Visitor gửi feedback với AI sentiment analysis
+
+**Bước thực hiện:**
+1. Truy cập `/Feedback`
+2. Điền form: Name, Email, Rating (1-5), Message
+3. Submit feedback
+4. Kiểm tra AI sentiment analysis
+
+**Kết quả mong đợi:**
+- [ ] Form fields hiển thị đúng
+- [ ] Rating 1-5 stars hoạt động
+- [ ] Message length validation
+- [ ] Form submission thành công
+- [ ] AI sentiment analysis được triggered (log)
+- [ ] Feedback lưu vào database
+- [ ] Thank you confirmation hiển thị
+
+**Test thực tế:**
+- [ ] ✅ Passed / ❌ Failed
+- **AI Analysis:** [ ] ✅ Success / ❌ Failed
+- **Ghi chú lỗi:** ________________________________
+
+---
+
+### 1.9 🔍 TEST CHECK ADMISSION STATUS
+**Kịch bản:** Visitor kiểm tra trạng thái hồ sơ admission
+
+**BƯỚC 1: Nhập StudentID**
+1. Truy cập `/Status/Check`
+2. Nhập StudentID: `ITM123456` (giả lập)
+3. Click "Send Passcode to Email"
+
+**Kết quả BƯỚC 1:**
+- [ ] Form nhập StudentID hiển thị
+- [ ] Validation StudentID format
+- [ ] Button "Send Passcode" hoạt động
+
+**BƯỚC 2: Test OTP System**
+1. Hệ thống gửi 6-digit OTP qua email
+2. Kiểm tra OTP hash được lưu DB
+3. Kiểm tra OTP expiry (5 phút)
+
+**Kết quả BƯỚC 2:**
+- [ ] OTP email được gửi (6 digits)
+- [ ] OTP hash lưu vào database
+- [ ] OTP expiry = 5 minutes từ hiện tại
+- [ ] Message "Passcode sent to email" hiển thị
+
+**BƯỚC 3: Verify Status**
+1. Nhập StudentID + OTP từ email
+2. Click "Check Status"
+3. Xem status hiển thị
+
+**Kết quả BƯỚC 3:**
+- [ ] Form verification hiển thị
+- [ ] OTP validation hoạt động
+- [ ] Invalid OTP → error message
+- [ ] Expired OTP → error message
+- [ ] Valid OTP → hiển thị status:
+  - [ ] **Waiting:** "Application under review"
+  - [ ] **Accepted:** Show Subject Selection + Pay Tuition button
+  - [ ] **Rejected:** Show rejection note
+  - [ ] **Need-Info:** Show admin note + upload thêm docs
+
+**Test thực tế:**
+- [ ] ✅ Passed / ❌ Failed
+- **OTP Email:** [ ] ✅ Sent / ❌ Failed
+- **Status Display:** [ ] ✅ Correct / ❌ Wrong
+- **Ghi chú lỗi:** ________________________________
+
+---
+
+## 👨‍🎓 PHẦN 2: TEST STUDENT (APPLICANT → ENROLLED)
+
+### 2.1 📝 TEST ONLINE ADMISSION FORM
+**Kịch bản:** Student nộp hồ sơ admission online
+
+**BƯỚC 1: Personal Info**
+1. Truy cập `/Admission/Apply`
+2. Điền thông tin cá nhân:
+   - First Name: `Nguyễn`
+   - Last Name: `Văn An`
+   - Email: `nguyenvanan@gmail.com`
+   - Phone: `0123456789`
+
+**BƯỚC 2: Course Selection**
+1. Chọn course từ dropdown
+2. Kiểm tra course details hiển thị
+
+**BƯỚC 3: Previous Education**
+1. Điền thông tin học vấn trước
+2. Qualification, Institution, Year, Grade
+
+**BƯỚC 4: Sports (Optional)**
+1. Check "I participate in sports"
+2. Điền sports details
+
+**BƯỚC 5: Document Upload**
+1. Upload required documents:
+   - Transcript file (PDF)
+   - Identity document (JPG)
+   - Photo (JPG)
+2. Upload optional documents:
+   - Certificate files
+   - Statement of Purpose
+
+**BƯỚC 6: Submit Application**
+1. Click "Submit Application"
+2. Kiểm tra validation
+3. Submit thành công
+
+**Kết quả mong đợi:**
+- [ ] Personal info validation hoạt động
+- [ ] Course dropdown hiển thị tất cả active courses
+- [ ] Previous education fields validate đúng
+- [ ] Sports section optional
+- [ ] File upload validation:
+  - [ ] File type (PDF, JPG, PNG, DOC)
+  - [ ] File size limits (< 50MB total)
+  - [ ] Required vs optional files
+- [ ] Form submission validation tổng thể
+- [ ] StudentID được generate (ITM + 6 digits)
+- [ ] Status được set = "Waiting"
+- [ ] Application confirmation email gửi đi
+- [ ] Documents được lưu vào student folder
+
+**Test thực tế:**
+- [ ] ✅ Passed / ❌ Failed
+- **StudentID Generated:** `________________`
+- **Email Sent:** [ ] ✅ Success / ❌ Failed
+- **Files Uploaded:** [ ] ✅ Success / ❌ Failed
+- **Ghi chú lỗi:** ________________________________
+
+---
+
+### 2.2 📄 TEST DOWNLOAD BLANK FORM
+**Kịch bản:** Student tải form admission trống
+
+**Bước thực hiện:**
+1. Truy cập `/Admission/Apply`
+2. Click "Download Blank Admission Form PDF"
+3. Kiểm tra file download
+
+**Kết quả mong đợi:**
+- [ ] PDF file được generate
+- [ ] File headers đúng định dạng
+- [ ] Download functionality hoạt động
+- [ ] Form structure/layout đúng theo thiết kế
+- [ ] Course options hiển thị trong PDF
+
+**Test thực tế:**
+- [ ] ✅ Passed / ❌ Failed
+- **File Size:** _______ KB
+- **Form Quality:** [ ] ✅ Good / ❌ Poor
+- **Ghi chú lỗi:** ________________________________
+
+---
+
+### 2.3 ✅ TEST SUBJECT SELECTION & PAYMENT
+**Kịch bản:** Accepted student chọn subjects và thanh toán
+
+**Điều kiện tiên quyết:** Student đã được Accepted
+
+**BƯỚC 1: Access Subject Selection**
+1. Login vào hệ thống (nếu có account)
+2. Hoặc dùng StudentID để access
+3. Truy cập Subject Selection page
+
+**BƯỚC 2: Subject Selection**
+1. Kiểm tra Core subjects (pre-selected)
+2. Chọn Optional subjects
+3. Xem total fee calculation
+
+**BƯỚC 3: PayPal Checkout**
+1. Click "Proceed to Payment"
+2. Redirect đến PayPal sandbox
+3. Hoàn tất payment trên PayPal
+
+**Kết quả mong đợi:**
+- [ ] Access control: chỉ accepted students
+- [ ] Core subjects pre-selected và không thể bỏ
+- [ ] Optional subjects có thể chọn/bỏ
+- [ ] Subject fees tính toán đúng
+- [ ] Total amount hiển thị chính xác
+- [ ] PayPal order creation thành công
+- [ ] Redirect to PayPal sandbox hoạt động
+- [ ] PayPal approval URL generate đúng
+
+**Test thực tế:**
+- [ ] ✅ Passed / ❌ Failed
+- **PayPal Integration:** [ ] ✅ Success / ❌ Failed
+- **Fee Calculation:** Correct: [ ] ✅ / ❌
+- **Ghi chú lỗi:** ________________________________
+
+---
+
+### 2.4 💳 TEST PAYPAL PAYMENT WEBHOOK
+**Kịch bản:** PayPal payment completion trigger auto enrollment
+
+**BƯỚC 1: Complete PayPal Payment**
+1. Hoàn tất payment trên PayPal sandbox
+2. PayPal gửi webhook về server
+
+**BƯỚC 2: Webhook Processing**
+1. Server nhận webhook
+2. Validate signature
+3. Process payment completion
+
+**BƯỚC 3: Auto Enrollment**
+1. Student status update → "Enrolled"
+2. Class assignment execution
+3. Teacher assignment
+4. Timetable generation
+5. Student account creation
+6. Login credentials generation
+7. Email notifications
+
+**Kết quả mong đợi:**
+- [ ] Webhook signature validation thành công
+- [ ] Payment completion detected đúng
+- [ ] Student status update → "Enrolled"
+- [ ] Class assignment thực hiện (auto hoặc manual)
+- [ ] Teacher được assign
+- [ ] Timetable được generate
+- [ ] Student account được tạo với:
+  - [ ] Username = email từ admission
+  - [ ] Password = random generate hoặc reset link
+- [ ] Enrollment success email gửi đi với:
+  - [ ] Login credentials
+  - [ ] PDF timetable attachment
+  - [ ] ICS calendar file attachment
+  - [ ] AI-personalized email content
+
+**Test thực tế:**
+- [ ] ✅ Passed / ❌ Failed
+- **Webhook Received:** [ ] ✅ Success / ❌ Failed
+- **Auto Enrollment:** [ ] ✅ Success / ❌ Failed
+- **Account Created:** [ ] ✅ Success / ❌ Failed
+- **Email with Attachments:** [ ] ✅ Success / ❌ Failed
+- **Ghi chú lỗi:** ________________________________
+
+---
+
+### 2.5 📚 TEST STUDENT DASHBOARD (POST-LOGIN)
+**Kịch bản:** Enrolled student truy cập dashboard
+
+**Điều kiện tiên quyết:** Student đã enrolled và có account
+
+**BƯỚC 1: Login**
+1. Truy cập `/Account/Login`
+2. Login bằng credentials từ email
+3. Redirect đến Student dashboard
+
+**BƯỚC 2: Dashboard Overview**
+1. Kiểm tra personal information
+2. Kiểm tra enrolled courses
+3. Kiểm tra current timetable
+4. Kiểm tra subject list
+5. Kiểm tra payment history
+
+**Kết quả mong đợi:**
+- [ ] Authentication required và hoạt động
+- [ ] Student role verification
+- [ ] Dashboard layout professional
+- [ ] Personal information hiển thị đúng
+- [ ] Enrolled courses hiển thị
+- [ ] Current timetable với:
+  - [ ] Days of week
+  - [ ] Time slots
+  - [ ] Subjects
+  - [ ] Rooms
+  - [ ] Teachers
+- [ ] Subject list với details
+- [ ] Payment history với:
+  - [ ] Transaction dates
+  - [ ] Amounts
+  - [ ] Status
+- [ ] Merit list results (nếu có)
+- [ ] Notifications section
+- [ ] Logout functionality
+
+**Test thực tế:**
+- [ ] ✅ Passed / ❌ Failed
+- **Login:** [ ] ✅ Success / ❌ Failed
+- **Dashboard Complete:** [ ] ✅ Success / ❌ Failed
+- **Data Accuracy:** [ ] ✅ Correct / ❌ Wrong
+- **Ghi chú lỗi:** ________________________________
+
+---
+
+## 👨‍💼 PHẦN 3: TEST ADMIN AREA
+
+### 3.1 🏠 TEST ADMIN DASHBOARD
+**Kịch bản:** Admin login và kiểm tra dashboard
+
+**BƯỚC 1: Admin Login**
+1. Truy cập `/Account/Login`
+2. Login: `admin@itmcollege.edu` / `ITMAdmin123!`
+3. Redirect đến Admin dashboard
+
+**BƯỚC 2: Dashboard Statistics**
+1. Kiểm tra statistics widgets
+2. Kiểm tra recent activities
+3. Kiểm tra quick action links
+
+**Kết quả mong đợi:**
+- [ ] Admin authentication thành công
+- [ ] Admin role verification
+- [ ] Dashboard statistics hiển thị:
+  - [ ] Total admissions count
+  - [ ] Total payments amount
+  - [ ] Pending applications count
+  - [ ] Enrolled students count
+  - [ ] Recent activities list
+- [ ] Feedback summary hiển thị
+- [ ] Quick action links hoạt động:
+  - [ ] View Admissions
+  - [ ] Manage Payments
+  - [ ] Generate Reports
+  - [ ] Content Management
+
+**Test thực tế:**
+- [ ] ✅ Passed / ❌ Failed
+- **Statistics Accurate:** [ ] ✅ Success / ❌ Failed
+- **Quick Links Work:** [ ] ✅ Success / ❌ Failed
+- **Ghi chú lỗi:** ________________________________
+
+---
+
+### 3.2 📋 TEST ADMISSIONS MANAGEMENT
+**Kịch bản:** Admin review và approve admissions
+
+**BƯỚC 1: View Applications**
+1. Truy cập `/Admin/Admissions`
+2. Kiểm tra admission applications list
+3. Filter/search applications
+
+**BƯỚC 2: Review Application**
+1. Click vào một application
+2. Xem application details
+3. Download documents
+4. Review thông tin
+
+**BƯỚC 3: Update Status**
+1. Test Accept application
+2. Test Reject with reason
+3. Test Request more info
+4. Test admin notes
+
+**Kết quả mong đợi:**
+- [ ] Admission applications list hiển thị đầy đủ
+- [ ] Application details view comprehensive
+- [ ] Document viewing/download hoạt động
+- [ ] Status update actions:
+  - [ ] **Accept:** Status → Accepted, student nhận email
+  - [ ] **Reject:** Status → Rejected + reason, student nhận email
+  - [ ] **Need Info:** Status → NeedInfo + note, student nhận email
+- [ ] Admin notes functionality
+- [ ] Bulk actions support (nếu có)
+- [ ] Email notifications gửi đi khi status change
+- [ ] Search/filter applications hoạt động
+
+**Test thực tế:**
+- [ ] ✅ Passed / ❌ Failed
+- **Document Download:** [ ] ✅ Success / ❌ Failed
+- **Status Updates:** [ ] ✅ Success / ❌ Failed
+- **Email Notifications:** [ ] ✅ Success / ❌ Failed
+- **Ghi chú lỗi:** ________________________________
+
+---
+
+### 3.3 💰 TEST PAYMENTS MONITORING
+**Kịch bản:** Admin monitor PayPal transactions
+
+**Bước thực hiện:**
+1. Truy cập `/Admin/Payments`
+2. Kiểm tra payment transactions list
+3. View transaction details
+4. Test refund capabilities
+
+**Kết quả mong đợi:**
+- [ ] Payment transactions list đầy đủ
+- [ ] Payment status tracking chính xác
+- [ ] PayPal transaction details hiển thị:
+  - [ ] Order ID
+  - [ ] Capture ID
+  - [ ] Amount
+  - [ ] Currency
+  - [ ] Status
+  - [ ] Completion date
+- [ ] Refund capabilities (nếu implement)
+- [ ] Payment reports generation
+- [ ] Export functionality
+
+**Test thực tế:**
+- [ ] ✅ Passed / ❌ Failed
+- **Transaction Details:** [ ] ✅ Complete / ❌ Incomplete
+- **Refund Function:** [ ] ✅ Works / ❌ Failed / ⚪ N/A
+- **Ghi chú lỗi:** ________________________________
+
+---
+
+### 3.4 🏫 TEST CLASSES CONFIGURATION
+**Kịch bản:** Admin manage class sections và assignments
+
+**BƯỚC 1: View Classes**
+1. Truy cập `/Admin/Classes`
+2. Kiểm tra class sections list
+3. View class details
+
+**BƯỚC 2: Configure Classes**
+1. Edit class capacity
+2. Assign teachers
+3. Configure auto-assignment rules
+4. Manual student assignments
+
+**BƯỚC 3: Timetable Management**
+1. View/edit timetables
+2. Room scheduling
+3. Conflict detection
+
+**Kết quả mong đợi:**
+- [ ] Class sections management interface
+- [ ] Capacity settings editable
+- [ ] Teacher assignments functional
+- [ ] Auto-assignment rules configurable
+- [ ] Manual student assignments possible
+- [ ] Timetable management:
+  - [ ] View current timetables
+  - [ ] Edit time slots
+  - [ ] Room scheduling
+  - [ ] Conflict detection và resolution
+
+**Test thực tế:**
+- [ ] ✅ Passed / ❌ Failed
+- **Auto Assignment:** [ ] ✅ Works / ❌ Failed
+- **Timetable Management:** [ ] ✅ Complete / ❌ Incomplete
+- **Ghi chú lỗi:** ________________________________
+
+---
+
+### 3.5 👨‍🏫 TEST FACULTY MANAGEMENT
+**Kịch bản:** Admin manage faculty members
+
+**BƯỚC 1: View Faculty**
+1. Truy cập `/Admin/Faculty`
+2. Kiểm tra faculty list
+3. Filter by department
+
+**BƯỚC 2: Add New Faculty**
+1. Click "Add New Faculty"
+2. Điền form: Name, Department, Email, Title, etc.
+3. Upload photo
+4. Add qualifications
+5. Add contact info và social media
+6. Save faculty
+
+**BƯỚC 3: Edit Faculty**
+1. Click Edit trên faculty member
+2. Update thông tin
+3. Save changes
+
+**BƯỚC 4: Delete Faculty**
+1. Click Delete (with confirmation)
+2. Confirm deletion
+
+**Kết quả mong đợi:**
+- [ ] Faculty list view đầy đủ
+- [ ] Add new faculty form hoạn toàn:
+  - [ ] All required fields validate
+  - [ ] Photo upload successful
+  - [ ] Department assignment
+  - [ ] Subject assignments
+  - [ ] Contact information
+  - [ ] Social media links
+- [ ] Edit faculty functionality
+- [ ] Delete faculty với confirmation
+- [ ] Faculty profile pages update
+
+**Test thực tế:**
+- [ ] ✅ Passed / ❌ Failed
+- **CRUD Operations:** [ ] ✅ All Work / ❌ Some Failed
+- **Photo Upload:** [ ] ✅ Success / ❌ Failed
+- **Ghi chú lỗi:** ________________________________
+
+---
+
+### 3.6 📚 TEST COURSES & DEPARTMENTS MANAGEMENT
+**Kịch bản:** Admin manage academic structure
+
+**BƯỚC 1: Departments Management**
+1. Truy cập `/Admin/Departments`
+2. Add new department
+3. Edit existing department
+4. Delete department (nếu không có courses)
+
+**BƯỚC 2: Courses Management**
+1. Truy cập `/Admin/Courses`
+2. Add new course với:
+   - Code, Name, Duration, Fee
+   - Department assignment
+   - Course description
+   - Thumbnail upload
+3. Edit existing course
+4. Activate/Deactivate course
+
+**BƯỚC 3: Subjects Management**
+1. Manage subjects của course
+2. Set Core vs Optional subjects
+3. Subject fees management
+
+**Kết quả mong đợi:**
+- [ ] Departments CRUD operations hoạt động
+- [ ] Courses CRUD operations hoạt động:
+  - [ ] Course-Department relationships
+  - [ ] Fee management
+  - [ ] Thumbnail upload
+  - [ ] Course activation/deactivation
+- [ ] Subject management:
+  - [ ] Core vs Optional designation
+  - [ ] Subject fees
+  - [ ] Prerequisites setup
+- [ ] Data integrity maintained
+
+**Test thực tế:**
+- [ ] ✅ Passed / ❌ Failed
+- **Departments CRUD:** [ ] ✅ Success / ❌ Failed
+- **Courses CRUD:** [ ] ✅ Success / ❌ Failed
+- **Subjects Management:** [ ] ✅ Success / ❌ Failed
+- **Ghi chú lỗi:** ________________________________
+
+---
+
+### 3.7 📝 TEST CONTENT MANAGEMENT
+**Kịch bản:** Admin manage website content
+
+**BƯỚC 1: Events Management**
+1. Truy cập `/Admin/Content/Events`
+2. Add new event
+3. Edit existing event
+4. Delete event
+
+**BƯỚC 2: Achievements Management**
+1. Manage achievements list
+2. Add/edit/delete achievements
+
+**BƯỚC 3: Facilities Management**
+1. Manage facilities information
+2. Update descriptions và photos
+
+**BƯỚC 4: Merit List Management**
+1. Manage merit list entries
+2. Publish/unpublish results
+
+**Kết quả mong đợi:**
+- [ ] Events management:
+  - [ ] Add/edit/delete events
+  - [ ] Event scheduling
+  - [ ] Image uploads
+  - [ ] Content publishing
+- [ ] Achievements management complete
+- [ ] Facilities management với descriptions
+- [ ] Merit list management:
+  - [ ] Score input
+  - [ ] Publishing control
+  - [ ] Export functionality
+
+**Test thực tế:**
+- [ ] ✅ Passed / ❌ Failed
+- **Events Management:** [ ] ✅ Complete / ❌ Incomplete
+- **Content Publishing:** [ ] ✅ Works / ❌ Failed
+- **Ghi chú lỗi:** ________________________________
+
+---
+
+### 3.8 💬 TEST FEEDBACK ANALYSIS
+**Kịch bản:** Admin view feedback với AI analysis
+
+**Bước thực hiện:**
+1. Truy cập `/Admin/Feedback`
+2. Kiểm tra feedback list
+3. View AI sentiment analysis
+4. Read AI summaries
+5. Filter feedback by sentiment
+6. Respond to feedback (nếu có)
+
+**Kết quả mong đợi:**
+- [ ] Feedback list view comprehensive
+- [ ] Sentiment analysis hiển thị (Positive/Negative/Neutral)
+- [ ] AI summary generation hoạt động
+- [ ] Feedback filtering by:
+  - [ ] Sentiment
+  - [ ] Date range
+  - [ ] Rating
+- [ ] Response management (nếu implement)
+- [ ] Analytics dashboard cho feedback trends
+
+**Test thực tế:**
+- [ ] ✅ Passed / ❌ Failed
+- **AI Analysis Display:** [ ] ✅ Works / ❌ Failed
+- **Filtering:** [ ] ✅ Works / ❌ Failed
+- **Ghi chú lỗi:** ________________________________
+
+---
+
+### 3.9 📊 TEST REPORTS GENERATION
+**Kịch bản:** Admin generate và export reports
+
+**BƯỚC 1: Admissions Report**
+1. Truy cập `/Admin/Reports`
+2. Select "Admissions Report"
+3. Set date range
+4. Generate PDF report
+5. Generate Excel report
+
+**BƯỚC 2: Payments Report**
+1. Select "Payments Report"
+2. Set date range
+3. Generate PDF report
+4. Generate Excel report
+
+**BƯỚC 3: Merit List Report**
+1. Select "Merit List Report"
+2. Choose course filter
+3. Generate PDF report
+4. Generate Excel report
+
+**BƯỚC 4: Enrolled Students Report**
+1. Select "Enrolled Students Report"
+2. Choose course filter
+3. Generate PDF report
+4. Generate Excel report
+
+**Kết quả mong đợi:**
+- [ ] **Admissions Report:**
+  - [ ] PDF export với data chính xác
+  - [ ] Excel export với formatting
+  - [ ] Date filtering hoạt động
+  - [ ] Chart/graphs (nếu có)
+- [ ] **Payments Report:**
+  - [ ] Revenue calculations đúng
+  - [ ] Transaction details đầy đủ
+  - [ ] Export files quality tốt
+- [ ] **Merit List Report:**
+  - [ ] Rankings chính xác
+  - [ ] Course filtering
+  - [ ] Professional formatting
+- [ ] **Enrolled Students Report:**
+  - [ ] Student data complete
+  - [ ] Contact information
+  - [ ] Course enrollment details
+- [ ] **General:**
+  - [ ] Custom date ranges
+  - [ ] Report scheduling (nếu có)
+  - [ ] File download successful
+
+**Test thực tế:**
+- **Admissions Report:**
+  - PDF: [ ] ✅ Success / ❌ Failed
+  - Excel: [ ] ✅ Success / ❌ Failed
+- **Payments Report:**
+  - PDF: [ ] ✅ Success / ❌ Failed
+  - Excel: [ ] ✅ Success / ❌ Failed
+- **Merit List Report:**
+  - PDF: [ ] ✅ Success / ❌ Failed
+  - Excel: [ ] ✅ Success / ❌ Failed
+- **Enrolled Students Report:**
+  - PDF: [ ] ✅ Success / ❌ Failed
+  - Excel: [ ] ✅ Success / ❌ Failed
+
+**File Quality Check:**
+- [ ] PDF có proper headers/footers
+- [ ] Excel có color formatting
+- [ ] Data không bị truncate
+- [ ] Charts/graphs render correctly (nếu có)
+
+**Ghi chú lỗi:** ________________________________
+
+---
+
+## 🔧 PHẦN 4: TEST TECHNICAL INTEGRATIONS
+
+### 4.1 📧 TEST EMAIL SYSTEM
+**Kịch bản:** Test toàn bộ email functionality
+
+**BƯỚC 1: SMTP Configuration Test**
+1. Kiểm tra SMTP settings trong appsettings.json
+2. Test SMTP connection
+3. Send test email
+
+**BƯỚC 2: Email Templates Test**
+1. Test email template rendering
+2. Test AI-powered email generation
+3. Test variable substitution
+
+**BƯỚC 3: Email Workflows Test**
+1. Application Confirmation Email
+2. Admission Status Update Emails (Accepted/Rejected/NeedInfo)
+3. Payment Confirmation Email
+4. Enrollment Success Email với attachments
+5. OTP Status Check Email
+
+**Kết quả mong đợi:**
+- [ ] **SMTP Configuration:**
+  - [ ] Connection successful
+  - [ ] Authentication works
+  - [ ] Email delivery confirmed
+- [ ] **Email Templates:**
+  - [ ] Template rendering works
+  - [ ] AI personalization functional
+  - [ ] Variable substitution accurate
+- [ ] **Email Workflows:**
+  - [ ] Application Confirmation sent
+  - [ ] Status update emails sent với đúng template
+  - [ ] Payment confirmation với transaction details
+  - [ ] Enrollment email với PDF/ICS attachments
+  - [ ] OTP emails với correct passcode
+- [ ] **Email Logging:**
+  - [ ] All emails logged to database
+  - [ ] Success/failure tracking
+  - [ ] Error handling functional
+
+**Test thực tế:**
+- **SMTP:** [ ] ✅ Works / ❌ Failed
+- **Templates:** [ ] ✅ Works / ❌ Failed
+- **AI Personalization:** [ ] ✅ Works / ❌ Failed
+- **Attachments:** [ ] ✅ Works / ❌ Failed
+- **Email Logging:** [ ] ✅ Works / ❌ Failed
+- **Ghi chú lỗi:** ________________________________
+
+---
+
+### 4.2 🤖 TEST OPENAI INTEGRATION
+**Kịch bản:** Test AI features
+
+**BƯỚC 1: Configuration Test**
+1. Kiểm tra OpenAI API key
+2. Test model availability (gpt-4o-mini)
+3. Test API connection
+
+**BƯỚC 2: Email AI Test**
+1. Generate AI-powered email content
+2. Test email personalization
+3. Test different email types
+
+**BƯỚC 3: Feedback AI Test**
+1. Submit feedback với different sentiments
+2. Test sentiment analysis
+3. Test summary generation
+
+**Kết quả mong đợi:**
+- [ ] **API Configuration:**
+  - [ ] API key valid
+  - [ ] Model accessible
+  - [ ] Rate limiting working
+- [ ] **Email AI:**
+  - [ ] Personalized content generation
+  - [ ] Different tones for different email types
+  - [ ] Fallback to static templates khi AI fails
+- [ ] **Feedback AI:**
+  - [ ] Accurate sentiment detection
+  - [ ] Meaningful summary generation
+  - [ ] Multiple languages support (nếu có)
+- [ ] **Error Handling:**
+  - [ ] API failures handled gracefully
+  - [ ] Token usage monitoring
+  - [ ] Timeout handling
+
+**Test Cases Specific:**
+
+**Positive Feedback Test:**
+- Input: "ITM College is amazing! Great teachers and facilities."
+- Expected: Sentiment = "Positive", Summary = highlights positive aspects
+
+**Negative Feedback Test:**
+- Input: "Very disappointed with the service and course quality."
+- Expected: Sentiment = "Negative", Summary = identifies issues
+
+**Neutral Feedback Test:**
+- Input: "The course is okay, some parts good, some need improvement."
+- Expected: Sentiment = "Neutral", Summary = balanced analysis
+
+**Test thực tế:**
+- **API Connection:** [ ] ✅ Success / ❌ Failed
+- **Email AI:** [ ] ✅ Works / ❌ Failed
+- **Sentiment Analysis:** [ ] ✅ Accurate / ❌ Inaccurate
+- **Positive Test:** [ ] ✅ Correct / ❌ Wrong
+- **Negative Test:** [ ] ✅ Correct / ❌ Wrong
+- **Neutral Test:** [ ] ✅ Correct / ❌ Wrong
+- **Ghi chú lỗi:** ________________________________
+
+---
+
+### 4.3 💳 TEST PAYPAL INTEGRATION
+**Kịch bản:** Test toàn bộ PayPal workflow
+
+**BƯỚC 1: Configuration Test**
+1. Kiểm tra PayPal sandbox credentials
+2. Test PayPal SDK initialization
+3. Verify webhook endpoint setup
+
+**BƯỚC 2: Order Creation Test**
+1. Create PayPal order cho tuition payment
+2. Verify order details
+3. Test redirect to PayPal
+
+**BƯỚC 3: Payment Flow Test**
+1. Complete payment on PayPal sandbox
+2. Test return to application
+3. Verify payment capture
+
+**BƯỚC 4: Webhook Test**
+1. PayPal sends webhook notification
+2. Test webhook signature verification
+3. Test payment completion processing
+4. Test auto-enrollment trigger
+
+**Kết quả mong đợi:**
+- [ ] **Configuration:**
+  - [ ] Sandbox credentials valid
+  - [ ] SDK initialization successful
+  - [ ] Webhook URL accessible từ PayPal
+- [ ] **Order Creation:**
+  - [ ] Orders created với correct amounts
+  - [ ] Currency handling (USD/VND)
+  - [ ] Item descriptions accurate
+- [ ] **Payment Flow:**
+  - [ ] PayPal redirect works
+  - [ ] Payment completion successful
+  - [ ] Return URL handling
+- [ ] **Webhook Processing:**
+  - [ ] Signature verification works
+  - [ ] Payment events processed correctly
+  - [ ] Auto-enrollment triggered
+  - [ ] Transaction logging complete
+- [ ] **Error Handling:**
+  - [ ] Failed payments handled
+  - [ ] Duplicate webhook protection
+  - [ ] Refund capabilities (nếu implement)
+
+**Test thực tế:**
+- **Configuration:** [ ] ✅ Success / ❌ Failed
+- **Order Creation:** [ ] ✅ Success / ❌ Failed
+- **Payment Flow:** [ ] ✅ Complete / ❌ Failed
+- **Webhook Processing:** [ ] ✅ Success / ❌ Failed
+- **Auto Enrollment:** [ ] ✅ Triggered / ❌ Failed
+- **Ghi chú lỗi:** ________________________________
+
+---
+
+### 4.4 📁 TEST FILE UPLOAD SYSTEM
+**Kịch bản:** Test file upload và management
+
+**BƯỚC 1: File Validation Test**
+1. Upload different file types
+2. Test file size limits
+3. Test invalid file types
+
+**BƯỚC 2: Security Test**
+1. Upload malicious files (test rejection)
+2. Test file path security
+3. Test access permissions
+
+**BƯỚC 3: Storage Test**
+1. Verify file organization
+2. Test file retrieval
+3. Test cleanup processes
+
+**File Type Tests:**
+- [ ] **Valid PDFs:** [ ] ✅ Accepted / ❌ Rejected
+- [ ] **Valid Images (JPG/PNG):** [ ] ✅ Accepted / ❌ Rejected
+- [ ] **Valid Documents (DOC/DOCX):** [ ] ✅ Accepted / ❌ Rejected
+- [ ] **Invalid Extensions (.exe):** [ ] ✅ Rejected / ❌ Accepted
+- [ ] **Large Files (>50MB):** [ ] ✅ Rejected / ❌ Accepted
+- [ ] **Empty Files:** [ ] ✅ Rejected / ❌ Accepted
+
+**Security Tests:**
+- [ ] **Script Files (.js/.php):** [ ] ✅ Rejected / ❌ Accepted
+- [ ] **Path Traversal Attempts:** [ ] ✅ Blocked / ❌ Allowed
+- [ ] **File Access Permissions:** [ ] ✅ Secure / ❌ Insecure
+
+**Storage Tests:**
+- [ ] **File Organization:** [ ] ✅ Proper / ❌ Messy
+- [ ] **File Retrieval:** [ ] ✅ Works / ❌ Failed
+- [ ] **Cleanup Old Files:** [ ] ✅ Works / ❌ N/A
+
+**Test thực tế:**
+- **File Validation:** [ ] ✅ Complete / ❌ Incomplete
+- **Security:** [ ] ✅ Secure / ❌ Vulnerable
+- **Storage Management:** [ ] ✅ Good / ❌ Poor
+- **Ghi chú lỗi:** ________________________________
+
+---
+
+### 4.5 🔒 TEST OTP RATE LIMITING SYSTEM
+**Kịch bản:** Test enhanced OTP security
+
+**BƯỚC 1: Normal OTP Request**
+1. Request OTP for valid StudentID
+2. Verify OTP email sent
+3. Verify OTP expiry time
+
+**BƯỚC 2: Rate Limiting Test**
+1. Request OTP 5 lần trong 1 giờ (limit reached)
+2. Try 6th request (should be blocked)
+3. Test hourly reset
+
+**BƯỚC 3: Failed Attempts Test**
+1. Enter wrong OTP 3 lần liên tiếp
+2. Verify cooldown period activated
+3. Test cooldown time (15 minutes)
+
+**BƯỚC 4: Daily Limit Test**
+1. Exceed daily limit (20 requests)
+2. Verify daily blocking
+3. Test daily reset
+
+**Kết quả mong đợi:**
+- [ ] **Normal Operation:**
+  - [ ] OTP sent successfully
+  - [ ] 6-digit format
+  - [ ] 5-minute expiry working
+  - [ ] Hash storage secure
+- [ ] **Rate Limiting:**
+  - [ ] Hourly limit (5 requests) enforced
+  - [ ] Daily limit (20 requests) enforced
+  - [ ] Limit messages user-friendly
+- [ ] **Cooldown System:**
+  - [ ] 3 failed attempts trigger cooldown
+  - [ ] 15-minute cooldown enforced
+  - [ ] Cooldown messages accurate
+- [ ] **Security Features:**
+  - [ ] IP address tracking
+  - [ ] User agent logging
+  - [ ] Attempt logging to database
+- [ ] **Reset Functions:**
+  - [ ] Hourly limits reset correctly
+  - [ ] Daily limits reset correctly
+  - [ ] Cooldown periods expire correctly
+
+**Test thực tế:**
+- **Normal OTP:** [ ] ✅ Works / ❌ Failed
+- **Hourly Limit:** [ ] ✅ Enforced / ❌ Bypassed
+- **Daily Limit:** [ ] ✅ Enforced / ❌ Bypassed
+- **Cooldown System:** [ ] ✅ Works / ❌ Failed
+- **Security Logging:** [ ] ✅ Complete / ❌ Incomplete
+- **Ghi chú lỗi:** ________________________________
+
+---
+
+## 🎯 PHẦN 5: TEST PERFORMANCE & LOAD
+
+### 5.1 ⚡ TEST PERFORMANCE BASICS
+**Kịch bản:** Test basic performance metrics
+
+**Page Load Tests:**
+1. **Home Page:** Time to load completely
+2. **Courses Page:** Load time với images
+3. **Merit List:** Load time với large data
+4. **Admin Dashboard:** Load time với statistics
+
+**Database Performance:**
+1. **Admission Form:** Submit time
+2. **Search Functions:** Response time
+3. **Report Generation:** Processing time
+4. **File Uploads:** Upload speed
+
+**Expected Performance:**
+- [ ] **Page Loads:** < 3 seconds each
+- [ ] **Form Submissions:** < 2 seconds
+- [ ] **Search Results:** < 1 second
+- [ ] **File Uploads:** < 30 seconds for large files
+- [ ] **Report Generation:** < 15 seconds for PDF/Excel
+
+**Test Results:**
+- **Home Page:** _______ seconds
+- **Courses Page:** _______ seconds
+- **Merit List:** _______ seconds
+- **Admin Dashboard:** _______ seconds
+- **Form Submit:** _______ seconds
+- **Search:** _______ seconds
+- **Report Gen:** _______ seconds
+- **File Upload:** _______ seconds
+
+**Overall Performance:** [ ] ✅ Good / ⚠️ Acceptable / ❌ Poor
+
+---
+
+### 5.2 👥 TEST CONCURRENT USERS
+**Kịch bản:** Test multiple users simultaneously
+
+**Test Setup:**
+1. Mở 5-10 browser tabs/windows
+2. Simulate different user types:
+   - 3 Guests browsing
+   - 2 Students applying
+   - 1 Admin managing
+
+**Concurrent Actions:**
+1. **Multiple Admissions:** Submit applications đồng thời
+2. **Multiple Status Checks:** OTP requests đồng thời
+3. **Multiple Reports:** Generate reports đồng thời
+4. **Database Stress:** Multiple read/write operations
+
+**Expected Results:**
+- [ ] **No Conflicts:** Data integrity maintained
+- [ ] **Performance:** Response times reasonable
+- [ ] **Stability:** No crashes hoặc errors
+- [ ] **Resource Usage:** Memory/CPU stable
+
+**Test Results:**
+- **Concurrent Admissions:** [ ] ✅ Stable / ❌ Conflicts
+- **Concurrent OTP:** [ ] ✅ Stable / ❌ Errors
+- **Concurrent Reports:** [ ] ✅ Stable / ❌ Slow
+- **Overall Stability:** [ ] ✅ Good / ⚠️ Some Issues / ❌ Unstable
+
+**Ghi chú lỗi:** ________________________________
+
+---
+
+## 🛡️ PHẦN 6: TEST SECURITY
+
+### 6.1 🔐 TEST AUTHENTICATION & AUTHORIZATION
+**Kịch bản:** Test security measures
+
+**Authentication Tests:**
+1. **Valid Login:** Correct credentials
+2. **Invalid Login:** Wrong password
+3. **Account Lockout:** Multiple failed attempts
+4. **Password Requirements:** Complexity validation
+
+**Authorization Tests:**
+1. **Admin Area Access:** Require Admin role
+2. **Student Area Access:** Require Student role
+3. **Direct URL Access:** Protected endpoints
+4. **Role-based Features:** Function restrictions
+
+**Session Security:**
+1. **Session Timeout:** Automatic logout
+2. **Session Hijacking:** Protection measures
+3. **CSRF Protection:** Token validation
+
+**Kết quả mong đợi:**
+- [ ] **Authentication:**
+  - [ ] Valid logins work
+  - [ ] Invalid logins rejected
+  - [ ] Account lockout after 5 failed attempts
+  - [ ] Password complexity enforced
+- [ ] **Authorization:**
+  - [ ] Admin areas require Admin role
+  - [ ] Student areas require Student role
+  - [ ] Direct URL access blocked correctly
+  - [ ] Features restricted by role
+- [ ] **Session Security:**
+  - [ ] Sessions timeout appropriately
+  - [ ] CSRF tokens validated
+  - [ ] Session data secure
+
+**Test thực tế:**
+- **Authentication:** [ ] ✅ Secure / ❌ Vulnerable
+- **Authorization:** [ ] ✅ Proper / ❌ Bypassed
+- **Session Security:** [ ] ✅ Good / ❌ Weak
+- **Ghi chú lỗi:** ________________________________
+
+---
+
+### 6.2 🛡️ TEST INPUT VALIDATION & SECURITY
+**Kịch bản:** Test input security
+
+**SQL Injection Tests:**
+1. Admission form với malicious input
+2. Search fields với SQL injection attempts
+3. Login forms với injection attempts
+
+**XSS Tests:**
+1. Script tags trong form fields
+2. JavaScript execution attempts
+3. HTML injection tests
+
+**File Upload Security:**
+1. Malicious file uploads
+2. Path traversal attempts
+3. File type spoofing
+
+**Test Cases:**
+
+**SQL Injection Attempts:**
+- Input: `'; DROP TABLE Admissions; --`
+- Expected: Input rejected, tables safe
+
+**XSS Attempts:**
+- Input: `<script>alert('xss')</script>`
+- Expected: Script tags escaped, no execution
+
+**File Upload Attacks:**
+- File: `malware.exe` renamed to `document.pdf`
+- Expected: File rejected based on content
+
+**Kết quả mong đợi:**
+- [ ] **SQL Injection:** All attempts blocked
+- [ ] **XSS:** Scripts properly escaped
+- [ ] **File Security:** Malicious files rejected
+- [ ] **Input Sanitization:** All inputs cleaned
+- [ ] **Error Messages:** No sensitive info leaked
+
+**Test thực tế:**
+- **SQL Injection Protection:** [ ] ✅ Protected / ❌ Vulnerable
+- **XSS Protection:** [ ] ✅ Protected / ❌ Vulnerable
+- **File Upload Security:** [ ] ✅ Secure / ❌ Vulnerable
+- **Input Validation:** [ ] ✅ Complete / ❌ Incomplete
+- **Ghi chú lỗi:** ________________________________
+
+---
+
+## 📊 PHẦN 7: TEST DATA INTEGRITY & BACKUP
+
+### 7.1 🗄️ TEST DATABASE INTEGRITY
+**Kịch bản:** Test data consistency và integrity
+
+**Concurrency Tests:**
+1. **Simultaneous Admissions:** Multiple students apply cùng lúc
+2. **Payment Conflicts:** Multiple payments for same student
+3. **Class Capacity:** Enrollment beyond capacity limits
+
+**Data Validation Tests:**
+1. **Required Fields:** Cannot be null
+2. **Data Types:** Correct formats enforced
+3. **Relationships:** Foreign key constraints
+4. **Business Rules:** Logic validation
+
+**Transaction Tests:**
+1. **Payment Processing:** All-or-nothing transactions
+2. **Enrollment Process:** Rollback on failure
+3. **Data Updates:** Atomic operations
+
+**Kết quả mong đợi:**
+- [ ] **Concurrency:**
+  - [ ] No duplicate StudentIDs
+  - [ ] Payment conflicts resolved
+  - [ ] Class capacity enforced
+- [ ] **Data Validation:**
+  - [ ] Required fields enforced
+  - [ ] Data types validated
+  - [ ] Relationships maintained
+- [ ] **Transactions:**
+  - [ ] Payment atomicity maintained
+  - [ ] Enrollment rollback works
+  - [ ] Data consistency preserved
+
+**Test thực tế:**
+- **Concurrency Handling:** [ ] ✅ Good / ❌ Poor
+- **Data Validation:** [ ] ✅ Complete / ❌ Incomplete
+- **Transaction Integrity:** [ ] ✅ Maintained / ❌ Broken
+- **Ghi chú lỗi:** ________________________________
+
+---
+
+### 7.2 💾 TEST BACKUP & RECOVERY
+**Kịch bản:** Test data backup và recovery procedures
+
+**Backup Tests:**
+1. **Database Backup:** Create full backup
+2. **File Backup:** Document uploads backup
+3. **Configuration Backup:** Settings backup
+
+**Recovery Tests:**
+1. **Data Recovery:** Restore from backup
+2. **Point-in-time Recovery:** Restore to specific time
+3. **Partial Recovery:** Restore specific tables
+
+**Note:** Chỉ test trong development environment
+
+**Kết quả mong đợi:**
+- [ ] **Backup Creation:**
+  - [ ] Database backup successful
+  - [ ] File backup includes all uploads
+  - [ ] Configuration properly backed up
+- [ ] **Recovery Process:**
+  - [ ] Full restore successful
+  - [ ] Data integrity maintained after restore
+  - [ ] Application functions post-recovery
+
+**Test thực tế:**
+- **Backup Process:** [ ] ✅ Works / ❌ Failed / ⚪ N/A
+- **Recovery Process:** [ ] ✅ Works / ❌ Failed / ⚪ N/A
+- **Data Integrity:** [ ] ✅ Maintained / ❌ Corrupted / ⚪ N/A
+- **Ghi chú:** ________________________________
+
+---
+
+## 📱 PHẦN 8: TEST MOBILE & RESPONSIVE
+
+### 8.1 📱 TEST MOBILE RESPONSIVENESS
+**Kịch bản:** Test trên different screen sizes
+
+**Device Tests:**
+1. **Mobile Portrait (320px-767px)**
+2. **Mobile Landscape (768px-1023px)**
+3. **Tablet Portrait (768px-1023px)**
+4. **Tablet Landscape (1024px-1199px)**
+5. **Desktop (1200px+)**
+
+**Key Pages to Test:**
+1. **Home Page:** Layout và navigation
+2. **Admission Form:** Form usability
+3. **Merit List:** Table responsiveness
+4. **Admin Dashboard:** Dashboard layout
+
+**Navigation Tests:**
+1. **Mobile Menu:** Hamburger menu functionality
+2. **Touch Interactions:** Button sizes và spacing
+3. **Form Input:** Mobile keyboard compatibility
+
+**Kết quả mong đợi:**
+- [ ] **Layout Adaptation:**
+  - [ ] Content fits screen width
+  - [ ] No horizontal scrolling
+  - [ ] Readable text sizes
+- [ ] **Navigation:**
+  - [ ] Mobile menu works
+  - [ ] Touch targets appropriate size (44px+)
+  - [ ] Gestures work correctly
+- [ ] **Forms:**
+  - [ ] Input fields accessible
+  - [ ] Keyboard doesn't block content
+  - [ ] Validation messages visible
+- [ ] **Performance:**
+  - [ ] Fast loading on mobile networks
+  - [ ] Images optimized for mobile
+
+**Test Results by Device:**
+- **Mobile Portrait:** [ ] ✅ Good / ⚠️ Usable / ❌ Poor
+- **Mobile Landscape:** [ ] ✅ Good / ⚠️ Usable / ❌ Poor
+- **Tablet Portrait:** [ ] ✅ Good / ⚠️ Usable / ❌ Poor
+- **Tablet Landscape:** [ ] ✅ Good / ⚠️ Usable / ❌ Poor
+- **Desktop:** [ ] ✅ Good / ⚠️ Usable / ❌ Poor
+
+**Ghi chú lỗi:** ________________________________
+
+---
+
+### 8.2 🌐 TEST BROWSER COMPATIBILITY
+**Kịch bản:** Test across different browsers
+
+**Browser Tests:**
+1. **Chrome (Latest)**
+2. **Firefox (Latest)**
+3. **Safari (Latest)**
+4. **Edge (Latest)**
+5. **Mobile Safari (iOS)**
+6. **Chrome Mobile (Android)**
+
+**Feature Tests per Browser:**
+1. **Basic Functionality:** All features work
+2. **JavaScript:** Interactive elements
+3. **CSS:** Styling consistency
+4. **File Uploads:** Upload functionality
+5. **Payment Flow:** PayPal integration
+
+**Kết quả mong đợi:**
+- [ ] **Cross-browser Compatibility:**
+  - [ ] All features functional
+  - [ ] Consistent appearance
+  - [ ] No JavaScript errors
+  - [ ] File uploads work
+  - [ ] Payment integration works
+
+**Test Results by Browser:**
+- **Chrome:** [ ] ✅ Perfect / ⚠️ Minor Issues / ❌ Major Issues
+- **Firefox:** [ ] ✅ Perfect / ⚠️ Minor Issues / ❌ Major Issues
+- **Safari:** [ ] ✅ Perfect / ⚠️ Minor Issues / ❌ Major Issues
+- **Edge:** [ ] ✅ Perfect / ⚠️ Minor Issues / ❌ Major Issues
+- **Mobile Safari:** [ ] ✅ Perfect / ⚠️ Minor Issues / ❌ Major Issues
+- **Chrome Mobile:** [ ] ✅ Perfect / ⚠️ Minor Issues / ❌ Major Issues
+
+**Ghi chú lỗi:** ________________________________
+
+---
+
+## ✅ PHẦN 9: COMPREHENSIVE TEST SUMMARY
+
+### 9.1 📋 TEST COMPLETION CHECKLIST
+
+**Guest/Public Area Tests:**
+- [ ] Home Page ✅/❌
+- [ ] Courses Catalog ✅/❌
+- [ ] Departments ✅/❌
+- [ ] Faculty ✅/❌
+- [ ] Facilities ✅/❌
+- [ ] Merit List ✅/❌
+- [ ] Contact Form ✅/❌
+- [ ] Feedback Form ✅/❌
+- [ ] Admission Status Check ✅/❌
+
+**Student Area Tests:**
+- [ ] Online Admission Form ✅/❌
+- [ ] Download Blank Form ✅/❌
+- [ ] Subject Selection & Payment ✅/❌
+- [ ] PayPal Payment Webhook ✅/❌
+- [ ] Student Dashboard ✅/❌
+
+**Admin Area Tests:**
+- [ ] Admin Dashboard ✅/❌
+- [ ] Admissions Management ✅/❌
+- [ ] Payments Monitoring ✅/❌
+- [ ] Classes Configuration ✅/❌
+- [ ] Faculty Management ✅/❌
+- [ ] Courses & Departments ✅/❌
+- [ ] Content Management ✅/❌
+- [ ] Feedback Analysis ✅/❌
+- [ ] Reports Generation ✅/❌
+
+**Technical Integration Tests:**
+- [ ] Email System ✅/❌
+- [ ] OpenAI Integration ✅/❌
+- [ ] PayPal Integration ✅/❌
+- [ ] File Upload System ✅/❌
+- [ ] OTP Rate Limiting ✅/❌
+
+**Performance & Security Tests:**
+- [ ] Performance Basics ✅/❌
+- [ ] Concurrent Users ✅/❌
+- [ ] Authentication & Authorization ✅/❌
+- [ ] Input Validation & Security ✅/❌
+- [ ] Data Integrity ✅/❌
+- [ ] Mobile Responsiveness ✅/❌
+- [ ] Browser Compatibility ✅/❌
+
+---
+
+### 9.2 🎯 OVERALL SYSTEM ASSESSMENT
+
+**Functionality Score:**
+- **Core Features Working:** _____ / 25 (100%)
+- **Advanced Features Working:** _____ / 15 (100%)
+- **Integration Features Working:** _____ / 10 (100%)
+
+**Quality Score:**
+- **Performance:** [ ] Excellent / [ ] Good / [ ] Acceptable / [ ] Poor
+- **Security:** [ ] Excellent / [ ] Good / [ ] Acceptable / [ ] Poor
+- **Usability:** [ ] Excellent / [ ] Good / [ ] Acceptable / [ ] Poor
+- **Reliability:** [ ] Excellent / [ ] Good / [ ] Acceptable / [ ] Poor
+
+**Critical Issues Found:**
+1. ________________________________
+2. ________________________________
+3. ________________________________
+
+**Minor Issues Found:**
+1. ________________________________
+2. ________________________________
+3. ________________________________
+
+**Recommendations:**
+1. ________________________________
+2. ________________________________
+3. ________________________________
+
+---
+
+### 9.3 🚀 PRODUCTION READINESS ASSESSMENT
+
+**READY FOR PRODUCTION:** [ ] YES / [ ] NO / [ ] WITH FIXES
+
+**Required Before Production:**
+- [ ] Fix all critical issues
+- [ ] Performance optimization
+- [ ] Security hardening
+- [ ] Backup procedures setup
+- [ ] Monitoring setup
+- [ ] Documentation complete
+
+**Confidence Level:**
+- **Developer Confidence:** _____ % (0-100%)
+- **Test Coverage:** _____ % (0-100%)
+- **Business Logic Accuracy:** _____ % (0-100%)
+
+**Final Recommendation:**
+_______________________________________________
+_______________________________________________
+_______________________________________________
+
+---
+
+## 🏁 TEST EXECUTION INSTRUCTIONS
+
+### Cách Sử Dụng File Test Này:
+
+1. **In File Test:** Print file này ra hoặc mở trên máy tính khác
+2. **Thực Hiện Từng Bước:** Follow từng kịch bản một cách chi tiết
+3. **Ghi Kết Quả:** Tick ✅ hoặc ❌ cho mỗi test case
+4. **Ghi Chú Lỗi:** Note down chi tiết mọi issue tìm thấy
+5. **Screenshot Lỗi:** Chụp màn hình các lỗi để debug sau
+6. **Report Final:** Tổng hợp kết quả ở cuối file
+
+### Test Data Cần Chuẩn Bị:
+
+**Sample StudentIDs for Testing:**
+- `ITM123456` (Status: Waiting)
+- `ITM123457` (Status: Accepted)
+- `ITM123458` (Status: Rejected)
+- `ITM123459` (Status: NeedInfo)
+- `ITM123460` (Status: Enrolled)
+
+**Test Email Addresses:**
+- `admin@itmcollege.edu` (Admin login)
+- `student.test@gmail.com` (Test submissions)
+- `feedback.test@gmail.com` (Feedback testing)
+
+**Test Files for Upload:**
+- Valid PDF (< 5MB)
+- Valid Image (JPG/PNG < 2MB)
+- Invalid file (.exe)
+- Large file (> 50MB)
+
+---
+
+**🎯 Mục tiêu:** Test tất cả 100% tính năng theo prompt.txt để đảm bảo system hoạt động hoàn hảo trước khi deploy production!
+
+**Good luck với việc testing! 🧪✨**

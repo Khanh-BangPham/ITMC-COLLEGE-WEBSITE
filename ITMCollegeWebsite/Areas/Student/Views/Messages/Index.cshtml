@@ -1,0 +1,378 @@
+@{
+    ViewData["Title"] = "Messages";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-header">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <h3 class="page-title">Messages</h3>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="/Student/Dashboard">Dashboard</a></li>
+                                <li class="breadcrumb-item active">Messages</li>
+                            </ol>
+                        </nav>
+                    </div>
+                    <div class="col-auto">
+                        <a href="/Student/Messages/Compose" class="btn btn-primary">
+                            <i class="fas fa-plus me-2"></i>Compose Message
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Message Navigation -->
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body">
+                    <nav class="nav nav-pills flex-column">
+                        <a class="nav-link active" href="/Student/Messages/Inbox">
+                            <i class="fas fa-inbox me-2"></i>Inbox
+                            <span class="badge bg-primary ms-auto">12</span>
+                        </a>
+                        <a class="nav-link" href="/Student/Messages/Sent">
+                            <i class="fas fa-paper-plane me-2"></i>Sent
+                        </a>
+                        <a class="nav-link" href="/Student/Messages/Archive">
+                            <i class="fas fa-archive me-2"></i>Archive
+                        </a>
+                        <a class="nav-link" href="/Student/Messages/Compose">
+                            <i class="fas fa-edit me-2"></i>Compose
+                        </a>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Quick Contacts -->
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">Quick Contacts</h6>
+                </div>
+                <div class="card-body">
+                    <div class="contact-list">
+                        <div class="contact-item">
+                            <div class="contact-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="contact-info">
+                                <strong>Dr. Johnson</strong>
+                                <small>Computer Science</small>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="contact-info">
+                                <strong>Prof. Smith</strong>
+                                <small>Mathematics</small>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-avatar">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="contact-info">
+                                <strong>Academic Office</strong>
+                                <small>Administration</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Message List -->
+        <div class="col-md-9">
+            <div class="card">
+                <div class="card-header">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <h5 class="card-title mb-0">Inbox</h5>
+                        </div>
+                        <div class="col-auto">
+                            <div class="input-group">
+                                <input type="text" class="form-control form-control-sm" placeholder="Search messages...">
+                                <button class="btn btn-outline-secondary btn-sm" type="button">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    <div class="message-list">
+                        <!-- Message Item -->
+                        <div class="message-item unread">
+                            <div class="message-checkbox">
+                                <input type="checkbox" class="form-check-input">
+                            </div>
+                            <div class="message-from">
+                                <strong>Dr. Sarah Johnson</strong>
+                                <small class="text-muted">Computer Science</small>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-subject">Assignment Feedback - Database Project</div>
+                                <div class="message-preview">Great work on your database design. However, I noticed a few areas that could be improved...</div>
+                            </div>
+                            <div class="message-meta">
+                                <div class="message-time">2 hours ago</div>
+                                <div class="message-actions">
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="fas fa-reply"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="fas fa-archive"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Message Item -->
+                        <div class="message-item">
+                            <div class="message-checkbox">
+                                <input type="checkbox" class="form-check-input">
+                            </div>
+                            <div class="message-from">
+                                <strong>Academic Office</strong>
+                                <small class="text-muted">Administration</small>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-subject">Course Registration Reminder</div>
+                                <div class="message-preview">Don't forget to register for next semester's courses. Registration deadline is...</div>
+                            </div>
+                            <div class="message-meta">
+                                <div class="message-time">1 day ago</div>
+                                <div class="message-actions">
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="fas fa-reply"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="fas fa-archive"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Message Item -->
+                        <div class="message-item">
+                            <div class="message-checkbox">
+                                <input type="checkbox" class="form-check-input">
+                            </div>
+                            <div class="message-from">
+                                <strong>Prof. Michael Smith</strong>
+                                <small class="text-muted">Mathematics</small>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-subject">Grade Update - Calculus Exam</div>
+                                <div class="message-preview">Your grade for the recent calculus exam has been posted. You scored 88/100...</div>
+                            </div>
+                            <div class="message-meta">
+                                <div class="message-time">2 days ago</div>
+                                <div class="message-actions">
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="fas fa-reply"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="fas fa-archive"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Message Item -->
+                        <div class="message-item">
+                            <div class="message-checkbox">
+                                <input type="checkbox" class="form-check-input">
+                            </div>
+                            <div class="message-from">
+                                <strong>IT Support</strong>
+                                <small class="text-muted">Technical</small>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-subject">System Maintenance Notification</div>
+                                <div class="message-preview">Scheduled maintenance will occur this weekend. The student portal will be...</div>
+                            </div>
+                            <div class="message-meta">
+                                <div class="message-time">3 days ago</div>
+                                <div class="message-actions">
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="fas fa-reply"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="fas fa-archive"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <nav aria-label="Message pagination">
+                        <ul class="pagination pagination-sm justify-content-center mb-0">
+                            <li class="page-item disabled">
+                                <span class="page-link">Previous</span>
+                            </li>
+                            <li class="page-item active">
+                                <span class="page-link">1</span>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="@Url.Action("Index", "Messages", new { area = "Student", page = 2 })">2</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="@Url.Action("Index", "Messages", new { area = "Student", page = 3 })">3</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="@Url.Action("Index", "Messages", new { area = "Student", page = 2 })">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.contact-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.contact-item:hover {
+    background-color: #f8f9fa;
+}
+
+.contact-item:last-child {
+    border-bottom: none;
+}
+
+.contact-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    margin-right: 0.75rem;
+}
+
+.contact-info strong {
+    display: block;
+    font-size: 0.9rem;
+}
+
+.contact-info small {
+    font-size: 0.8rem;
+}
+
+.message-list {
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.message-item {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+}
+
+.message-item:hover {
+    background-color: #f8f9fa;
+}
+
+.message-item.unread {
+    background-color: #f0f8ff;
+    border-left: 3px solid #007bff;
+}
+
+.message-checkbox {
+    margin-right: 1rem;
+}
+
+.message-from {
+    width: 150px;
+    flex-shrink: 0;
+}
+
+.message-from strong {
+    display: block;
+    font-size: 0.9rem;
+}
+
+.message-from small {
+    font-size: 0.8rem;
+}
+
+.message-content {
+    flex: 1;
+    margin-right: 1rem;
+}
+
+.message-subject {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    color: #333;
+}
+
+.message-preview {
+    color: #666;
+    font-size: 0.9rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.message-meta {
+    text-align: right;
+    width: 120px;
+    flex-shrink: 0;
+}
+
+.message-time {
+    font-size: 0.8rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+}
+
+.message-actions {
+    display: flex;
+    gap: 0.25rem;
+    justify-content: flex-end;
+}
+
+.nav-pills .nav-link {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.25rem;
+    border-radius: 8px;
+}
+
+.nav-pills .nav-link.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.badge {
+    font-size: 0.7rem;
+}
+</style>

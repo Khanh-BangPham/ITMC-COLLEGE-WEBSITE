@@ -1,0 +1,123 @@
+@{
+    ViewData["Title"] = "Academic Calendar";
+}
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Academic Calendar</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <div class="btn-group me-2">
+            <button type="button" class="btn btn-sm btn-outline-secondary">Export</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary">Print</button>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5>Academic Year 2024-2025</h5>
+            </div>
+            <div class="card-body">
+                <div class="calendar-events">
+                    <div class="event-item border-left-primary">
+                        <h6>Fall Semester 2024</h6>
+                        <p class="text-muted">August 26, 2024 - December 20, 2024</p>
+                        <ul>
+                            <li>Classes Begin: August 26, 2024</li>
+                            <li>Mid-term Exams: October 14-18, 2024</li>
+                            <li>Thanksgiving Break: November 25-29, 2024</li>
+                            <li>Final Exams: December 16-20, 2024</li>
+                        </ul>
+                    </div>
+
+                    <div class="event-item border-left-success">
+                        <h6>Spring Semester 2025</h6>
+                        <p class="text-muted">January 14, 2025 - May 16, 2025</p>
+                        <ul>
+                            <li>Classes Begin: January 14, 2025</li>
+                            <li>Spring Break: March 10-14, 2025</li>
+                            <li>Mid-term Exams: March 17-21, 2025</li>
+                            <li>Final Exams: May 12-16, 2025</li>
+                            <li>Graduation: May 24, 2025</li>
+                        </ul>
+                    </div>
+
+                    <div class="event-item border-left-info">
+                        <h6>Summer Session 2025</h6>
+                        <p class="text-muted">June 2, 2025 - August 8, 2025</p>
+                        <ul>
+                            <li>Summer Classes Begin: June 2, 2025</li>
+                            <li>Independence Day Holiday: July 4, 2025</li>
+                            <li>Summer Classes End: August 8, 2025</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h6>Important Deadlines</h6>
+            </div>
+            <div class="card-body">
+                <div class="deadline-item">
+                    <strong>Registration Deadline</strong>
+                    <p class="text-muted small">Spring 2025: December 15, 2024</p>
+                </div>
+                <div class="deadline-item">
+                    <strong>Tuition Payment Due</strong>
+                    <p class="text-muted small">January 10, 2025</p>
+                </div>
+                <div class="deadline-item">
+                    <strong>Add/Drop Period</strong>
+                    <p class="text-muted small">January 14-21, 2025</p>
+                </div>
+                <div class="deadline-item">
+                    <strong>Withdrawal Deadline</strong>
+                    <p class="text-muted small">March 7, 2025</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-header">
+                <h6>Holidays & Breaks</h6>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li><strong>New Year's Day:</strong> January 1, 2025</li>
+                    <li><strong>Martin Luther King Jr. Day:</strong> January 20, 2025</li>
+                    <li><strong>Presidents' Day:</strong> February 17, 2025</li>
+                    <li><strong>Memorial Day:</strong> May 26, 2025</li>
+                    <li><strong>Independence Day:</strong> July 4, 2025</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.event-item {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    background-color: #f8f9fa;
+}
+
+.border-left-primary { border-left: 4px solid #007bff !important; }
+.border-left-success { border-left: 4px solid #28a745 !important; }
+.border-left-info { border-left: 4px solid #17a2b8 !important; }
+
+.deadline-item {
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.deadline-item:last-child {
+    border-bottom: none;
+}
+</style>

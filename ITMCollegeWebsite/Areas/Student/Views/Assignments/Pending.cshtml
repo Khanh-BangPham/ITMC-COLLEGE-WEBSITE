@@ -1,0 +1,614 @@
+@{
+    ViewData["Title"] = "Pending Assignments";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-header">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <h3 class="page-title">Pending Assignments</h3>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="/Student/Dashboard">Dashboard</a></li>
+                                <li class="breadcrumb-item"><a href="/Student/Assignments">Assignments</a></li>
+                                <li class="breadcrumb-item active">Pending</li>
+                            </ol>
+                        </nav>
+                    </div>
+                    <div class="col-auto">
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-outline-primary" data-filter="all">All</button>
+                            <button type="button" class="btn btn-outline-warning" data-filter="overdue">Overdue</button>
+                            <button type="button" class="btn btn-outline-info" data-filter="due-soon">Due Soon</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter & Search -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="input-group">
+                <input type="text" class="form-control" id="searchInput" placeholder="Search assignments...">
+                <button class="btn btn-outline-secondary" type="button">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <select class="form-select" id="courseFilter">
+                <option value="">All Courses</option>
+                <option value="CS301">CS301 - Database Systems</option>
+                <option value="CS401">CS401 - Advanced Algorithms</option>
+                <option value="CS350">CS350 - Web Technologies</option>
+                <option value="MATH201">MATH201 - Calculus II</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select class="form-select" id="sortBy">
+                <option value="due-date">Sort by Due Date</option>
+                <option value="course">Sort by Course</option>
+                <option value="priority">Sort by Priority</option>
+                <option value="points">Sort by Points</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="stat-card overdue">
+                <div class="stat-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>2</h3>
+                    <p>Overdue</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card due-soon">
+                <div class="stat-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>4</h3>
+                    <p>Due This Week</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card upcoming">
+                <div class="stat-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>6</h3>
+                    <p>Upcoming</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card total">
+                <div class="stat-icon">
+                    <i class="fas fa-tasks"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>12</h3>
+                    <p>Total Pending</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Assignments List -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body p-0">
+                    <div class="assignment-list">
+                        <!-- Overdue Assignment -->
+                        <div class="assignment-item overdue" data-course="CS301" data-status="overdue">
+                            <div class="priority-indicator overdue"></div>
+                            <div class="assignment-content">
+                                <div class="assignment-header">
+                                    <div class="assignment-title">
+                                        <h5>Database Design Project</h5>
+                                        <span class="course-badge">CS301</span>
+                                    </div>
+                                    <div class="assignment-meta">
+                                        <span class="badge bg-danger">Overdue</span>
+                                        <span class="points">100 pts</span>
+                                    </div>
+                                </div>
+                                <div class="assignment-details">
+                                    <p class="assignment-description">Design and implement a comprehensive database system for university management...</p>
+                                    <div class="assignment-info">
+                                        <div class="info-item">
+                                            <i class="fas fa-calendar-times text-danger"></i>
+                                            <span>Due: Nov 10, 2024 (3 days overdue)</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <i class="fas fa-user text-muted"></i>
+                                            <span>Dr. Sarah Johnson</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <i class="fas fa-file-alt text-muted"></i>
+                                            <span>Project Report</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="assignment-actions">
+                                    <a href="/Student/Assignments/Details/@ViewBag.AssignmentId" class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-eye me-1"></i>View Details
+                                    </a>
+                                    <a href="/Student/Assignments/Submit/@ViewBag.AssignmentId" class="btn btn-sm btn-danger">
+                                        <i class="fas fa-upload me-1"></i>Submit Now
+                                    </a>
+                                    <button class="btn btn-sm btn-outline-warning" data-bs-toggle="modal" data-bs-target="#extensionModal">
+                                        <i class="fas fa-clock me-1"></i>Request Extension
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Due Soon Assignment -->
+                        <div class="assignment-item due-soon" data-course="CS401" data-status="due-soon">
+                            <div class="priority-indicator due-soon"></div>
+                            <div class="assignment-content">
+                                <div class="assignment-header">
+                                    <div class="assignment-title">
+                                        <h5>Algorithm Analysis Report</h5>
+                                        <span class="course-badge">CS401</span>
+                                    </div>
+                                    <div class="assignment-meta">
+                                        <span class="badge bg-warning">Due Tomorrow</span>
+                                        <span class="points">75 pts</span>
+                                    </div>
+                                </div>
+                                <div class="assignment-details">
+                                    <p class="assignment-description">Analyze the time and space complexity of various sorting algorithms...</p>
+                                    <div class="assignment-info">
+                                        <div class="info-item">
+                                            <i class="fas fa-calendar-alt text-warning"></i>
+                                            <span>Due: Nov 15, 2024 (1 day remaining)</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <i class="fas fa-user text-muted"></i>
+                                            <span>Prof. Michael Smith</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <i class="fas fa-file-pdf text-muted"></i>
+                                            <span>Written Report</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="assignment-actions">
+                                    <a href="/Student/Assignments/Details/@ViewBag.AssignmentId" class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-eye me-1"></i>View Details
+                                    </a>
+                                    <a href="/Student/Assignments/Submit/@ViewBag.AssignmentId" class="btn btn-sm btn-warning">
+                                        <i class="fas fa-upload me-1"></i>Submit
+                                    </a>
+                                    <button class="btn btn-sm btn-outline-info">
+                                        <i class="fas fa-download me-1"></i>Download Template
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Upcoming Assignment -->
+                        <div class="assignment-item upcoming" data-course="CS350" data-status="upcoming">
+                            <div class="priority-indicator upcoming"></div>
+                            <div class="assignment-content">
+                                <div class="assignment-header">
+                                    <div class="assignment-title">
+                                        <h5>Web Development Project</h5>
+                                        <span class="course-badge">CS350</span>
+                                    </div>
+                                    <div class="assignment-meta">
+                                        <span class="badge bg-primary">5 days left</span>
+                                        <span class="points">120 pts</span>
+                                    </div>
+                                </div>
+                                <div class="assignment-details">
+                                    <p class="assignment-description">Create a full-stack web application using modern frameworks...</p>
+                                    <div class="assignment-info">
+                                        <div class="info-item">
+                                            <i class="fas fa-calendar-check text-primary"></i>
+                                            <span>Due: Nov 20, 2024 (5 days remaining)</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <i class="fas fa-user text-muted"></i>
+                                            <span>Dr. Emily Chen</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <i class="fas fa-code text-muted"></i>
+                                            <span>Coding Project</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="assignment-actions">
+                                    <a href="/Student/Assignments/Details/@ViewBag.AssignmentId" class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-eye me-1"></i>View Details
+                                    </a>
+                                    <a href="/Student/Assignments/Submit/@ViewBag.AssignmentId" class="btn btn-sm btn-primary">
+                                        <i class="fas fa-upload me-1"></i>Start Working
+                                    </a>
+                                    <button class="btn btn-sm btn-outline-success">
+                                        <i class="fas fa-download me-1"></i>Download Resources
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- More Assignments -->
+                        <div class="assignment-item upcoming" data-course="MATH201" data-status="upcoming">
+                            <div class="priority-indicator upcoming"></div>
+                            <div class="assignment-content">
+                                <div class="assignment-header">
+                                    <div class="assignment-title">
+                                        <h5>Calculus Problem Set 8</h5>
+                                        <span class="course-badge">MATH201</span>
+                                    </div>
+                                    <div class="assignment-meta">
+                                        <span class="badge bg-info">1 week left</span>
+                                        <span class="points">50 pts</span>
+                                    </div>
+                                </div>
+                                <div class="assignment-details">
+                                    <p class="assignment-description">Solve integration problems using advanced techniques...</p>
+                                    <div class="assignment-info">
+                                        <div class="info-item">
+                                            <i class="fas fa-calendar-check text-info"></i>
+                                            <span>Due: Nov 22, 2024 (7 days remaining)</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <i class="fas fa-user text-muted"></i>
+                                            <span>Prof. David Wilson</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <i class="fas fa-calculator text-muted"></i>
+                                            <span>Problem Set</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="assignment-actions">
+                                    <a href="/Student/Assignments/Details/@ViewBag.AssignmentId" class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-eye me-1"></i>View Details
+                                    </a>
+                                    <a href="/Student/Assignments/Submit/@ViewBag.AssignmentId" class="btn btn-sm btn-info">
+                                        <i class="fas fa-pencil-alt me-1"></i>Start Solving
+                                    </a>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="fas fa-book me-1"></i>Study Materials
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Extension Request Modal -->
+<div class="modal fade" id="extensionModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Request Extension</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" asp-action="RequestExtension">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Assignment</label>
+                        <select class="form-select" name="assignmentId" required>
+                            <option value="">Select assignment...</option>
+                            <option value="1">Database Design Project</option>
+                            <option value="2">Algorithm Analysis Report</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Reason for Extension</label>
+                        <textarea class="form-control" rows="3" name="reason" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Requested New Due Date</label>
+                        <input type="date" class="form-control" name="requestedDate" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+.stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    height: 100%;
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+}
+
+.stat-card.overdue {
+    border-left: 4px solid #dc3545;
+}
+
+.stat-card.due-soon {
+    border-left: 4px solid #ffc107;
+}
+
+.stat-card.upcoming {
+    border-left: 4px solid #007bff;
+}
+
+.stat-card.total {
+    border-left: 4px solid #28a745;
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+    color: white;
+    font-size: 1.5rem;
+}
+
+.stat-card.overdue .stat-icon {
+    background: linear-gradient(135deg, #dc3545, #c82333);
+}
+
+.stat-card.due-soon .stat-icon {
+    background: linear-gradient(135deg, #ffc107, #e0a800);
+}
+
+.stat-card.upcoming .stat-icon {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+}
+
+.stat-card.total .stat-icon {
+    background: linear-gradient(135deg, #28a745, #1e7e34);
+}
+
+.stat-content h3 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.stat-content p {
+    margin: 0;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.assignment-list {
+    max-height: 800px;
+    overflow-y: auto;
+}
+
+.assignment-item {
+    display: flex;
+    padding: 1.5rem;
+    border-bottom: 1px solid #e9ecef;
+    transition: background-color 0.3s ease;
+    position: relative;
+}
+
+.assignment-item:hover {
+    background-color: #f8f9fa;
+}
+
+.assignment-item:last-child {
+    border-bottom: none;
+}
+
+.priority-indicator {
+    width: 4px;
+    margin-right: 1rem;
+    border-radius: 2px;
+}
+
+.priority-indicator.overdue {
+    background-color: #dc3545;
+}
+
+.priority-indicator.due-soon {
+    background-color: #ffc107;
+}
+
+.priority-indicator.upcoming {
+    background-color: #007bff;
+}
+
+.assignment-content {
+    flex: 1;
+}
+
+.assignment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.assignment-title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.assignment-title h5 {
+    margin: 0;
+    color: #333;
+    font-weight: 600;
+}
+
+.course-badge {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.assignment-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.points {
+    background: #f8f9fa;
+    color: #495057;
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.assignment-description {
+    color: #666;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+
+.assignment-info {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 1rem;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.assignment-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.btn-group[data-filter] .btn.active {
+    background-color: #007bff;
+    border-color: #007bff;
+    color: white;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Filter functionality
+    const filterButtons = document.querySelectorAll('[data-filter]');
+    const assignmentItems = document.querySelectorAll('.assignment-item');
+
+    filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const filter = this.dataset.filter;
+
+            // Update active button
+            filterButtons.forEach(btn => btn.classList.remove('btn-primary'));
+            filterButtons.forEach(btn => btn.classList.add('btn-outline-primary'));
+            this.classList.remove('btn-outline-primary');
+            this.classList.add('btn-primary');
+
+            // Filter assignments
+            assignmentItems.forEach(item => {
+                if (filter === 'all' || item.dataset.status === filter) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    });
+
+    // Search functionality
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+
+        assignmentItems.forEach(item => {
+            const title = item.querySelector('h5').textContent.toLowerCase();
+            const description = item.querySelector('.assignment-description').textContent.toLowerCase();
+
+            if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                item.style.display = 'flex';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    });
+
+    // Course filter
+    const courseFilter = document.getElementById('courseFilter');
+    courseFilter.addEventListener('change', function() {
+        const selectedCourse = this.value;
+
+        assignmentItems.forEach(item => {
+            if (!selectedCourse || item.dataset.course === selectedCourse) {
+                item.style.display = 'flex';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    });
+
+    // Sort functionality
+    const sortSelect = document.getElementById('sortBy');
+    sortSelect.addEventListener('change', function() {
+        const sortBy = this.value;
+        const container = document.querySelector('.assignment-list');
+        const items = Array.from(container.children);
+
+        items.sort((a, b) => {
+            switch(sortBy) {
+                case 'due-date':
+                    // Simple alphabetical sort for demo
+                    return a.querySelector('h5').textContent.localeCompare(b.querySelector('h5').textContent);
+                case 'course':
+                    return a.dataset.course.localeCompare(b.dataset.course);
+                case 'priority':
+                    const priorityOrder = { 'overdue': 0, 'due-soon': 1, 'upcoming': 2 };
+                    return priorityOrder[a.dataset.status] - priorityOrder[b.dataset.status];
+                default:
+                    return 0;
+            }
+        });
+
+        items.forEach(item => container.appendChild(item));
+    });
+
+    // Set default filter to show all
+    filterButtons[0].click();
+});
+</script>

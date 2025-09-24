@@ -1,0 +1,490 @@
+@{
+    ViewData["Title"] = "Enrollment Management";
+    var enrollments = ViewBag.Enrollments as List<dynamic>;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-0">Enrollment Management</h1>
+        <p class="text-muted">Manage course enrollments and registrations</p>
+    </div>
+    <div>
+        <button class="btn btn-outline-primary me-2" data-bs-toggle="modal" data-bs-target="#bulkEnrollModal">
+            <i class="fas fa-users me-1"></i>Bulk Enroll
+        </button>
+        <a href="/Admin/Enrollments/Create" class="btn btn-success">
+            <i class="fas fa-plus me-1"></i>New Enrollment
+        </a>
+    </div>
+</div>
+
+<!-- Stats Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-lg-3 col-md-6">
+        <div class="stat-card">
+            <div class="stat-icon primary">
+                <i class="fas fa-clipboard-list"></i>
+            </div>
+            <h3>@(enrollments?.Count ?? 0)</h3>
+            <p class="text-muted mb-0">Total Enrollments</p>
+            <small class="text-success"><i class="fas fa-arrow-up me-1"></i>Active semester</small>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="stat-card">
+            <div class="stat-icon success">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>2,089</h3>
+            <p class="text-muted mb-0">Confirmed</p>
+            <small class="text-info"><i class="fas fa-user-check me-1"></i>Verified enrollments</small>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="stat-card">
+            <div class="stat-icon warning">
+                <i class="fas fa-clock"></i>
+            </div>
+            <h3>67</h3>
+            <p class="text-muted mb-0">Pending</p>
+            <small class="text-warning"><i class="fas fa-hourglass-half me-1"></i>Awaiting approval</small>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="stat-card">
+            <div class="stat-icon info">
+                <i class="fas fa-percentage"></i>
+            </div>
+            <h3>92%</h3>
+            <p class="text-muted mb-0">Completion Rate</p>
+            <small class="text-success"><i class="fas fa-chart-line me-1"></i>This semester</small>
+        </div>
+    </div>
+</div>
+
+<!-- Course Enrollment Overview -->
+<div class="row mb-4">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Popular Courses This Semester</h5>
+            </div>
+            <div class="card-body">
+                <div class="course-enrollment-item mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div>
+                            <h6 class="mb-0">CS101 - Introduction to Programming</h6>
+                            <small class="text-muted">Computer Science Department</small>
+                        </div>
+                        <span class="badge bg-primary">245 enrolled</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" style="width: 98%"></div>
+                    </div>
+                    <small class="text-muted">98% capacity (245/250)</small>
+                </div>
+
+                <div class="course-enrollment-item mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div>
+                            <h6 class="mb-0">DS201 - Data Analysis Fundamentals</h6>
+                            <small class="text-muted">Data Science Department</small>
+                        </div>
+                        <span class="badge bg-success">189 enrolled</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-success" style="width: 76%"></div>
+                    </div>
+                    <small class="text-muted">76% capacity (189/250)</small>
+                </div>
+
+                <div class="course-enrollment-item mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div>
+                            <h6 class="mb-0">BUS301 - Strategic Management</h6>
+                            <small class="text-muted">Business Administration</small>
+                        </div>
+                        <span class="badge bg-warning">156 enrolled</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-warning" style="width: 62%"></div>
+                    </div>
+                    <small class="text-muted">62% capacity (156/250)</small>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Enrollment by Department</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="enrollmentChart" height="250"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Enrollments Table -->
+<div class="card">
+    <div class="card-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Recent Enrollments</h5>
+            <div class="d-flex align-items-center">
+                <select class="form-select form-select-sm me-3" style="width: auto;">
+                    <option>All Courses</option>
+                    <option>Computer Science</option>
+                    <option>Data Science</option>
+                    <option>Business Administration</option>
+                </select>
+                <button class="btn btn-outline-secondary btn-sm">
+                    <i class="fas fa-download me-1"></i>Export
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Course</th>
+                        <th>Semester</th>
+                        <th>Enrollment Date</th>
+                        <th>Status</th>
+                        <th>Payment</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="https://ui-avatars.com/api/?name=Emma+Wilson&background=667eea&color=ffffff"
+                                     class="rounded-circle me-3" width="32" height="32">
+                                <div>
+                                    <h6 class="mb-0">Emma Wilson</h6>
+                                    <small class="text-muted">STU2024015</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div>
+                                <h6 class="mb-0">CS101</h6>
+                                <small class="text-muted">Introduction to Programming</small>
+                            </div>
+                        </td>
+                        <td>Fall 2024</td>
+                        <td>Dec 18, 2024</td>
+                        <td><span class="badge bg-success">Confirmed</span></td>
+                        <td><span class="badge bg-success">Paid</span></td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-sm btn-outline-primary" title="View Details" onclick="viewEnrollment(this)">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-warning" title="Edit" onclick="editEnrollment(this)">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger" title="Drop" onclick="dropEnrollment(this)">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="https://ui-avatars.com/api/?name=David+Brown&background=28a745&color=ffffff"
+                                     class="rounded-circle me-3" width="32" height="32">
+                                <div>
+                                    <h6 class="mb-0">David Brown</h6>
+                                    <small class="text-muted">STU2024016</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div>
+                                <h6 class="mb-0">DS201</h6>
+                                <small class="text-muted">Data Analysis Fundamentals</small>
+                            </div>
+                        </td>
+                        <td>Fall 2024</td>
+                        <td>Dec 18, 2024</td>
+                        <td><span class="badge bg-warning">Pending</span></td>
+                        <td><span class="badge bg-danger">Unpaid</span></td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-sm btn-outline-success" title="Approve" onclick="approveEnrollment(this)">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-info" title="Send Reminder" onclick="sendReminder(this)">
+                                    <i class="fas fa-envelope"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger" title="Cancel" onclick="cancelEnrollment(this)">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="https://ui-avatars.com/api/?name=Sarah+Davis&background=ffc107&color=ffffff"
+                                     class="rounded-circle me-3" width="32" height="32">
+                                <div>
+                                    <h6 class="mb-0">Sarah Davis</h6>
+                                    <small class="text-muted">STU2024017</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div>
+                                <h6 class="mb-0">BUS301</h6>
+                                <small class="text-muted">Strategic Management</small>
+                            </div>
+                        </td>
+                        <td>Fall 2024</td>
+                        <td>Dec 17, 2024</td>
+                        <td><span class="badge bg-success">Confirmed</span></td>
+                        <td><span class="badge bg-warning">Partial</span></td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-sm btn-outline-primary" title="View Details" onclick="viewEnrollment(this)">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-info" title="Payment Reminder" onclick="sendReminder(this)">
+                                    <i class="fas fa-dollar-sign"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-warning" title="Edit" onclick="editEnrollment(this)">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Bulk Enrollment Modal -->
+<div class="modal fade" id="bulkEnrollModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Bulk Enrollment</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Course</label>
+                                <select class="form-select" required>
+                                    <option value="">Select Course</option>
+                                    <option>CS101 - Introduction to Programming</option>
+                                    <option>DS201 - Data Analysis Fundamentals</option>
+                                    <option>BUS301 - Strategic Management</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Semester</label>
+                                <select class="form-select" required>
+                                    <option value="">Select Semester</option>
+                                    <option>Fall 2024</option>
+                                    <option>Spring 2025</option>
+                                    <option>Summer 2025</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Students</label>
+                        <div class="border rounded p-3" style="height: 200px; overflow-y: auto;">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="student1">
+                                <label class="form-check-label" for="student1">
+                                    <strong>John Doe</strong> - STU2024001 (Computer Science)
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="student2">
+                                <label class="form-check-label" for="student2">
+                                    <strong>Jane Smith</strong> - STU2024002 (Data Science)
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="student3">
+                                <label class="form-check-label" for="student3">
+                                    <strong>Mike Johnson</strong> - STU2024003 (Business Administration)
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-text">
+                            <button type="button" class="btn btn-link p-0 me-2">Select All</button>
+                            <button type="button" class="btn btn-link p-0">Clear All</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary">Enroll Selected Students</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Enrollment by Department Chart
+        const ctx = document.getElementById('enrollmentChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Computer Science', 'Data Science', 'Business Admin', 'Digital Marketing'],
+                datasets: [{
+                    data: [35, 25, 25, 15],
+                    backgroundColor: ['#667eea', '#28a745', '#ffc107', '#dc3545'],
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 15,
+                            usePointStyle: true
+                        }
+                    }
+                }
+            }
+        });
+
+        // Initialize tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[title]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+
+        // Enrollment action functions
+        function viewEnrollment(button) {
+            const row = button.closest('tr');
+            const studentName = row.querySelector('h6').textContent;
+            const courseCode = row.querySelector('td:nth-child(2) h6').textContent;
+            window.location.href = `/Admin/Enrollments/Details?student=${encodeURIComponent(studentName)}&course=${encodeURIComponent(courseCode)}`;
+        }
+
+        function editEnrollment(button) {
+            const row = button.closest('tr');
+            const studentName = row.querySelector('h6').textContent;
+            const courseCode = row.querySelector('td:nth-child(2) h6').textContent;
+            window.location.href = `/Admin/Enrollments/Edit?student=${encodeURIComponent(studentName)}&course=${encodeURIComponent(courseCode)}`;
+        }
+
+        function dropEnrollment(button) {
+            const row = button.closest('tr');
+            const studentName = row.querySelector('h6').textContent;
+            const courseCode = row.querySelector('td:nth-child(2) h6').textContent;
+            const courseName = row.querySelector('td:nth-child(2) small').textContent;
+            
+            if (confirm(`Are you sure you want to drop ${studentName} from ${courseCode} - ${courseName}?\n\nThis action cannot be undone.`)) {
+                // Show loading state
+                button.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+                button.disabled = true;
+                
+                // Simulate API call
+                setTimeout(() => {
+                    row.remove();
+                    showNotification(`${studentName} has been dropped from ${courseCode} successfully.`, 'success');
+                }, 1500);
+            }
+        }
+
+        function approveEnrollment(button) {
+            const row = button.closest('tr');
+            const studentName = row.querySelector('h6').textContent;
+            const courseCode = row.querySelector('td:nth-child(2) h6').textContent;
+            
+            // Show loading state
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            button.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                const statusBadge = row.querySelector('td:nth-child(5) .badge');
+                statusBadge.className = 'badge bg-success';
+                statusBadge.textContent = 'Confirmed';
+                
+                button.innerHTML = '<i class="fas fa-check"></i>';
+                button.disabled = false;
+                button.className = 'btn btn-sm btn-outline-primary';
+                button.title = 'View Details';
+                button.onclick = function() { viewEnrollment(this); };
+                
+                showNotification(`Enrollment approved for ${studentName} in ${courseCode}.`, 'success');
+            }, 1000);
+        }
+
+        function sendReminder(button) {
+            const row = button.closest('tr');
+            const studentName = row.querySelector('h6').textContent;
+            const studentId = row.querySelector('small').textContent;
+            
+            showNotification(`Payment reminder sent to ${studentName} (${studentId}).`, 'info');
+        }
+
+        function cancelEnrollment(button) {
+            const row = button.closest('tr');
+            const studentName = row.querySelector('h6').textContent;
+            const courseCode = row.querySelector('td:nth-child(2) h6').textContent;
+            
+            if (confirm(`Are you sure you want to cancel ${studentName}'s enrollment in ${courseCode}?`)) {
+                // Show loading state
+                button.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+                button.disabled = true;
+                
+                // Simulate API call
+                setTimeout(() => {
+                    row.remove();
+                    showNotification(`Enrollment cancelled for ${studentName} in ${courseCode}.`, 'warning');
+                }, 1000);
+            }
+        }
+
+        // Notification function
+        function showNotification(message, type = 'info') {
+            const alertClass = type === 'success' ? 'alert-success' : 
+                              type === 'error' ? 'alert-danger' : 
+                              type === 'warning' ? 'alert-warning' : 'alert-info';
+            
+            const notification = document.createElement('div');
+            notification.className = `alert ${alertClass} alert-dismissible fade show position-fixed`;
+            notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            notification.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+    </script>
+}

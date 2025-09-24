@@ -1,0 +1,425 @@
+@model IEnumerable<ITMCollegeWebsite.Models.Facility>
+
+@{
+    ViewData["Title"] = "Facilities";
+}
+
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="/">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Facilities</li>
+                    </ol>
+                </nav>
+                <h1 class="page-title">Campus Facilities</h1>
+                <p class="page-subtitle">Discover our state-of-the-art facilities designed to enhance your learning experience</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Facilities Overview -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-8 text-center">
+                <h2 class="section-title mb-4">World-Class Infrastructure</h2>
+                <p class="section-subtitle">Our campus features modern facilities equipped with the latest technology to provide an exceptional educational environment for all students.</p>
+            </div>
+        </div>
+
+        <!-- Facilities Grid -->
+        <div class="row g-4">
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var facility in Model)
+                {
+                    <div class="col-lg-4 col-md-6">
+                        <div class="facility-card h-100">
+                            <div class="facility-image">
+                                <img src="@(string.IsNullOrEmpty(facility.ImagePath) ? GetFacilityImage(facility.Name) : "/" + facility.ImagePath)" alt="@facility.Name" class="img-fluid" onerror="this.src='https://ui-avatars.com/api/?name=' + encodeURIComponent('@facility.Name') + '&background=6B7280&color=ffffff&size=400x250&format=png'; this.onerror=null;">
+                                <div class="facility-overlay">
+                                    <div class="facility-category">@GetFacilityCategory(facility.Name)</div>
+                                </div>
+                            </div>
+                            <div class="facility-content">
+                                <div class="facility-header">
+                                    <div class="facility-icon">
+                                        <i class="fas fa-@GetFacilityIcon(facility.Name)"></i>
+                                    </div>
+                                    <h5 class="facility-title">@facility.Name</h5>
+                                </div>
+                                <p class="facility-description">@facility.Description</p>
+                                
+                                <div class="facility-features">
+                                    @{
+                                        var features = GetFacilityFeatures(facility.Name);
+                                    }
+                                    @foreach (var feature in features)
+                                    {
+                                        <div class="feature-item">
+                                            <i class="fas fa-check"></i>
+                                            <span>@feature</span>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <!-- Sample Facilities -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="facility-card h-100">
+                        <div class="facility-image">
+                            <img src="https://picsum.photos/400/250?random=500" alt="Modern Library" class="img-fluid" onerror="this.src='https://ui-avatars.com/api/?name=Library&background=6366F1&color=ffffff&size=400x250&format=png'; this.onerror=null;">
+                            <div class="facility-overlay">
+                                <div class="facility-category">Academic</div>
+                            </div>
+                        </div>
+                        <div class="facility-content">
+                            <div class="facility-header">
+                                <div class="facility-icon">
+                                    <i class="fas fa-book"></i>
+                                </div>
+                                <h5 class="facility-title">Modern Library</h5>
+                            </div>
+                            <p class="facility-description">State-of-the-art library with extensive digital and physical collections, study spaces, and research facilities.</p>
+                            
+                            <div class="facility-features">
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>50,000+ Books & Journals</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>24/7 Digital Access</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Silent Study Areas</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Group Discussion Rooms</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="facility-card h-100">
+                        <div class="facility-image">
+                            <img src="https://picsum.photos/400/250?random=501" alt="Computer Labs" class="img-fluid" onerror="this.src='https://ui-avatars.com/api/?name=Computer+Lab&background=10B981&color=ffffff&size=400x250&format=png'; this.onerror=null;">
+                            <div class="facility-overlay">
+                                <div class="facility-category">Technology</div>
+                            </div>
+                        </div>
+                        <div class="facility-content">
+                            <div class="facility-header">
+                                <div class="facility-icon">
+                                    <i class="fas fa-desktop"></i>
+                                </div>
+                                <h5 class="facility-title">Computer Labs</h5>
+                            </div>
+                            <p class="facility-description">Advanced computer laboratories equipped with latest hardware and software for programming, design, and research.</p>
+                            
+                            <div class="facility-features">
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>200+ High-spec Computers</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Latest Software Suites</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>High-speed Internet</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>24/7 Access</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="facility-card h-100">
+                        <div class="facility-image">
+                            <img src="https://picsum.photos/400/250?random=502" alt="Student Cafeteria" class="img-fluid" onerror="this.src='https://ui-avatars.com/api/?name=Cafeteria&background=F59E0B&color=ffffff&size=400x250&format=png'; this.onerror=null;">
+                            <div class="facility-overlay">
+                                <div class="facility-category">Dining</div>
+                            </div>
+                        </div>
+                        <div class="facility-content">
+                            <div class="facility-header">
+                                <div class="facility-icon">
+                                    <i class="fas fa-utensils"></i>
+                                </div>
+                                <h5 class="facility-title">Student Cafeteria</h5>
+                            </div>
+                            <p class="facility-description">Spacious dining facility offering nutritious meals, snacks, and beverages in a comfortable environment.</p>
+                            
+                            <div class="facility-features">
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>500+ Seating Capacity</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Healthy Menu Options</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Affordable Prices</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Extended Hours</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="facility-card h-100">
+                        <div class="facility-image">
+                            <img src="https://picsum.photos/400/250?random=503" alt="Sports Complex" class="img-fluid" onerror="this.src='https://ui-avatars.com/api/?name=Sports+Complex&background=EF4444&color=ffffff&size=400x250&format=png'; this.onerror=null;">
+                            <div class="facility-overlay">
+                                <div class="facility-category">Recreation</div>
+                            </div>
+                        </div>
+                        <div class="facility-content">
+                            <div class="facility-header">
+                                <div class="facility-icon">
+                                    <i class="fas fa-dumbbell"></i>
+                                </div>
+                                <h5 class="facility-title">Sports Complex</h5>
+                            </div>
+                            <p class="facility-description">Complete sports and fitness facility with gymnasium, courts, and outdoor fields for various sports activities.</p>
+                            
+                            <div class="facility-features">
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Multi-purpose Gymnasium</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Basketball & Tennis Courts</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Fitness Equipment</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Outdoor Playing Fields</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="facility-card h-100">
+                        <div class="facility-image">
+                            <img src="https://picsum.photos/400/250?random=504" alt="Student Hostel" class="img-fluid" onerror="this.src='https://ui-avatars.com/api/?name=Hostel&background=8B5CF6&color=ffffff&size=400x250&format=png'; this.onerror=null;">
+                            <div class="facility-overlay">
+                                <div class="facility-category">Accommodation</div>
+                            </div>
+                        </div>
+                        <div class="facility-content">
+                            <div class="facility-header">
+                                <div class="facility-icon">
+                                    <i class="fas fa-bed"></i>
+                                </div>
+                                <h5 class="facility-title">Student Hostel</h5>
+                            </div>
+                            <p class="facility-description">Comfortable and secure accommodation with modern amenities for students from out of town.</p>
+                            
+                            <div class="facility-features">
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>300+ Rooms Available</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>24/7 Security</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Wi-Fi & Laundry</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Common Areas</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="facility-card h-100">
+                        <div class="facility-image">
+                            <img src="https://picsum.photos/400/250?random=505" alt="Auditorium" class="img-fluid" onerror="this.src='https://ui-avatars.com/api/?name=Auditorium&background=06B6D4&color=ffffff&size=400x250&format=png'; this.onerror=null;">
+                            <div class="facility-overlay">
+                                <div class="facility-category">Events</div>
+                            </div>
+                        </div>
+                        <div class="facility-content">
+                            <div class="facility-header">
+                                <div class="facility-icon">
+                                    <i class="fas fa-theater-masks"></i>
+                                </div>
+                                <h5 class="facility-title">Main Auditorium</h5>
+                            </div>
+                            <p class="facility-description">Large auditorium with modern audio-visual equipment for seminars, presentations, and cultural events.</p>
+                            
+                            <div class="facility-features">
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>800+ Seating Capacity</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Advanced AV System</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Stage & Lighting</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Air Conditioning</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Virtual Tour CTA -->
+<section class="virtual-tour-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <div class="virtual-tour-card">
+                    <div class="tour-icon">
+                        <i class="fas fa-vr-cardboard"></i>
+                    </div>
+                    <h3 class="mb-4">Take a Virtual Campus Tour</h3>
+                    <p class="mb-4">Experience our facilities from the comfort of your home with our interactive 360° virtual tour.</p>
+                    <a href="javascript:void(0)" class="btn btn-primary-custom btn-lg">
+                        <i class="fas fa-play me-2"></i>Start Virtual Tour
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Facility Stats -->
+<section class="facility-stats-section">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Modern Classrooms</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="stat-item">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Specialized Labs</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="stat-item">
+                    <div class="stat-number">25</div>
+                    <div class="stat-label">Acres Campus</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Campus Security</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@functions {
+    public string GetFacilityImage(string facilityName)
+    {
+        var random = Math.Abs(facilityName?.GetHashCode() ?? 0) % 1000;
+        return facilityName?.ToLower() switch
+        {
+            "library" => $"https://picsum.photos/400/250?random={500 + random}",
+            "computer lab" => $"https://picsum.photos/400/250?random={510 + random}",
+            "cafeteria" => $"https://picsum.photos/400/250?random={520 + random}",
+            "sports complex" => $"https://picsum.photos/400/250?random={530 + random}",
+            "hostel" => $"https://picsum.photos/400/250?random={540 + random}",
+            "auditorium" => $"https://picsum.photos/400/250?random={550 + random}",
+            _ => $"https://picsum.photos/400/250?random={560 + random}"
+        };
+    }
+
+    public string GetFacilityIcon(string facilityName)
+    {
+        return facilityName?.ToLower() switch
+        {
+            "library" => "book",
+            "computer lab" => "desktop",
+            "cafeteria" => "utensils",
+            "sports complex" => "dumbbell",
+            "hostel" => "bed",
+            "auditorium" => "theater-masks",
+            _ => "building"
+        };
+    }
+
+    public string GetFacilityCategory(string facilityName)
+    {
+        return facilityName?.ToLower() switch
+        {
+            "library" => "Academic",
+            "computer lab" => "Technology",
+            "cafeteria" => "Dining",
+            "sports complex" => "Recreation",
+            "hostel" => "Accommodation",
+            "auditorium" => "Events",
+            _ => "General"
+        };
+    }
+
+    public List<string> GetFacilityFeatures(string facilityName)
+    {
+        return facilityName?.ToLower() switch
+        {
+            "library" => new List<string> { "50,000+ Books & Journals", "24/7 Digital Access", "Silent Study Areas", "Group Discussion Rooms" },
+            "computer lab" => new List<string> { "200+ High-spec Computers", "Latest Software Suites", "High-speed Internet", "24/7 Access" },
+            "cafeteria" => new List<string> { "500+ Seating Capacity", "Healthy Menu Options", "Affordable Prices", "Extended Hours" },
+            "sports complex" => new List<string> { "Multi-purpose Gymnasium", "Basketball & Tennis Courts", "Fitness Equipment", "Outdoor Playing Fields" },
+            "hostel" => new List<string> { "300+ Rooms Available", "24/7 Security", "Wi-Fi & Laundry", "Common Areas" },
+            "auditorium" => new List<string> { "800+ Seating Capacity", "Advanced AV System", "Stage & Lighting", "Air Conditioning" },
+            _ => new List<string> { "Modern Equipment", "Professional Staff", "Accessible Location", "Extended Hours" }
+        };
+    }
+}

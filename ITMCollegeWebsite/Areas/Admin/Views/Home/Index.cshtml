@@ -1,0 +1,476 @@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    ViewData["Breadcrumb"] = "Dashboard Overview";
+}
+
+<!-- Dashboard Header -->
+<div class="dashboard-header mb-4">
+    <div class="row align-items-center">
+        <div class="col-md-6">
+            <h2 class="mb-1">Admin Dashboard</h2>
+            <p class="text-muted mb-0">Welcome back! Here's what's happening at ITM College today.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+            <div class="d-flex flex-wrap gap-2 justify-content-md-end">
+                <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#quickActionModal">
+                    <i class="fas fa-plus me-1"></i>Quick Action
+                </button>
+                <a href="/Admin/Reports/Index" class="btn btn-primary">
+                    <i class="fas fa-download me-1"></i>Export Report
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Key Metrics -->
+<div class="row g-4 mb-4">
+    <div class="col-lg-3 col-md-6">
+        <div class="stat-card primary">
+            <div class="stat-icon primary">
+                <i class="fas fa-user-graduate"></i>
+            </div>
+            <h3 class="mb-1">@(ViewBag.Kpis?.NewApplications ?? 24)</h3>
+            <p class="text-muted mb-0">New Applications</p>
+            <small class="text-info"><i class="fas fa-hourglass-half me-1"></i>Pending Review</small>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-md-6">
+        <div class="stat-card success">
+            <div class="stat-icon success">
+                <i class="fas fa-users"></i>
+            </div>
+            <h3 class="mb-1">@(ViewBag.Kpis?.TotalStudents ?? 1856)</h3>
+            <p class="text-muted mb-0">Total Students</p>
+            <small class="text-success"><i class="fas fa-users me-1"></i>Enrolled</small>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-md-6">
+        <div class="stat-card warning">
+            <div class="stat-icon warning">
+                <i class="fas fa-dollar-sign"></i>
+            </div>
+            <h3 class="mb-1">$@(ViewBag.Kpis?.MonthlyRevenue?.ToString("N0") ?? "245,000")</h3>
+            <p class="text-muted mb-0">Monthly Revenue</p>
+            <small class="text-success"><i class="fas fa-dollar-sign me-1"></i>Last 30 days</small>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-md-6">
+        <div class="stat-card info">
+            <div class="stat-icon info">
+                <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+            <h3 class="mb-1">@(ViewBag.Kpis?.ActiveFaculty ?? 48)</h3>
+            <p class="text-muted mb-0">Active Faculty</p>
+            <small class="text-primary"><i class="fas fa-chalkboard-teacher me-1"></i>Teaching Staff</small>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Recent Applications -->
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="mb-0">Recent Applications</h5>
+                <a href="/Admin/Admissions/Index" class="btn btn-outline-primary btn-sm">View All</a>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Applicant</th>
+                            <th>Course</th>
+                            <th>Status</th>
+                            <th>Applied Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (ViewBag.RecentApplications != null)
+                        {
+                            @foreach (var app in (List<ITMCollegeWebsite.Models.Admission>)ViewBag.RecentApplications)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <img src="https://ui-avatars.com/api/?name=@Uri.EscapeDataString($"{app.FirstName}+{app.LastName}")&background=6366F1&color=ffffff&size=32" alt="Avatar" class="rounded-circle me-2" width="32" height="32" onerror="this.src='https://picsum.photos/32/32?random=' + Math.floor(Math.random() * 1000); this.onerror=null;">
+                                            <div>
+                                                <h6 class="mb-0">@app.FirstName @app.LastName</h6>
+                                                <small class="text-muted">@app.Email</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>@app.CourseCode</td>
+                                    <td>
+                                        @switch (app.Status)
+                                        {
+                                            case ITMCollegeWebsite.Models.AdmissionStatus.Waiting:
+                                                <span class="badge bg-warning">Pending Review</span>
+                                                break;
+                                            case ITMCollegeWebsite.Models.AdmissionStatus.Accepted:
+                                                <span class="badge bg-success">Accepted</span>
+                                                break;
+                                            case ITMCollegeWebsite.Models.AdmissionStatus.Rejected:
+                                                <span class="badge bg-danger">Rejected</span>
+                                                break;
+                                            case ITMCollegeWebsite.Models.AdmissionStatus.NeedInfo:
+                                                <span class="badge bg-info">Need Info</span>
+                                                break;
+                                            case ITMCollegeWebsite.Models.AdmissionStatus.Enrolled:
+                                                <span class="badge bg-primary">Enrolled</span>
+                                                break;
+                                        }
+                                    </td>
+                                    <td>@app.CreatedAtUtc.ToString("MMM dd, yyyy")</td>
+                                    <td>
+                                        <div class="btn-group" role="group">
+                                            <a href="/Admin/Admissions/Details/@app.Id" class="btn btn-outline-primary btn-sm">Review</a>
+                                            @if (app.Status == ITMCollegeWebsite.Models.AdmissionStatus.Waiting)
+                                            {
+                                                <a href="/Admin/Admissions/Edit/@app.Id" class="btn btn-outline-success btn-sm">Process</a>
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center text-muted">No recent applications</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Actions & Stats -->
+    <div class="col-lg-4">
+        <!-- Quick Actions -->
+        <div class="dashboard-card mb-4">
+            <h5 class="mb-4">Quick Actions</h5>
+            <div class="d-grid gap-2">
+                <a href="/Admin/Admissions/Index" class="btn btn-outline-primary">
+                    <i class="fas fa-user-plus me-2"></i>Review Applications
+                </a>
+                <a href="/Admin/Courses/Index" class="btn btn-outline-success">
+                    <i class="fas fa-plus me-2"></i>Add New Course
+                </a>
+                <a href="/Admin/Faculty" class="btn btn-outline-info">
+                    <i class="fas fa-user-tie me-2"></i>Manage Faculty
+                </a>
+                <a href="/Admin/Content/Index" class="btn btn-outline-warning">
+                    <i class="fas fa-newspaper me-2"></i>Create Event
+                </a>
+            </div>
+        </div>
+        
+        <!-- System Status -->
+        <div class="card">
+            <h5 class="mb-4">System Status</h5>
+            <div class="status-list">
+                <div class="status-item d-flex justify-content-between align-items-center mb-3">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-success rounded-circle p-1 me-2">
+                            <i class="fas fa-check text-white" style="font-size: 0.8rem;"></i>
+                        </div>
+                        <span>Application System</span>
+                    </div>
+                    <span class="badge bg-success">Online</span>
+                </div>
+                
+                <div class="status-item d-flex justify-content-between align-items-center mb-3">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-success rounded-circle p-1 me-2">
+                            <i class="fas fa-check text-white" style="font-size: 0.8rem;"></i>
+                        </div>
+                        <span>Payment Gateway</span>
+                    </div>
+                    <span class="badge bg-success">Active</span>
+                </div>
+                
+                <div class="status-item d-flex justify-content-between align-items-center mb-3">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-warning rounded-circle p-1 me-2">
+                            <i class="fas fa-exclamation text-white" style="font-size: 0.8rem;"></i>
+                        </div>
+                        <span>Email Service</span>
+                    </div>
+                    <span class="badge bg-warning">Slow</span>
+                </div>
+                
+                <div class="status-item d-flex justify-content-between align-items-center mb-3">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-success rounded-circle p-1 me-2">
+                            <i class="fas fa-check text-white" style="font-size: 0.8rem;"></i>
+                        </div>
+                        <span>Database</span>
+                    </div>
+                    <span class="badge bg-success">Optimal</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts and Analytics -->
+<div class="row g-4 mt-4">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="mb-0">Application Trends</h5>
+                <div class="btn-group btn-group-sm" role="group">
+                    <input type="radio" class="btn-check" name="applicationTrend" id="monthly" autocomplete="off" checked>
+                    <label class="btn btn-outline-primary" for="monthly">Monthly</label>
+                    
+                    <input type="radio" class="btn-check" name="applicationTrend" id="yearly" autocomplete="off">
+                    <label class="btn btn-outline-primary" for="yearly">Yearly</label>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="applicationChart"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="mb-0">Course Popularity</h5>
+                <a href="/Admin/Courses/Index" class="text-decoration-none">View Details</a>
+            </div>
+            <div class="chart-container">
+                <canvas id="courseChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activities -->
+<div class="row g-4 mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="mb-0">Recent System Activities</h5>
+                <div class="btn-group btn-group-sm" role="group">
+                    <button class="btn btn-outline-primary active">Today</button>
+                    <button class="btn btn-outline-primary">This Week</button>
+                    <button class="btn btn-outline-primary">This Month</button>
+                </div>
+            </div>
+            
+            <div class="activity-timeline">
+                <div class="activity-item d-flex align-items-start mb-4">
+                    <div class="activity-icon bg-primary bg-opacity-10 rounded-circle p-2 me-3">
+                        <i class="fas fa-user-plus text-primary"></i>
+                    </div>
+                    <div class="activity-content flex-grow-1">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h6 class="mb-1">New application received</h6>
+                                <p class="text-muted mb-1">John Doe applied for Computer Science program</p>
+                            </div>
+                            <small class="text-muted">2 hours ago</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="activity-item d-flex align-items-start mb-4">
+                    <div class="activity-icon bg-success bg-opacity-10 rounded-circle p-2 me-3">
+                        <i class="fas fa-check text-success"></i>
+                    </div>
+                    <div class="activity-content flex-grow-1">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h6 class="mb-1">Application approved</h6>
+                                <p class="text-muted mb-1">Jane Smith's application has been approved by Admin</p>
+                            </div>
+                            <small class="text-muted">4 hours ago</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="activity-item d-flex align-items-start mb-4">
+                    <div class="activity-icon bg-warning bg-opacity-10 rounded-circle p-2 me-3">
+                        <i class="fas fa-credit-card text-warning"></i>
+                    </div>
+                    <div class="activity-content flex-grow-1">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h6 class="mb-1">Payment received</h6>
+                                <p class="text-muted mb-1">Student ID: STU2024001 paid $6,000 semester fee</p>
+                            </div>
+                            <small class="text-muted">6 hours ago</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Action Modal -->
+<div class="modal fade" id="quickActionModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Quick Actions</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <a href="/Admin/Admissions/Create" class="card text-decoration-none h-100">
+                            <div class="card-body text-center p-4">
+                                <i class="fas fa-user-plus text-primary mb-2" style="font-size: 2rem;"></i>
+                                <h6>New Application</h6>
+                                <p class="text-muted small mb-0">Create manual application</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <a href="/Admin/Content/Create" class="card text-decoration-none h-100">
+                            <div class="card-body text-center p-4">
+                                <i class="fas fa-calendar-plus text-success mb-2" style="font-size: 2rem;"></i>
+                                <h6>Add Event</h6>
+                                <p class="text-muted small mb-0">Create new event</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <a href="/Admin/Courses/Create" class="card text-decoration-none h-100">
+                            <div class="card-body text-center p-4">
+                                <i class="fas fa-book-plus text-info mb-2" style="font-size: 2rem;"></i>
+                                <h6>New Course</h6>
+                                <p class="text-muted small mb-0">Add course program</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <a href="/Admin/Reports/Index" class="card text-decoration-none h-100">
+                            <div class="card-body text-center p-4">
+                                <i class="fas fa-file-export text-warning mb-2" style="font-size: 2rem;"></i>
+                                <h6>Export Data</h6>
+                                <p class="text-muted small mb-0">Generate reports</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Application Trends Chart
+        const applicationCtx = document.getElementById('applicationChart').getContext('2d');
+        const applicationChart = new Chart(applicationCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                datasets: [{
+                    label: 'Applications',
+                    data: [65, 89, 123, 156, 189, 245, 198, 234, 267, 298, 245, 289],
+                    borderColor: '#3B82F6',
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                aspectRatio: 1,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: '#E5E7EB'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            color: '#E5E7EB'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Course Popularity Chart
+        const courseCtx = document.getElementById('courseChart').getContext('2d');
+        const courseChart = new Chart(courseCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Computer Science', 'Data Science', 'Business Admin', 'Digital Marketing', 'Cybersecurity'],
+                datasets: [{
+                    data: [35, 25, 20, 12, 8],
+                    backgroundColor: [
+                        '#3B82F6',
+                        '#10B981',
+                        '#F59E0B',
+                        '#EF4444',
+                        '#6366F1'
+                    ],
+                    borderWidth: 2,
+                    borderColor: '#FFFFFF'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                aspectRatio: 1,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 20,
+                            usePointStyle: true
+                        }
+                    }
+                }
+            }
+        });
+
+        // Chart period toggle for application trends
+        document.querySelectorAll('input[name="applicationTrend"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.id === 'yearly') {
+                    applicationChart.data.labels = ['2019', '2020', '2021', '2022', '2023', '2024'];
+                    applicationChart.data.datasets[0].data = [1200, 1450, 1678, 1890, 2134, 2456];
+                } else {
+                    applicationChart.data.labels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                    applicationChart.data.datasets[0].data = [65, 89, 123, 156, 189, 245, 198, 234, 267, 298, 245, 289];
+                }
+                applicationChart.update();
+            });
+        });
+
+        // Activity period toggle
+        document.querySelectorAll('.btn-group .btn-outline-primary').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class from siblings
+                this.parentElement.querySelectorAll('.btn').forEach(sibling => {
+                    sibling.classList.remove('active');
+                });
+                // Add active class to clicked button
+                this.classList.add('active');
+            });
+        });
+    </script>
+}

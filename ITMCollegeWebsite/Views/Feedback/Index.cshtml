@@ -1,0 +1,523 @@
+@{
+    ViewData["Title"] = "Feedback";
+}
+
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="/">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Feedback</li>
+                    </ol>
+                </nav>
+                <h1 class="page-title">Share Your Feedback</h1>
+                <p class="page-subtitle">Your opinion matters to us. Help us improve our services and programs</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Feedback Section -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <!-- Feedback Stats -->
+                <div class="feedback-stats mb-5">
+                    <div class="row text-center">
+                        <div class="col-md-4">
+                            <div class="stat-item">
+                                <div class="stat-number">1,250+</div>
+                                <div class="stat-label">Feedback Received</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="stat-item">
+                                <div class="stat-number">4.8/5</div>
+                                <div class="stat-label">Average Rating</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="stat-item">
+                                <div class="stat-number">95%</div>
+                                <div class="stat-label">Issues Resolved</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feedback Form -->
+                <div class="feedback-form-card">
+                    <div class="form-header text-center mb-4">
+                        <h3>Submit Your Feedback</h3>
+                        <p>We value your thoughts and suggestions to help us serve you better</p>
+                    </div>
+
+                    <form id="feedbackForm" asp-action="SubmitFeedback" method="post">
+                        <div class="row g-3">
+                            <!-- Personal Information -->
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="name" class="form-label">Full Name *</label>
+                                    <input type="text" class="form-control" id="name" name="Name" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="email" class="form-label">Email Address *</label>
+                                    <input type="email" class="form-control" id="email" name="Email" required>
+                                </div>
+                            </div>
+
+                            <!-- User Type -->
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="userType" class="form-label">I am a *</label>
+                                    <select class="form-select" id="userType" name="UserType" required>
+                                        <option value="">Select your role</option>
+                                        <option value="Current Student">Current Student</option>
+                                        <option value="Prospective Student">Prospective Student</option>
+                                        <option value="Alumni">Alumni</option>
+                                        <option value="Parent/Guardian">Parent/Guardian</option>
+                                        <option value="Faculty/Staff">Faculty/Staff</option>
+                                        <option value="Visitor">Visitor</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Feedback Category -->
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="category" class="form-label">Feedback Category *</label>
+                                    <select class="form-select" id="category" name="Category" required>
+                                        <option value="">Select category</option>
+                                        <option value="Academic Programs">Academic Programs</option>
+                                        <option value="Faculty & Teaching">Faculty & Teaching</option>
+                                        <option value="Facilities">Facilities</option>
+                                        <option value="Student Services">Student Services</option>
+                                        <option value="Admission Process">Admission Process</option>
+                                        <option value="Technology & Website">Technology & Website</option>
+                                        <option value="Financial Services">Financial Services</option>
+                                        <option value="General Experience">General Experience</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Overall Rating -->
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label">Overall Rating *</label>
+                                    <div class="rating-input">
+                                        <input type="radio" id="star5" name="Rating" value="5" required>
+                                        <label for="star5" class="star"><i class="fas fa-star"></i></label>
+                                        
+                                        <input type="radio" id="star4" name="Rating" value="4">
+                                        <label for="star4" class="star"><i class="fas fa-star"></i></label>
+                                        
+                                        <input type="radio" id="star3" name="Rating" value="3">
+                                        <label for="star3" class="star"><i class="fas fa-star"></i></label>
+                                        
+                                        <input type="radio" id="star2" name="Rating" value="2">
+                                        <label for="star2" class="star"><i class="fas fa-star"></i></label>
+                                        
+                                        <input type="radio" id="star1" name="Rating" value="1">
+                                        <label for="star1" class="star"><i class="fas fa-star"></i></label>
+                                    </div>
+                                    <small class="text-muted">Click on stars to rate (5 = Excellent, 1 = Poor)</small>
+                                </div>
+                            </div>
+
+                            <!-- Feedback Message -->
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="message" class="form-label">Your Feedback *</label>
+                                    <textarea class="form-control" id="message" name="Message" rows="6" required 
+                                              placeholder="Please share your detailed feedback, suggestions, or concerns..."></textarea>
+                                    <small class="text-muted">Minimum 10 characters required</small>
+                                </div>
+                            </div>
+
+                            <!-- Suggestions -->
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="suggestions" class="form-label">Suggestions for Improvement</label>
+                                    <textarea class="form-control" id="suggestions" name="Suggestions" rows="3" 
+                                              placeholder="What specific improvements would you like to see? (Optional)"></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Contact Preference -->
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label class="form-label">Contact Preference</label>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="allowContact" name="AllowContact">
+                                        <label class="form-check-label" for="allowContact">
+                                            I allow ITM College to contact me regarding this feedback
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="anonymous" name="Anonymous">
+                                        <label class="form-check-label" for="anonymous">
+                                            Submit this feedback anonymously
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="col-12 text-center">
+                                <button type="submit" class="btn btn-primary-custom btn-lg">
+                                    <i class="fas fa-paper-plane me-2"></i>Submit Feedback
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Feedback Guidelines -->
+            <div class="col-lg-4">
+                <div class="feedback-guidelines">
+                    <h4 class="mb-3">Feedback Guidelines</h4>
+                    
+                    <div class="guideline-item">
+                        <div class="guideline-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="guideline-content">
+                            <h6>Be Constructive</h6>
+                            <p>Provide specific, actionable feedback that helps us improve.</p>
+                        </div>
+                    </div>
+
+                    <div class="guideline-item">
+                        <div class="guideline-icon">
+                            <i class="fas fa-respect"></i>
+                        </div>
+                        <div class="guideline-content">
+                            <h6>Stay Respectful</h6>
+                            <p>Maintain a professional and respectful tone in your feedback.</p>
+                        </div>
+                    </div>
+
+                    <div class="guideline-item">
+                        <div class="guideline-icon">
+                            <i class="fas fa-detail"></i>
+                        </div>
+                        <div class="guideline-content">
+                            <h6>Be Specific</h6>
+                            <p>Include specific details, dates, and examples when relevant.</p>
+                        </div>
+                    </div>
+
+                    <div class="guideline-item">
+                        <div class="guideline-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="guideline-content">
+                            <h6>Response Time</h6>
+                            <p>We typically respond to feedback within 2-3 business days.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Improvements -->
+                <div class="recent-improvements mt-4">
+                    <h4 class="mb-3">Recent Improvements</h4>
+                    <p class="mb-3">Based on your feedback, we've made these improvements:</p>
+                    
+                    <ul class="improvement-list">
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Extended library hours based on student requests
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Improved online application process
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Added more parking spaces on campus
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Enhanced cafeteria menu options
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Upgraded computer lab equipment
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Contact Alternative -->
+                <div class="contact-alternative mt-4">
+                    <h4 class="mb-3">Need Immediate Help?</h4>
+                    <p class="mb-3">For urgent matters, contact us directly:</p>
+                    
+                    <div class="contact-option">
+                        <i class="fas fa-phone text-primary me-2"></i>
+                        <a href="tel:+15551234567">+1 (555) 123-4567</a>
+                    </div>
+                    <div class="contact-option">
+                        <i class="fas fa-envelope text-primary me-2"></i>
+                        <a href="mailto:feedback@itmcollege.edu">feedback@itmcollege.edu</a>
+                    </div>
+                    <div class="contact-option">
+                        <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                        <span>Student Services Office<br>Building A, Room 101</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section bg-light section-padding">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">What Our Community Says</h2>
+            <p class="section-subtitle">Real feedback from our students, faculty, and staff</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"The feedback system really works! I suggested improvements to the online portal, and they implemented changes within a month."</p>
+                    <div class="testimonial-author">
+                        <img src="https://ui-avatars.com/api/?name=John+Smith&background=6366F1&color=ffffff&size=50" alt="John Smith" class="author-avatar" onerror="this.src='https://picsum.photos/50/50?random=1100'; this.onerror=null;">
+                        <div class="author-info">
+                            <h6>John Smith</h6>
+                            <span>Computer Science Student</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"I appreciate how seriously ITM College takes feedback. They always respond promptly and take action on valid suggestions."</p>
+                    <div class="testimonial-author">
+                        <img src="https://ui-avatars.com/api/?name=Sarah+Davis&background=10B981&color=ffffff&size=50" alt="Sarah Davis" class="author-avatar" onerror="this.src='https://picsum.photos/50/50?random=1101'; this.onerror=null;">
+                        <div class="author-info">
+                            <h6>Sarah Davis</h6>
+                            <span>Faculty Member</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"The anonymous feedback option made me comfortable sharing honest opinions about campus facilities."</p>
+                    <div class="testimonial-author">
+                        <img src="https://ui-avatars.com/api/?name=Mike+Johnson&background=F59E0B&color=ffffff&size=50" alt="Mike Johnson" class="author-avatar" onerror="this.src='https://picsum.photos/50/50?random=1102'; this.onerror=null;">
+                        <div class="author-info">
+                            <h6>Mike Johnson</h6>
+                            <span>Alumni</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        // Star Rating Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const stars = document.querySelectorAll('.rating-input .star');
+            const ratingInputs = document.querySelectorAll('.rating-input input[type="radio"]');
+            
+            stars.forEach((star, index) => {
+                star.addEventListener('click', function() {
+                    const rating = 5 - index;
+                    ratingInputs[index].checked = true;
+                    updateStars(rating);
+                });
+                
+                star.addEventListener('mouseover', function() {
+                    const rating = 5 - index;
+                    highlightStars(rating);
+                });
+            });
+            
+            document.querySelector('.rating-input').addEventListener('mouseleave', function() {
+                const checkedRating = document.querySelector('.rating-input input[type="radio"]:checked');
+                if (checkedRating) {
+                    updateStars(parseInt(checkedRating.value));
+                } else {
+                    updateStars(0);
+                }
+            });
+            
+            function updateStars(rating) {
+                stars.forEach((star, index) => {
+                    if (5 - index <= rating) {
+                        star.classList.add('active');
+                    } else {
+                        star.classList.remove('active');
+                    }
+                });
+            }
+            
+            function highlightStars(rating) {
+                stars.forEach((star, index) => {
+                    if (5 - index <= rating) {
+                        star.classList.add('hover');
+                    } else {
+                        star.classList.remove('hover');
+                    }
+                });
+            }
+        });
+
+        // Form Submission
+        document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate form
+            const requiredFields = this.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                    field.classList.add('is-invalid');
+                } else {
+                    field.classList.remove('is-invalid');
+                }
+            });
+            
+            // Validate message length
+            const message = document.getElementById('message');
+            if (message.value.trim().length < 10) {
+                isValid = false;
+                message.classList.add('is-invalid');
+                showToast('Feedback message must be at least 10 characters long.', 'error');
+            }
+            
+            if (isValid) {
+                // Show loading state
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Submitting...';
+                submitBtn.disabled = true;
+                
+                // Simulate form submission
+                setTimeout(() => {
+                    showToast('Thank you for your feedback! We appreciate your input and will review it carefully.', 'success');
+                    
+                    // Reset form
+                    this.reset();
+                    document.querySelectorAll('.rating-input .star').forEach(star => {
+                        star.classList.remove('active');
+                    });
+                    
+                    // Reset button
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }, 2000);
+            } else {
+                showToast('Please fill in all required fields correctly.', 'error');
+            }
+        });
+        
+        // Toast notification function
+        function showToast(message, type) {
+            const toast = document.createElement('div');
+            toast.className = `toast align-items-center text-white bg-${type === 'success' ? 'success' : 'danger'} border-0`;
+            toast.setAttribute('role', 'alert');
+            toast.innerHTML = `
+                <div class="d-flex">
+                    <div class="toast-body">
+                        <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'} me-2"></i>
+                        ${message}
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                </div>
+            `;
+            
+            let container = document.getElementById('toast-container');
+            if (!container) {
+                container = document.createElement('div');
+                container.id = 'toast-container';
+                container.className = 'toast-container position-fixed top-0 end-0 p-3';
+                container.style.zIndex = '1055';
+                container.style.marginTop = '80px';
+                document.body.appendChild(container);
+            }
+            
+            container.appendChild(toast);
+            
+            const bsToast = new bootstrap.Toast(toast);
+            bsToast.show();
+            
+            toast.addEventListener('hidden.bs.toast', () => {
+                toast.remove();
+            });
+        }
+    </script>
+    
+    <style>
+        .rating-input {
+            display: flex;
+            flex-direction: row-reverse;
+            gap: 5px;
+            justify-content: flex-end;
+        }
+        
+        .rating-input input[type="radio"] {
+            display: none;
+        }
+        
+        .rating-input .star {
+            cursor: pointer;
+            color: #ddd;
+            font-size: 1.5rem;
+            transition: color 0.2s;
+        }
+        
+        .rating-input .star:hover,
+        .rating-input .star.hover {
+            color: #ffc107;
+        }
+        
+        .rating-input .star.active {
+            color: #ffc107;
+        }
+        
+        .rating-input input[type="radio"]:checked ~ .star {
+            color: #ffc107;
+        }
+    </style>
+}

@@ -1,0 +1,60 @@
+@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="text-center">
+                <div class="access-denied-icon mb-4">
+                    <i class="fas fa-ban text-danger" style="font-size: 5rem;"></i>
+                </div>
+
+                <h2 class="text-danger mb-3">Access Denied</h2>
+                <p class="lead text-muted mb-4">You don't have permission to access this page or resource.</p>
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h6 class="card-title">Why am I seeing this?</h6>
+                        <ul class="list-unstyled text-start">
+                            <li class="mb-2"><i class="fas fa-user-lock text-warning me-2"></i>You may not have the required role or permissions</li>
+                            <li class="mb-2"><i class="fas fa-sign-in-alt text-info me-2"></i>You might need to log in with a different account</li>
+                            <li class="mb-2"><i class="fas fa-user-graduate text-success me-2"></i>This area might be restricted to specific user types (Admin, Faculty, Student)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h6 class="card-title">What can I do?</h6>
+                        <div class="row text-start">
+                            <div class="col-12">
+                                <p class="mb-2"><i class="fas fa-sign-in-alt text-primary me-2"></i><strong>Login:</strong> Make sure you're logged in with the correct account</p>
+                                <p class="mb-2"><i class="fas fa-user-check text-success me-2"></i><strong>Check Role:</strong> Verify you have the appropriate permissions</p>
+                                <p class="mb-2"><i class="fas fa-phone text-info me-2"></i><strong>Contact Admin:</strong> Reach out to administrators if you believe this is an error</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                    <a href="@Url.Action("Login", "Account")" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt me-1"></i>Login
+                    </a>
+                    <a href="@Url.Action("Index", "Contact")" class="btn btn-outline-info">
+                        <i class="fas fa-phone me-1"></i>Contact Admin
+                    </a>
+                    <a href="@Url.Action("Index", "Home")" class="btn btn-outline-secondary">
+                        <i class="fas fa-home me-1"></i>Back to Home
+                    </a>
+                </div>
+
+                <div class="mt-4">
+                    <small class="text-muted">
+                        If you believe you should have access to this page, please contact the system administrator at <a href="mailto:admin@itm.edu.vn">admin@itm.edu.vn</a>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

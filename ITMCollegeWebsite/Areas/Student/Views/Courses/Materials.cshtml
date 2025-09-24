@@ -1,0 +1,423 @@
+@{
+    ViewData["Title"] = "Course Materials";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-folder-open text-primary me-2"></i>Course Materials</h2>
+                <div class="d-flex gap-2">
+                    <a href="@Url.Action("Details", new { id = ViewBag.CourseId })" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left me-1"></i>Back to Course
+                    </a>
+                    <button class="btn btn-primary" onclick="downloadAllMaterials()">
+                        <i class="fas fa-download me-1"></i>Download All
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Course Info Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h5 class="mb-1">@ViewBag.CourseName</h5>
+                            <p class="mb-0">@ViewBag.CourseCode | Professor @ViewBag.Professor</p>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <span class="badge bg-light text-primary fs-6">@ViewBag.MaterialCount Materials Available</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter and Sort -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-3">
+                            <label class="form-label">Filter by Type</label>
+                            <select class="form-select" id="typeFilter" onchange="filterMaterials()">
+                                <option value="">All Types</option>
+                                <option value="lecture">Lecture Notes</option>
+                                <option value="assignment">Assignments</option>
+                                <option value="video">Video Lectures</option>
+                                <option value="reading">Reading Materials</option>
+                                <option value="quiz">Quizzes</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Filter by Week</label>
+                            <select class="form-select" id="weekFilter" onchange="filterMaterials()">
+                                <option value="">All Weeks</option>
+                                <option value="week1">Week 1</option>
+                                <option value="week2">Week 2</option>
+                                <option value="week3">Week 3</option>
+                                <option value="week4">Week 4</option>
+                                <option value="week5">Week 5</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Sort by</label>
+                            <select class="form-select" id="sortFilter" onchange="sortMaterials()">
+                                <option value="date-desc">Newest First</option>
+                                <option value="date-asc">Oldest First</option>
+                                <option value="name-asc">Name A-Z</option>
+                                <option value="name-desc">Name Z-A</option>
+                                <option value="type">Type</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Search</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" placeholder="Search materials..." id="searchInput" onkeyup="searchMaterials()">
+                                <button class="btn btn-outline-secondary" type="button" onclick="clearSearch()">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Materials by Week -->
+    <div class="row">
+        <div class="col-12">
+            <!-- Week 1 -->
+            <div class="card mb-4 material-week" data-week="week1">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">
+                            <i class="fas fa-calendar-week text-primary me-2"></i>Week 1: Introduction to Web Development
+                        </h5>
+                        <button class="btn btn-outline-primary btn-sm" onclick="toggleWeek('week1')">
+                            <i class="fas fa-chevron-down" id="week1-icon"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body" id="week1-content">
+                    <div class="row g-3">
+                        <!-- Lecture Notes -->
+                        <div class="col-lg-6 material-item" data-type="lecture" data-week="week1">
+                            <div class="card border-primary">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start">
+                                        <div class="flex-shrink-0 me-3">
+                                            <i class="fas fa-file-powerpoint fa-2x text-primary"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-1">Introduction to HTML & CSS</h6>
+                                            <p class="text-muted small mb-2">Lecture slides covering HTML structure, CSS basics, and responsive design principles.</p>
+                                            <div class="d-flex align-items-center text-muted small mb-2">
+                                                <i class="fas fa-file me-1"></i>
+                                                <span class="me-3">PowerPoint</span>
+                                                <i class="fas fa-download me-1"></i>
+                                                <span class="me-3">2.5 MB</span>
+                                                <i class="fas fa-calendar me-1"></i>
+                                                <span>Dec 14, 2024</span>
+                                            </div>
+                                            <div class="btn-group btn-group-sm">
+                                                <button class="btn btn-primary" onclick="downloadMaterial(1)">
+                                                    <i class="fas fa-download me-1"></i>Download
+                                                </button>
+                                                <button class="btn btn-outline-primary" onclick="previewMaterial(1)">
+                                                    <i class="fas fa-eye me-1"></i>Preview
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Video Lecture -->
+                        <div class="col-lg-6 material-item" data-type="video" data-week="week1">
+                            <div class="card border-danger">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start">
+                                        <div class="flex-shrink-0 me-3">
+                                            <i class="fas fa-play-circle fa-2x text-danger"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-1">HTML Basics Video Tutorial</h6>
+                                            <p class="text-muted small mb-2">45-minute video covering HTML tags, attributes, and document structure.</p>
+                                            <div class="d-flex align-items-center text-muted small mb-2">
+                                                <i class="fas fa-video me-1"></i>
+                                                <span class="me-3">MP4</span>
+                                                <i class="fas fa-clock me-1"></i>
+                                                <span class="me-3">45 min</span>
+                                                <i class="fas fa-calendar me-1"></i>
+                                                <span>Dec 14, 2024</span>
+                                            </div>
+                                            <div class="btn-group btn-group-sm">
+                                                <button class="btn btn-danger" onclick="watchVideo(1)">
+                                                    <i class="fas fa-play me-1"></i>Watch
+                                                </button>
+                                                <button class="btn btn-outline-danger" onclick="downloadMaterial(2)">
+                                                    <i class="fas fa-download me-1"></i>Download
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Assignment -->
+                        <div class="col-lg-6 material-item" data-type="assignment" data-week="week1">
+                            <div class="card border-warning">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start">
+                                        <div class="flex-shrink-0 me-3">
+                                            <i class="fas fa-tasks fa-2x text-warning"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-1">Assignment 1: Create Your First Webpage</h6>
+                                            <p class="text-muted small mb-2">Build a simple HTML page with proper structure and basic CSS styling.</p>
+                                            <div class="d-flex align-items-center text-muted small mb-2">
+                                                <i class="fas fa-file-pdf me-1"></i>
+                                                <span class="me-3">PDF</span>
+                                                <i class="fas fa-calendar-alt me-1"></i>
+                                                <span class="me-3">Due: Dec 21</span>
+                                                <span class="badge bg-warning text-dark">Pending</span>
+                                            </div>
+                                            <div class="btn-group btn-group-sm">
+                                                <button class="btn btn-warning" onclick="viewAssignment(1)">
+                                                    <i class="fas fa-eye me-1"></i>View Details
+                                                </button>
+                                                <button class="btn btn-outline-warning" onclick="downloadMaterial(3)">
+                                                    <i class="fas fa-download me-1"></i>Download
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Reading Material -->
+                        <div class="col-lg-6 material-item" data-type="reading" data-week="week1">
+                            <div class="card border-success">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start">
+                                        <div class="flex-shrink-0 me-3">
+                                            <i class="fas fa-book fa-2x text-success"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-1">Chapter 1: Web Technologies Overview</h6>
+                                            <p class="text-muted small mb-2">Required reading from the course textbook covering web development fundamentals.</p>
+                                            <div class="d-flex align-items-center text-muted small mb-2">
+                                                <i class="fas fa-file-pdf me-1"></i>
+                                                <span class="me-3">PDF</span>
+                                                <i class="fas fa-book-open me-1"></i>
+                                                <span class="me-3">15 pages</span>
+                                                <span class="badge bg-success">Read</span>
+                                            </div>
+                                            <div class="btn-group btn-group-sm">
+                                                <button class="btn btn-success" onclick="readMaterial(1)">
+                                                    <i class="fas fa-book-open me-1"></i>Read Online
+                                                </button>
+                                                <button class="btn btn-outline-success" onclick="downloadMaterial(4)">
+                                                    <i class="fas fa-download me-1"></i>Download
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Week 2 -->
+            <div class="card mb-4 material-week" data-week="week2">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">
+                            <i class="fas fa-calendar-week text-primary me-2"></i>Week 2: Advanced CSS & JavaScript Basics
+                        </h5>
+                        <button class="btn btn-outline-primary btn-sm" onclick="toggleWeek('week2')">
+                            <i class="fas fa-chevron-down" id="week2-icon"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body collapse" id="week2-content">
+                    <div class="row g-3">
+                        <!-- Sample materials for week 2 -->
+                        <div class="col-lg-6 material-item" data-type="lecture" data-week="week2">
+                            <div class="card border-primary">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start">
+                                        <div class="flex-shrink-0 me-3">
+                                            <i class="fas fa-file-powerpoint fa-2x text-primary"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-1">Advanced CSS Techniques</h6>
+                                            <p class="text-muted small mb-2">Flexbox, Grid, animations, and modern CSS features.</p>
+                                            <div class="d-flex align-items-center text-muted small mb-2">
+                                                <i class="fas fa-file me-1"></i>
+                                                <span class="me-3">PowerPoint</span>
+                                                <i class="fas fa-download me-1"></i>
+                                                <span class="me-3">3.2 MB</span>
+                                                <i class="fas fa-calendar me-1"></i>
+                                                <span>Dec 10, 2024</span>
+                                            </div>
+                                            <div class="btn-group btn-group-sm">
+                                                <button class="btn btn-primary" onclick="downloadMaterial(5)">
+                                                    <i class="fas fa-download me-1"></i>Download
+                                                </button>
+                                                <button class="btn btn-outline-primary" onclick="previewMaterial(5)">
+                                                    <i class="fas fa-eye me-1"></i>Preview
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6 material-item" data-type="video" data-week="week2">
+                            <div class="card border-danger">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start">
+                                        <div class="flex-shrink-0 me-3">
+                                            <i class="fas fa-play-circle fa-2x text-danger"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-1">JavaScript Fundamentals</h6>
+                                            <p class="text-muted small mb-2">Introduction to JavaScript syntax, variables, and functions.</p>
+                                            <div class="d-flex align-items-center text-muted small mb-2">
+                                                <i class="fas fa-video me-1"></i>
+                                                <span class="me-3">MP4</span>
+                                                <i class="fas fa-clock me-1"></i>
+                                                <span class="me-3">60 min</span>
+                                                <i class="fas fa-calendar me-1"></i>
+                                                <span>Dec 10, 2024</span>
+                                            </div>
+                                            <div class="btn-group btn-group-sm">
+                                                <button class="btn btn-danger" onclick="watchVideo(2)">
+                                                    <i class="fas fa-play me-1"></i>Watch
+                                                </button>
+                                                <button class="btn btn-outline-danger" onclick="downloadMaterial(6)">
+                                                    <i class="fas fa-download me-1"></i>Download
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function toggleWeek(weekId) {
+            const content = document.getElementById(weekId + '-content');
+            const icon = document.getElementById(weekId + '-icon');
+
+            if (content.classList.contains('collapse')) {
+                content.classList.remove('collapse');
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            } else {
+                content.classList.add('collapse');
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            }
+        }
+
+        function filterMaterials() {
+            const typeFilter = document.getElementById('typeFilter').value;
+            const weekFilter = document.getElementById('weekFilter').value;
+            const materials = document.querySelectorAll('.material-item');
+            const weeks = document.querySelectorAll('.material-week');
+
+            materials.forEach(material => {
+                const materialType = material.dataset.type;
+                const materialWeek = material.dataset.week;
+
+                let show = true;
+                if (typeFilter && materialType !== typeFilter) show = false;
+                if (weekFilter && materialWeek !== weekFilter) show = false;
+
+                material.style.display = show ? 'block' : 'none';
+            });
+
+            // Show/hide weeks based on filter
+            weeks.forEach(week => {
+                const weekId = week.dataset.week;
+                const visibleMaterials = week.querySelectorAll('.material-item:not([style*="display: none"])');
+
+                if (weekFilter && weekId !== weekFilter) {
+                    week.style.display = 'none';
+                } else if (visibleMaterials.length === 0) {
+                    week.style.display = 'none';
+                } else {
+                    week.style.display = 'block';
+                }
+            });
+        }
+
+        function searchMaterials() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const materials = document.querySelectorAll('.material-item');
+
+            materials.forEach(material => {
+                const text = material.textContent.toLowerCase();
+                material.style.display = text.includes(searchTerm) ? 'block' : 'none';
+            });
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            searchMaterials();
+        }
+
+        function sortMaterials() {
+            const sortBy = document.getElementById('sortFilter').value;
+            // Implement sorting logic here
+            alert('Sorting by: ' + sortBy);
+        }
+
+        function downloadMaterial(materialId) {
+            alert('Downloading material ' + materialId + '...');
+        }
+
+        function downloadAllMaterials() {
+            alert('Downloading all materials as ZIP file...');
+        }
+
+        function previewMaterial(materialId) {
+            alert('Opening preview for material ' + materialId + '...');
+        }
+
+        function watchVideo(videoId) {
+            alert('Opening video player for video ' + videoId + '...');
+        }
+
+        function viewAssignment(assignmentId) {
+            window.location.href = '@Url.Action("Details", "Assignments")/' + assignmentId;
+        }
+
+        function readMaterial(materialId) {
+            alert('Opening online reader for material ' + materialId + '...');
+        }
+    </script>
+}

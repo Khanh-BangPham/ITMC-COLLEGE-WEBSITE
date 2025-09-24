@@ -1,0 +1,478 @@
+@{
+    ViewData["Title"] = "My Grades";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-0">My Grades</h1>
+        <p class="text-muted">Academic performance and grade tracking</p>
+    </div>
+    <div>
+        <select class="form-select me-2" style="width: auto; display: inline-block;">
+            <option selected>@Model.CurrentSemester</option>
+            @if (Model.AvailableSemesters != null)
+            {
+                @foreach (var semester in Model.AvailableSemesters)
+                {
+                    @if (semester != Model.CurrentSemester)
+                    {
+                        <option>@semester</option>
+                    }
+                }
+            }
+        </select>
+        <button class="btn btn-outline-primary">
+            <i class="fas fa-download me-1"></i>Download Transcript
+        </button>
+    </div>
+</div>
+
+<!-- GPA Overview -->
+<div class="row g-3 mb-4">
+    <div class="col-lg-3 col-md-6">
+        <div class="card">
+            <div class="card-body text-center">
+                <div class="gpa-circle mb-3">
+                    <div class="gpa-value">@Model.SemesterGPA.ToString("F1")</div>
+                    <small class="text-muted">Current GPA</small>
+                </div>
+                <div class="progress mb-2">
+                    <div class="progress-bar bg-success" style="width: @((Model.SemesterGPA / 4.0m * 100).ToString("F1"))%"></div>
+                </div>
+                <small class="@(Model.SemesterGPA >= 3.5m ? "text-success" : Model.SemesterGPA >= 3.0m ? "text-warning" : "text-danger")">@(Model.SemesterGPA >= 3.5m ? "Excellent Performance" : Model.SemesterGPA >= 3.0m ? "Good Performance" : "Needs Improvement")</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="card">
+            <div class="card-body text-center">
+                <h3 class="text-primary mb-1">@Model.CGPA.ToString("F2")</h3>
+                <p class="text-muted mb-2">Cumulative GPA</p>
+                <small class="text-info">Based on @Model.TotalCredits credits</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="card">
+            <div class="card-body text-center">
+                <h3 class="text-success mb-1">@Model.EarnedCredits</h3>
+                <p class="text-muted mb-2">Credits This Semester</p>
+                <small class="text-success">@(Model.EarnedCredits >= 12 ? "Full-time student" : "Part-time student")</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="card">
+            <div class="card-body text-center">
+                <h3 class="text-warning mb-1">@Model.PassedSubjects</h3>
+                <p class="text-muted mb-2">Passed Subjects</p>
+                <small class="text-warning">Out of @Model.TotalSubjects subjects</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Grade Trends Chart -->
+<div class="row mb-4">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">GPA Trends</h5>
+                    <div class="btn-group btn-group-sm" role="group">
+                        <input type="radio" class="btn-check" name="chartView" id="semester" autocomplete="off" checked>
+                        <label class="btn btn-outline-primary" for="semester">Semester</label>
+                        <input type="radio" class="btn-check" name="chartView" id="course" autocomplete="off">
+                        <label class="btn btn-outline-primary" for="course">By Course</label>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <canvas id="gradeChart" height="300"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Grade Distribution</h5>
+            </div>
+            <div class="card-body">
+                @{
+                    var gradeDistribution = new Dictionary<string, int>();
+                    if (Model.Grades != null)
+                    {
+                        foreach (var grade in Model.Grades)
+                        {
+                            var letterGrade = grade.LetterGrade ?? "N/A";
+                            if (gradeDistribution.ContainsKey(letterGrade))
+                            {
+                                gradeDistribution[letterGrade]++;
+                            }
+                            else
+                            {
+                                gradeDistribution[letterGrade] = 1;
+                            }
+                        }
+                    }
+                    
+                    var totalCourses = Model.Grades?.Count ?? 0;
+                }
+                
+                @foreach (var grade in new[] { "A", "B", "C", "D", "F" })
+                {
+                    var count = gradeDistribution.ContainsKey(grade) ? gradeDistribution[grade] : 0;
+                    var percentage = totalCourses > 0 ? (count * 100.0m / totalCourses) : 0;
+                    var badgeClass = grade switch
+                    {
+                        "A" => "bg-success",
+                        "B" => "bg-primary", 
+                        "C" => "bg-warning",
+                        "D" => "bg-danger",
+                        "F" => "bg-dark",
+                        _ => "bg-secondary"
+                    };
+                    var progressClass = grade switch
+                    {
+                        "A" => "bg-success",
+                        "B" => "bg-primary",
+                        "C" => "bg-warning", 
+                        "D" => "bg-danger",
+                        "F" => "bg-dark",
+                        _ => "bg-secondary"
+                    };
+                    
+                    <div class="grade-distribution-item mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="grade-letter">@grade</span>
+                            <span class="badge @badgeClass">@count courses</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar @progressClass" style="width: @percentage.ToString("F1")%"></div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Current Semester Grades -->
+<div class="card mb-4">
+    <div class="card-header">
+        <h5 class="mb-0">Current Semester Grades - @Model.CurrentSemester</h5>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Course</th>
+                        <th>Instructor</th>
+                        <th>Credits</th>
+                        <th>Assignments</th>
+                        <th>Midterm</th>
+                        <th>Final</th>
+                        <th>Current Grade</th>
+                        <th>GPA Points</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Grades != null && Model.Grades.Count > 0)
+                    {
+                        @foreach (var grade in Model.Grades)
+                        {
+                            <tr>
+                                <td>
+                                    <div>
+                                        <strong>@grade.CourseName</strong>
+                                        <br>
+                                        <small class="text-muted">@grade.CourseCode</small>
+                                    </div>
+                                </td>
+                                <td>@grade.InstructorName</td>
+                                <td>@grade.Credits</td>
+                                <td>
+                                    <span class="badge bg-info">@grade.AssignmentScore.ToString("F1")%</span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-warning">@grade.MidtermScore.ToString("F1")%</span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-danger">@grade.FinalScore.ToString("F1")%</span>
+                                </td>
+                                <td>
+                                    <span class="grade-letter grade-@(grade.LetterGrade.ToLower())">@grade.LetterGrade</span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-primary">@grade.GpaPoints.ToString("F1")</span>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center py-5">
+                                <div class="empty-state">
+                                    <i class="fas fa-chart-line fa-3x text-muted mb-3"></i>
+                                    <h5 class="text-muted">No Grades Available</h5>
+                                    <p class="text-muted">Your grades will appear here once your instructors have graded your assignments and exams.</p>
+                                    <a href="@Url.Action("Index", "Assignments", new { area = "Student" })" class="btn btn-outline-primary">
+                                        <i class="fas fa-tasks me-2"></i>View Assignments
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer">
+        <div class="row text-center">
+            <div class="col-md-3">
+                <strong>Total Credits: @Model.TotalCredits</strong>
+            </div>
+            <div class="col-md-3">
+                <strong>Earned Credits: @Model.EarnedCredits</strong>
+            </div>
+            <div class="col-md-3">
+                <strong class="text-success">Semester GPA: @Model.SemesterGPA.ToString("F2")</strong>
+            </div>
+            <div class="col-md-3">
+                <strong class="text-primary">Cumulative GPA: @Model.CGPA.ToString("F2")</strong>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Grade History -->
+<div class="card">
+    <div class="card-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Grade History</h5>
+            <button class="btn btn-outline-secondary btn-sm" data-bs-toggle="collapse" data-bs-target="#gradeHistory">
+                <i class="fas fa-history me-1"></i>View Previous Semesters
+            </button>
+        </div>
+    </div>
+    <div class="collapse" id="gradeHistory">
+        <div class="card-body">
+            @if (Model.GradeHistory != null && Model.GradeHistory.Count > 0)
+            {
+                @foreach (var semester in Model.GradeHistory)
+                {
+                    <div class="semester-block mb-4">
+                        <h6 class="text-primary">@semester.SemesterName - GPA: @semester.SemesterGPA.ToString("F2")</h6>
+                        <div class="row">
+                            @foreach (var grade in semester.Grades)
+                            {
+                                <div class="col-md-6">
+                                    <div class="grade-history-item d-flex justify-content-between">
+                                        <span>@grade.CourseCode - @grade.CourseName</span>
+                                        <span class="grade-letter grade-@(grade.LetterGrade.ToLower())">@grade.LetterGrade</span>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="text-center py-4">
+                    <i class="fas fa-history fa-3x text-muted mb-3"></i>
+                    <h5 class="text-muted">No Grade History Available</h5>
+                    <p class="text-muted">Your previous semester grades will appear here.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Get data from server
+        const semesterData = @Html.Raw(Json.Serialize(Model.SemesterData ?? new object[0]));
+        const courseData = @Html.Raw(Json.Serialize(Model.CourseData ?? new object[0]));
+        
+        // Process semester data for chart
+        const semesterLabels = semesterData && semesterData.length > 0 ? semesterData.map(s => s.semester) : [];
+        const semesterGPAs = semesterData && semesterData.length > 0 ? semesterData.map(s => parseFloat(s.gpa.toFixed(2))) : [];
+        
+        // Calculate cumulative CGPA
+        let cumulativeCGPA = [];
+        let totalGradePoints = 0;
+        let totalCredits = 0;
+        
+        if (semesterData && semesterData.length > 0) {
+            semesterData.forEach(semester => {
+                totalGradePoints += semester.gpa * semester.credits;
+                totalCredits += semester.credits;
+                cumulativeCGPA.push(totalCredits > 0 ? parseFloat((totalGradePoints / totalCredits).toFixed(2)) : 0);
+            });
+        }
+        
+        // Process course data for chart
+        const courseLabels = courseData && courseData.length > 0 ? courseData.map(c => c.courseCode) : [];
+        const courseGrades = courseData && courseData.length > 0 ? courseData.map(c => parseFloat(c.gradePoints.toFixed(2))) : [];
+        
+        // GPA Trends Chart
+        const ctx = document.getElementById('gradeChart').getContext('2d');
+        const gradeChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: semesterLabels.length > 0 ? semesterLabels : ['No Data Available'],
+                datasets: [{
+                    label: 'Semester GPA',
+                    data: semesterGPAs.length > 0 ? semesterGPAs : [0],
+                    borderColor: '#667eea',
+                    backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4
+                }, {
+                    label: 'Cumulative GPA',
+                    data: cumulativeCGPA.length > 0 ? cumulativeCGPA : [0],
+                    borderColor: '#28a745',
+                    backgroundColor: 'rgba(40, 167, 69, 0.1)',
+                    borderWidth: 3,
+                    fill: false,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        min: 3.0,
+                        max: 4.0,
+                        ticks: {
+                            stepSize: 0.1
+                        }
+                    }
+                },
+                elements: {
+                    point: {
+                        radius: 6,
+                        hoverRadius: 8
+                    }
+                }
+            }
+        });
+
+        // Chart view toggle
+        document.querySelectorAll('input[name="chartView"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.id === 'course') {
+                    // Show course-wise grades
+                    gradeChart.data.labels = courseLabels.length > 0 ? courseLabels : ['No Data Available'];
+                    gradeChart.data.datasets[0].label = 'Course Grades';
+                    gradeChart.data.datasets[0].data = courseGrades.length > 0 ? courseGrades : [0];
+                    gradeChart.data.datasets[1].data = []; // Hide CGPA line for course view
+                    gradeChart.options.scales.y.min = 0;
+                    gradeChart.options.scales.y.max = 4.0;
+                } else {
+                    // Show semester-wise GPA
+                    gradeChart.data.labels = semesterLabels.length > 0 ? semesterLabels : ['No Data Available'];
+                    gradeChart.data.datasets[0].label = 'Semester GPA';
+                    gradeChart.data.datasets[0].data = semesterGPAs.length > 0 ? semesterGPAs : [0];
+                    gradeChart.data.datasets[1].data = cumulativeCGPA.length > 0 ? cumulativeCGPA : [0];
+                    gradeChart.options.scales.y.min = 3.0;
+                    gradeChart.options.scales.y.max = 4.0;
+                }
+                gradeChart.update();
+            });
+        });
+
+        // Animate progress bars
+        document.addEventListener('DOMContentLoaded', function() {
+            const progressBars = document.querySelectorAll('.progress-bar');
+            progressBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.transition = 'width 1s ease-in-out';
+                    bar.style.width = width;
+                }, 500);
+            });
+        });
+    </script>
+
+    <style>
+        .gpa-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            color: white;
+        }
+
+        .gpa-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .grade-letter {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .grade-a {
+            background: linear-gradient(135deg, #28a745, #20c997);
+        }
+
+        .grade-b {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+        }
+
+        .grade-c {
+            background: linear-gradient(135deg, #ffc107, #e0a800);
+        }
+
+        .grade-component {
+            text-align: center;
+        }
+
+        .current-grade {
+            text-align: center;
+        }
+
+        .grade-distribution-item .grade-letter {
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            font-size: 0.9rem;
+        }
+
+        .grade-history-item {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .grade-history-item:last-child {
+            border-bottom: none;
+        }
+
+        .semester-block {
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+    </style>
+}

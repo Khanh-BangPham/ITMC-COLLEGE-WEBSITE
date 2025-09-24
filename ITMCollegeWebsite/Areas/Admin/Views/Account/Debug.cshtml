@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Logout</title>
+</head>
+<body>
+    <h1>Debug Logout Test</h1>
+    
+    <h2>Test 1: Root AccountController</h2>
+    <form action="/Account/LogoutPost" method="post">
+        <input type="hidden" name="__RequestVerificationToken" value="@Html.AntiForgeryToken()" />
+        <button type="submit">Test Root Logout</button>
+    </form>
+    
+    <h2>Test 2: Admin Area AccountController</h2>
+    <form action="/Admin/Account/LogoutPost" method="post">
+        <input type="hidden" name="__RequestVerificationToken" value="@Html.AntiForgeryToken()" />
+        <button type="submit">Test Admin Logout</button>
+    </form>
+    
+    <h2>Test 3: Admin Area with asp-* attributes</h2>
+    <form asp-area="Admin" asp-controller="Account" asp-action="LogoutPost" method="post">
+        @Html.AntiForgeryToken()
+        <button type="submit">Test Admin Logout (asp-*)</button>
+    </form>
+</body>
+</html>

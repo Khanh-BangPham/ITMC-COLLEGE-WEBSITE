@@ -1,0 +1,184 @@
+@model ITMCollegeWebsite.Models.Course
+
+@{
+    ViewData["Title"] = "Edit Course";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Edit Course</h2>
+                <div>
+                    <a href="/Admin/Courses/Details/@Model.Id" class="btn btn-info me-2">
+                        <i class="fas fa-eye me-1"></i>View Details
+                    </a>
+                    <a href="/Admin/Courses" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left me-1"></i>Back to Courses
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Course Information</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Edit" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="Id" />
+                        <input type="hidden" asp-for="CreatedAtUtc" />
+                        <input type="hidden" asp-for="UpdatedAtUtc" />
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <!-- Basic Information -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h6 class="text-primary mb-3">Basic Information</h6>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="Code" class="form-label">Course Code *</label>
+                                    <input asp-for="Code" class="form-control" placeholder="e.g., CS101" />
+                                    <span asp-validation-for="Code" class="text-danger"></span>
+                                    <small class="form-text text-muted">Unique identifier for the course</small>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="Name" class="form-label">Course Name *</label>
+                                    <input asp-for="Name" class="form-control" placeholder="e.g., Introduction to Computer Science" />
+                                    <span asp-validation-for="Name" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label asp-for="Description" class="form-label">Course Description</label>
+                                    <textarea asp-for="Description" class="form-control" rows="4" placeholder="Detailed description of the course content and objectives"></textarea>
+                                    <span asp-validation-for="Description" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Academic Details -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h6 class="text-primary mb-3">Academic Details</h6>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="DepartmentId" class="form-label">Department *</label>
+                                    <select asp-for="DepartmentId" asp-items="ViewBag.Departments" class="form-select">
+                                        <option value="">Select Department</option>
+                                    </select>
+                                    <span asp-validation-for="DepartmentId" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="DurationMonths" class="form-label">Duration (Months) *</label>
+                                    <input asp-for="DurationMonths" class="form-control" min="1" max="60" />
+                                    <span asp-validation-for="DurationMonths" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="Fee" class="form-label">Course Fee *</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">$</span>
+                                        <input asp-for="Fee" class="form-control" min="0" step="0.01" />
+                                    </div>
+                                    <span asp-validation-for="Fee" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="ThumbnailPath" class="form-label">Thumbnail Image URL</label>
+                                    <input asp-for="ThumbnailPath" class="form-control" placeholder="https://example.com/image.jpg" />
+                                    <span asp-validation-for="ThumbnailPath" class="text-danger"></span>
+                                    <small class="form-text text-muted">Optional: URL for course thumbnail image</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Course Status -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h6 class="text-primary mb-3">Course Status</h6>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input asp-for="Featured" class="form-check-input" />
+                                    <label asp-for="Featured" class="form-check-label">
+                                        Featured Course
+                                    </label>
+                                    <small class="form-text text-muted d-block">Display this course prominently on the homepage</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="row">
+                            <div class="col-12">
+                                <hr>
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-save me-1"></i>Update Course
+                                        </button>
+                                        <a href="/Admin/Courses" class="btn btn-outline-secondary ms-2">
+                                            <i class="fas fa-times me-1"></i>Cancel
+                                        </a>
+                                    </div>
+                                    <div>
+                                        <button type="button" class="btn btn-outline-danger" onclick="confirmDelete('@Model.Id', '@Model.Name')">
+                                            <i class="fas fa-trash me-1"></i>Delete Course
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+
+    <script>
+        function confirmDelete(courseId, courseName) {
+            if (confirm(`Are you sure you want to delete the course "${courseName}"?\n\nThis action cannot be undone and will affect all related data.`)) {
+                // Create a form to submit the delete request
+                var form = document.createElement('form');
+                form.method = 'POST';
+                form.action = '/Admin/Courses/Delete';
+
+                var input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'id';
+                input.value = courseId;
+                form.appendChild(input);
+
+                var token = document.querySelector('input[name="__RequestVerificationToken"]');
+                if (token) {
+                    var tokenInput = document.createElement('input');
+                    tokenInput.type = 'hidden';
+                    tokenInput.name = '__RequestVerificationToken';
+                    tokenInput.value = token.value;
+                    form.appendChild(tokenInput);
+                }
+
+                document.body.appendChild(form);
+                form.submit();
+            }
+        }
+    </script>
+}

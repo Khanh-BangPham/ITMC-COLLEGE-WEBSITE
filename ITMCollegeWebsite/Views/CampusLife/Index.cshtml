@@ -1,0 +1,236 @@
+@{
+    ViewData["Title"] = "Campus Life";
+}
+
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="/">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Campus Life</li>
+                    </ol>
+                </nav>
+                <h1 class="page-title">Campus Life at ITM College</h1>
+                <p class="page-subtitle">Experience a vibrant community where learning extends beyond the classroom</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Campus Life Overview -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center mb-5">
+                <h2>More Than Just Academics</h2>
+                <p class="lead">At ITM College, we believe that a well-rounded education includes experiences outside the classroom. Our vibrant campus community offers countless opportunities for personal growth, leadership development, and lasting friendships.</p>
+            </div>
+        </div>
+
+        <!-- Campus Life Categories -->
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <div class="icon-box mb-3">
+                            <i class="fas fa-users fa-3x text-primary"></i>
+                        </div>
+                        <h5>Student Organizations</h5>
+                        <p>Join over 50 student clubs and organizations that match your interests and passions.</p>
+                        <a href="@Url.Action("Clubs", "CampusLife")" class="btn btn-outline-primary">Explore Clubs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <div class="icon-box mb-3">
+                            <i class="fas fa-running fa-3x text-success"></i>
+                        </div>
+                        <h5>Sports & Recreation</h5>
+                        <p>Stay active with our comprehensive athletics and recreational programs.</p>
+                        <a href="@Url.Action("Sports", "CampusLife")" class="btn btn-outline-success">View Sports</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <div class="icon-box mb-3">
+                            <i class="fas fa-home fa-3x text-warning"></i>
+                        </div>
+                        <h5>Campus Housing</h5>
+                        <p>Live on campus in our modern residence halls and experience true college life.</p>
+                        <a href="@Url.Action("Housing", "CampusLife")" class="btn btn-outline-warning">Housing Options</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <div class="icon-box mb-3">
+                            <i class="fas fa-calendar-alt fa-3x text-info"></i>
+                        </div>
+                        <h5>Campus Events</h5>
+                        <p>Participate in exciting events, festivals, and celebrations throughout the year.</p>
+                        <a href="@Url.Action("Events", "CampusLife")" class="btn btn-outline-info">View Events</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <div class="icon-box mb-3">
+                            <i class="fas fa-theater-masks fa-3x text-danger"></i>
+                        </div>
+                        <h5>Arts & Culture</h5>
+                        <p>Express your creativity through our arts programs, theater, and cultural activities.</p>
+                        <a href="@Url.Action("Activities", "CampusLife")" class="btn btn-outline-danger">Explore Arts</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <div class="icon-box mb-3">
+                            <i class="fas fa-hands-helping fa-3x text-secondary"></i>
+                        </div>
+                        <h5>Community Service</h5>
+                        <p>Make a difference through volunteer opportunities and community engagement.</p>
+                        <a href="@Url.Action("Activities", "CampusLife")" class="btn btn-outline-secondary">Get Involved</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Highlights -->
+<section class="section-padding bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Campus Life Highlights</h2>
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="feature-box">
+                    <div class="row align-items-center">
+                        <div class="col-md-4">
+                            <div class="feature-icon">
+                                <i class="fas fa-award fa-4x text-primary"></i>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <h4>Leadership Opportunities</h4>
+                            <p>Develop leadership skills through student government, club leadership roles, and campus activities.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="feature-box">
+                    <div class="row align-items-center">
+                        <div class="col-md-4">
+                            <div class="feature-icon">
+                                <i class="fas fa-globe fa-4x text-success"></i>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <h4>Cultural Diversity</h4>
+                            <p>Experience a rich, multicultural environment with students from around the world.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="feature-box">
+                    <div class="row align-items-center">
+                        <div class="col-md-4">
+                            <div class="feature-icon">
+                                <i class="fas fa-laptop fa-4x text-info"></i>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <h4>Modern Facilities</h4>
+                            <p>Enjoy state-of-the-art facilities including modern dormitories, recreation centers, and study spaces.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="feature-box">
+                    <div class="row align-items-center">
+                        <div class="col-md-4">
+                            <div class="feature-icon">
+                                <i class="fas fa-heart fa-4x text-danger"></i>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <h4>Student Support</h4>
+                            <p>Comprehensive support services including counseling, career guidance, and academic assistance.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="section-padding bg-primary text-white">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2>Ready to Join Our Community?</h2>
+                <p class="lead mb-4">Experience the vibrant campus life at ITM College. Apply today and become part of our amazing community!</p>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                    <a href="@Url.Action("Apply", "Admission")" class="btn btn-light btn-lg">
+                        <i class="fas fa-user-plus me-1"></i>Apply Now
+                    </a>
+                    <a href="@Url.Action("Index", "Contact")" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-question-circle me-1"></i>Learn More
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .icon-box {
+        background: rgba(0, 123, 255, 0.1);
+        border-radius: 50%;
+        width: 80px;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+    }
+
+    .feature-box {
+        background: white;
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        height: 100%;
+    }
+
+    .feature-icon {
+        text-align: center;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        transition: transform 0.3s ease;
+    }
+</style>

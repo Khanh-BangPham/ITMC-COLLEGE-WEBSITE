@@ -1,0 +1,541 @@
+@{
+    ViewData["Title"] = "Finance Management";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-0">Finance Management</h1>
+        <p class="text-muted">Manage fees, payments and financial reports</p>
+    </div>
+    <div>
+        <button class="btn btn-outline-primary me-2" data-bs-toggle="modal" data-bs-target="#feeStructureModal">
+            <i class="fas fa-cog me-1"></i>Fee Structure
+        </button>
+        <button class="btn btn-success" onclick="generateInvoice()">
+            <i class="fas fa-file-invoice-dollar me-1"></i>Generate Invoice
+        </button>
+    </div>
+</div>
+
+<!-- Financial Overview Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-lg-3 col-md-6">
+        <div class="stat-card">
+            <div class="stat-icon success">
+                <i class="fas fa-dollar-sign"></i>
+            </div>
+            <h3>$2.4M</h3>
+            <p class="text-muted mb-0">Total Revenue</p>
+            <small class="text-success"><i class="fas fa-arrow-up me-1"></i>15% this year</small>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="stat-card">
+            <div class="stat-icon primary">
+                <i class="fas fa-credit-card"></i>
+            </div>
+            <h3>$450K</h3>
+            <p class="text-muted mb-0">This Month</p>
+            <small class="text-info"><i class="fas fa-calendar me-1"></i>December 2024</small>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="stat-card">
+            <div class="stat-icon warning">
+                <i class="fas fa-clock"></i>
+            </div>
+            <h3>$85K</h3>
+            <p class="text-muted mb-0">Pending Payments</p>
+            <small class="text-warning"><i class="fas fa-exclamation-triangle me-1"></i>156 outstanding</small>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="stat-card">
+            <div class="stat-icon info">
+                <i class="fas fa-percentage"></i>
+            </div>
+            <h3>94%</h3>
+            <p class="text-muted mb-0">Collection Rate</p>
+            <small class="text-success"><i class="fas fa-chart-line me-1"></i>Above target</small>
+        </div>
+    </div>
+</div>
+
+<!-- Revenue Chart & Quick Stats -->
+<div class="row mb-4">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Revenue Trends</h5>
+                    <div class="btn-group btn-group-sm" role="group">
+                        <input type="radio" class="btn-check" name="revenueChart" id="monthly" autocomplete="off" checked>
+                        <label class="btn btn-outline-primary" for="monthly">Monthly</label>
+                        <input type="radio" class="btn-check" name="revenueChart" id="quarterly" autocomplete="off">
+                        <label class="btn btn-outline-primary" for="quarterly">Quarterly</label>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <canvas id="revenueChart" height="300"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card mb-3">
+            <div class="card-header">
+                <h5 class="mb-0">Payment Methods</h5>
+            </div>
+            <div class="card-body">
+                <div class="payment-method-item d-flex justify-content-between align-items-center mb-3">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-primary bg-opacity-10 rounded p-2 me-3">
+                            <i class="fas fa-credit-card text-primary"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-0">Credit Card</h6>
+                            <small class="text-muted">Online payments</small>
+                        </div>
+                    </div>
+                    <span class="badge bg-primary">65%</span>
+                </div>
+                <div class="payment-method-item d-flex justify-content-between align-items-center mb-3">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-success bg-opacity-10 rounded p-2 me-3">
+                            <i class="fas fa-university text-success"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-0">Bank Transfer</h6>
+                            <small class="text-muted">Direct deposits</small>
+                        </div>
+                    </div>
+                    <span class="badge bg-success">25%</span>
+                </div>
+                <div class="payment-method-item d-flex justify-content-between align-items-center mb-3">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-warning bg-opacity-10 rounded p-2 me-3">
+                            <i class="fas fa-money-bill text-warning"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-0">Cash</h6>
+                            <small class="text-muted">Office payments</small>
+                        </div>
+                    </div>
+                    <span class="badge bg-warning">10%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <button class="btn btn-outline-primary" onclick="bulkInvoiceGeneration()">
+                        <i class="fas fa-file-invoice me-2"></i>Bulk Invoice Generation
+                    </button>
+                    <button class="btn btn-outline-success" onclick="sendPaymentReminders()">
+                        <i class="fas fa-envelope me-2"></i>Send Payment Reminders
+                    </button>
+                    <button class="btn btn-outline-info" onclick="generateFinancialReport()">
+                        <i class="fas fa-chart-bar me-2"></i>Financial Report
+                    </button>
+                    <button class="btn btn-outline-warning" onclick="showOverduePayments()">
+                        <i class="fas fa-exclamation-triangle me-2"></i>Overdue Payments
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Transactions -->
+<div class="card">
+    <div class="card-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Recent Transactions</h5>
+            <div class="d-flex align-items-center">
+                <select class="form-select form-select-sm me-3" style="width: auto;">
+                    <option>All Transactions</option>
+                    <option>Payments Received</option>
+                    <option>Pending Payments</option>
+                    <option>Refunds</option>
+                </select>
+                <button class="btn btn-outline-secondary btn-sm">
+                    <i class="fas fa-download me-1"></i>Export
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Student</th>
+                        <th>Description</th>
+                        <th>Amount</th>
+                        <th>Payment Method</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge bg-light text-dark">#TXN2024001</span></td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="https://ui-avatars.com/api/?name=John+Doe&background=667eea&color=ffffff"
+                                     class="rounded-circle me-2" width="32" height="32">
+                                <div>
+                                    <h6 class="mb-0">John Doe</h6>
+                                    <small class="text-muted">STU2024001</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Semester Fee - Fall 2024</td>
+                        <td class="text-success fw-bold">$6,000</td>
+                        <td>
+                            <i class="fas fa-credit-card text-primary me-1"></i>
+                            Credit Card
+                        </td>
+                        <td>Dec 18, 2024</td>
+                        <td><span class="badge bg-success">Completed</span></td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-sm btn-outline-primary" title="View Receipt" onclick="viewReceipt(this)">
+                                    <i class="fas fa-receipt"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-info" title="Send Receipt" onclick="sendReceipt(this)">
+                                    <i class="fas fa-envelope"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge bg-light text-dark">#TXN2024002</span></td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="https://ui-avatars.com/api/?name=Jane+Smith&background=28a745&color=ffffff"
+                                     class="rounded-circle me-2" width="32" height="32">
+                                <div>
+                                    <h6 class="mb-0">Jane Smith</h6>
+                                    <small class="text-muted">STU2024002</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Lab Fee - Data Science</td>
+                        <td class="text-warning fw-bold">$500</td>
+                        <td>
+                            <i class="fas fa-clock text-warning me-1"></i>
+                            Pending
+                        </td>
+                        <td>Dec 18, 2024</td>
+                        <td><span class="badge bg-warning">Pending</span></td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-sm btn-outline-warning" title="Send Reminder" onclick="sendPaymentReminder(this)">
+                                    <i class="fas fa-bell"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-success" title="Mark as Paid" onclick="markAsPaid(this)">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge bg-light text-dark">#TXN2024003</span></td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="https://ui-avatars.com/api/?name=Mike+Johnson&background=ffc107&color=ffffff"
+                                     class="rounded-circle me-2" width="32" height="32">
+                                <div>
+                                    <h6 class="mb-0">Mike Johnson</h6>
+                                    <small class="text-muted">STU2024003</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Application Fee</td>
+                        <td class="text-success fw-bold">$100</td>
+                        <td>
+                            <i class="fas fa-university text-success me-1"></i>
+                            Bank Transfer
+                        </td>
+                        <td>Dec 17, 2024</td>
+                        <td><span class="badge bg-success">Completed</span></td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-sm btn-outline-primary" title="View Receipt" onclick="viewReceipt(this)">
+                                    <i class="fas fa-receipt"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-info" title="Send Receipt" onclick="sendReceipt(this)">
+                                    <i class="fas fa-envelope"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Fee Structure Modal -->
+<div class="modal fade" id="feeStructureModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Fee Structure Management</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Department</th>
+                                <th>Course Type</th>
+                                <th>Semester Fee</th>
+                                <th>Lab Fee</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Computer Science</td>
+                                <td>Undergraduate</td>
+                                <td>$6,000</td>
+                                <td>$800</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-warning">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Data Science</td>
+                                <td>Undergraduate</td>
+                                <td>$6,500</td>
+                                <td>$500</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-warning">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Business Administration</td>
+                                <td>Undergraduate</td>
+                                <td>$5,500</td>
+                                <td>$200</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-warning">Edit</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Add New Fee Structure</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Revenue Chart
+        const ctx = document.getElementById('revenueChart').getContext('2d');
+        const revenueChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                datasets: [{
+                    label: 'Revenue',
+                    data: [180000, 190000, 220000, 210000, 240000, 280000, 260000, 290000, 320000, 310000, 350000, 450000],
+                    borderColor: '#667eea',
+                    backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return '$' + (value / 1000) + 'K';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Chart period toggle
+        document.querySelectorAll('input[name="revenueChart"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.id === 'quarterly') {
+                    revenueChart.data.labels = ['Q1 2024', 'Q2 2024', 'Q3 2024', 'Q4 2024'];
+                    revenueChart.data.datasets[0].data = [590000, 730000, 870000, 1110000];
+                } else {
+                    revenueChart.data.labels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                    revenueChart.data.datasets[0].data = [180000, 190000, 220000, 210000, 240000, 280000, 260000, 290000, 320000, 310000, 350000, 450000];
+                }
+                revenueChart.update();
+            });
+        });
+
+        // Initialize tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[title]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+
+        // Finance action functions
+        function generateInvoice() {
+            const btn = event.target;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Generating...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                showNotification('Invoice generated successfully!', 'success');
+            }, 2000);
+        }
+
+        function bulkInvoiceGeneration() {
+            if (confirm('Generate invoices for all pending payments?')) {
+                const btn = event.target;
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Generating...';
+                btn.disabled = true;
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    showNotification('Bulk invoices generated successfully!', 'success');
+                }, 3000);
+            }
+        }
+
+        function sendPaymentReminders() {
+            const btn = event.target;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Sending...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                showNotification('Payment reminders sent successfully!', 'success');
+            }, 2000);
+        }
+
+        function generateFinancialReport() {
+            const btn = event.target;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Generating...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                showNotification('Financial report generated successfully!', 'success');
+            }, 2500);
+        }
+
+        function showOverduePayments() {
+            showNotification('Showing overdue payments filter...', 'info');
+            // Here you would filter the table to show only overdue payments
+        }
+
+        function viewReceipt(button) {
+            const row = button.closest('tr');
+            const transactionId = row.querySelector('.badge').textContent;
+            showNotification(`Opening receipt for ${transactionId}`, 'info');
+            // Here you would open receipt modal or new window
+        }
+
+        function sendReceipt(button) {
+            const row = button.closest('tr');
+            const transactionId = row.querySelector('.badge').textContent;
+            const studentName = row.querySelector('h6').textContent;
+            
+            showNotification(`Receipt sent to ${studentName} for ${transactionId}`, 'success');
+        }
+
+        function sendPaymentReminder(button) {
+            const row = button.closest('tr');
+            const studentName = row.querySelector('h6').textContent;
+            const amount = row.cells[3].textContent;
+            
+            showNotification(`Payment reminder sent to ${studentName} for ${amount}`, 'info');
+        }
+
+        function markAsPaid(button) {
+            const row = button.closest('tr');
+            const studentName = row.querySelector('h6').textContent;
+            const transactionId = row.querySelector('.badge').textContent;
+            
+            if (confirm(`Mark payment as completed for ${studentName} (${transactionId})?`)) {
+                // Update status badge
+                const statusBadge = row.querySelector('td:nth-child(7) .badge');
+                statusBadge.className = 'badge bg-success';
+                statusBadge.textContent = 'Completed';
+                
+                // Update payment method
+                const paymentCell = row.cells[4];
+                paymentCell.innerHTML = '<i class="fas fa-credit-card text-primary me-1"></i>Credit Card';
+                
+                // Update buttons
+                button.parentElement.innerHTML = `
+                    <button class="btn btn-sm btn-outline-primary" title="View Receipt" onclick="viewReceipt(this)">
+                        <i class="fas fa-receipt"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-info" title="Send Receipt" onclick="sendReceipt(this)">
+                        <i class="fas fa-envelope"></i>
+                    </button>
+                `;
+                
+                showNotification(`Payment marked as completed for ${studentName}`, 'success');
+            }
+        }
+
+        function showNotification(message, type = 'info') {
+            const alertClass = type === 'success' ? 'alert-success' : 
+                              type === 'error' ? 'alert-danger' : 
+                              type === 'warning' ? 'alert-warning' : 'alert-info';
+            
+            const notification = document.createElement('div');
+            notification.className = `alert ${alertClass} alert-dismissible fade show position-fixed`;
+            notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            notification.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+    </script>
+}

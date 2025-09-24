@@ -1,0 +1,567 @@
+@{
+    ViewData["Title"] = "Available Certificates";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-star text-info me-2"></i>Available Certificate Programs</h2>
+                <div class="d-flex gap-2">
+                    <a href="@Url.Action("Index")" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left me-1"></i>My Certificates
+                    </a>
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#filterModal">
+                        <i class="fas fa-filter me-1"></i>Advanced Filter
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search and Filter Bar -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-4">
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-search"></i></span>
+                                <input type="text" class="form-control" placeholder="Search certificates..." id="searchInput">
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-select" id="categoryFilter">
+                                <option value="">All Categories</option>
+                                <option value="technology">Technology</option>
+                                <option value="business">Business</option>
+                                <option value="design">Design</option>
+                                <option value="marketing">Marketing</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-select" id="levelFilter">
+                                <option value="">All Levels</option>
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate">Intermediate</option>
+                                <option value="advanced">Advanced</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-select" id="durationFilter">
+                                <option value="">Any Duration</option>
+                                <option value="short">Under 20 hours</option>
+                                <option value="medium">20-40 hours</option>
+                                <option value="long">Over 40 hours</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <button class="btn btn-primary w-100" onclick="applyFilters()">
+                                <i class="fas fa-search me-1"></i>Search
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <ul class="nav nav-pills justify-content-center flex-wrap" id="categoryTabs">
+                <li class="nav-item">
+                    <button class="nav-link active" onclick="filterByCategory('all')">All Programs</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" onclick="filterByCategory('technology')">Technology</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" onclick="filterByCategory('business')">Business</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" onclick="filterByCategory('design')">Design</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" onclick="filterByCategory('marketing')">Marketing</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" onclick="filterByCategory('healthcare')">Healthcare</button>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Certificate Grid -->
+    <div class="row g-4" id="certificateGrid">
+        <!-- Technology Certificates -->
+        <div class="col-lg-4 col-md-6 certificate-card" data-category="technology" data-level="beginner" data-duration="medium">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header text-center bg-primary text-white">
+                    <i class="fas fa-robot fa-2x mb-2"></i>
+                    <h6 class="mb-0">Artificial Intelligence Fundamentals</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <small class="text-muted">Duration</small>
+                            <div class="fw-bold">30 Hours</div>
+                        </div>
+                        <div class="col-6">
+                            <small class="text-muted">Level</small>
+                            <div class="fw-bold">Beginner</div>
+                        </div>
+                    </div>
+                    <p class="card-text">Learn the fundamentals of AI, machine learning algorithms, and practical applications in modern technology.</p>
+                    <div class="mb-3">
+                        <h6 class="small">What you'll learn:</h6>
+                        <ul class="small text-muted">
+                            <li>AI concepts and terminology</li>
+                            <li>Machine learning basics</li>
+                            <li>Neural networks introduction</li>
+                            <li>Practical AI applications</li>
+                        </ul>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="badge bg-primary">Technology</span>
+                        <span class="badge bg-success">Popular</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="d-grid gap-2">
+                        <a href="@Url.Action("Details", new { certificateId = 1 })" class="btn btn-outline-primary">
+                            <i class="fas fa-info-circle me-1"></i>View Details
+                        </a>
+                        <a href="@Url.Action("Apply", new { certificateId = 1 })" class="btn btn-primary">
+                            <i class="fas fa-plus me-1"></i>Enroll Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 certificate-card" data-category="technology" data-level="intermediate" data-duration="long">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header text-center bg-info text-white">
+                    <i class="fas fa-cloud fa-2x mb-2"></i>
+                    <h6 class="mb-0">Cloud Computing Professional</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <small class="text-muted">Duration</small>
+                            <div class="fw-bold">45 Hours</div>
+                        </div>
+                        <div class="col-6">
+                            <small class="text-muted">Level</small>
+                            <div class="fw-bold">Intermediate</div>
+                        </div>
+                    </div>
+                    <p class="card-text">Master cloud platforms including AWS, Azure, and Google Cloud with hands-on projects and real-world scenarios.</p>
+                    <div class="mb-3">
+                        <h6 class="small">What you'll learn:</h6>
+                        <ul class="small text-muted">
+                            <li>AWS/Azure fundamentals</li>
+                            <li>Cloud architecture design</li>
+                            <li>Security and compliance</li>
+                            <li>Cost optimization strategies</li>
+                        </ul>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="badge bg-info">Technology</span>
+                        <span class="badge bg-warning text-dark">High Demand</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="d-grid gap-2">
+                        <a href="@Url.Action("Details", new { certificateId = 2 })" class="btn btn-outline-info">
+                            <i class="fas fa-info-circle me-1"></i>View Details
+                        </a>
+                        <a href="@Url.Action("Apply", new { certificateId = 2 })" class="btn btn-info">
+                            <i class="fas fa-plus me-1"></i>Enroll Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Business Certificates -->
+        <div class="col-lg-4 col-md-6 certificate-card" data-category="business" data-level="intermediate" data-duration="medium">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header text-center bg-success text-white">
+                    <i class="fas fa-briefcase fa-2x mb-2"></i>
+                    <h6 class="mb-0">Project Management Professional</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <small class="text-muted">Duration</small>
+                            <div class="fw-bold">35 Hours</div>
+                        </div>
+                        <div class="col-6">
+                            <small class="text-muted">Level</small>
+                            <div class="fw-bold">Intermediate</div>
+                        </div>
+                    </div>
+                    <p class="card-text">Comprehensive project management training covering Agile, Scrum, and traditional methodologies.</p>
+                    <div class="mb-3">
+                        <h6 class="small">What you'll learn:</h6>
+                        <ul class="small text-muted">
+                            <li>Project planning and execution</li>
+                            <li>Agile and Scrum methodologies</li>
+                            <li>Risk management</li>
+                            <li>Team leadership skills</li>
+                        </ul>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="badge bg-success">Business</span>
+                        <span class="badge bg-primary">Certified</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="d-grid gap-2">
+                        <a href="@Url.Action("Details", new { certificateId = 3 })" class="btn btn-outline-success">
+                            <i class="fas fa-info-circle me-1"></i>View Details
+                        </a>
+                        <a href="@Url.Action("Apply", new { certificateId = 3 })" class="btn btn-success">
+                            <i class="fas fa-plus me-1"></i>Enroll Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Design Certificates -->
+        <div class="col-lg-4 col-md-6 certificate-card" data-category="design" data-level="beginner" data-duration="medium">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header text-center bg-purple text-white">
+                    <i class="fas fa-palette fa-2x mb-2"></i>
+                    <h6 class="mb-0">UX/UI Design Fundamentals</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <small class="text-muted">Duration</small>
+                            <div class="fw-bold">25 Hours</div>
+                        </div>
+                        <div class="col-6">
+                            <small class="text-muted">Level</small>
+                            <div class="fw-bold">Beginner</div>
+                        </div>
+                    </div>
+                    <p class="card-text">Learn user experience and interface design principles with hands-on projects using industry-standard tools.</p>
+                    <div class="mb-3">
+                        <h6 class="small">What you'll learn:</h6>
+                        <ul class="small text-muted">
+                            <li>Design thinking process</li>
+                            <li>User research methods</li>
+                            <li>Wireframing and prototyping</li>
+                            <li>Adobe XD and Figma</li>
+                        </ul>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="badge bg-purple">Design</span>
+                        <span class="badge bg-success">New</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="d-grid gap-2">
+                        <a href="@Url.Action("Details", new { certificateId = 4 })" class="btn btn-outline-purple">
+                            <i class="fas fa-info-circle me-1"></i>View Details
+                        </a>
+                        <a href="@Url.Action("Apply", new { certificateId = 4 })" class="btn btn-purple">
+                            <i class="fas fa-plus me-1"></i>Enroll Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Marketing Certificates -->
+        <div class="col-lg-4 col-md-6 certificate-card" data-category="marketing" data-level="intermediate" data-duration="medium">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header text-center bg-warning text-dark">
+                    <i class="fas fa-megaphone fa-2x mb-2"></i>
+                    <h6 class="mb-0">Digital Marketing Specialist</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <small class="text-muted">Duration</small>
+                            <div class="fw-bold">40 Hours</div>
+                        </div>
+                        <div class="col-6">
+                            <small class="text-muted">Level</small>
+                            <div class="fw-bold">Intermediate</div>
+                        </div>
+                    </div>
+                    <p class="card-text">Comprehensive digital marketing training covering SEO, social media, content marketing, and analytics.</p>
+                    <div class="mb-3">
+                        <h6 class="small">What you'll learn:</h6>
+                        <ul class="small text-muted">
+                            <li>SEO and SEM strategies</li>
+                            <li>Social media marketing</li>
+                            <li>Content marketing</li>
+                            <li>Google Analytics</li>
+                        </ul>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="badge bg-warning text-dark">Marketing</span>
+                        <span class="badge bg-info">Industry Partner</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="d-grid gap-2">
+                        <a href="@Url.Action("Details", new { certificateId = 5 })" class="btn btn-outline-warning">
+                            <i class="fas fa-info-circle me-1"></i>View Details
+                        </a>
+                        <a href="@Url.Action("Apply", new { certificateId = 5 })" class="btn btn-warning">
+                            <i class="fas fa-plus me-1"></i>Enroll Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Healthcare Certificate -->
+        <div class="col-lg-4 col-md-6 certificate-card" data-category="healthcare" data-level="advanced" data-duration="long">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header text-center bg-danger text-white">
+                    <i class="fas fa-heartbeat fa-2x mb-2"></i>
+                    <h6 class="mb-0">Healthcare Data Analytics</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <small class="text-muted">Duration</small>
+                            <div class="fw-bold">50 Hours</div>
+                        </div>
+                        <div class="col-6">
+                            <small class="text-muted">Level</small>
+                            <div class="fw-bold">Advanced</div>
+                        </div>
+                    </div>
+                    <p class="card-text">Advanced analytics for healthcare professionals, covering patient data analysis and healthcare informatics.</p>
+                    <div class="mb-3">
+                        <h6 class="small">What you'll learn:</h6>
+                        <ul class="small text-muted">
+                            <li>Healthcare data management</li>
+                            <li>Statistical analysis</li>
+                            <li>HIPAA compliance</li>
+                            <li>Predictive modeling</li>
+                        </ul>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="badge bg-danger">Healthcare</span>
+                        <span class="badge bg-secondary">Prerequisites Required</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="d-grid gap-2">
+                        <a href="@Url.Action("Details", new { certificateId = 6 })" class="btn btn-outline-danger">
+                            <i class="fas fa-info-circle me-1"></i>View Details
+                        </a>
+                        <a href="@Url.Action("Requirements", new { certificateId = 6 })" class="btn btn-danger">
+                            <i class="fas fa-list me-1"></i>Check Requirements
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- No Results Message -->
+    <div class="row" id="noResults" style="display: none;">
+        <div class="col-12">
+            <div class="text-center py-5">
+                <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                <h5 class="text-muted">No certificates found</h5>
+                <p class="text-muted">Try adjusting your search criteria or browse all categories.</p>
+                <button class="btn btn-primary" onclick="clearFilters()">Clear Filters</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="row mt-4">
+        <div class="col-12 d-flex justify-content-center">
+            <nav>
+                <ul class="pagination">
+                    <li class="page-item disabled">
+                        <span class="page-link">Previous</span>
+                    </li>
+                    <li class="page-item active"><span class="page-link">1</span></li>
+                    <li class="page-item"><a class="page-link" href="@Url.Action("Available", "Certificates", new { area = "Student", page = 2 })">2</a></li>
+                    <li class="page-item"><a class="page-link" href="@Url.Action("Available", "Certificates", new { area = "Student", page = 3 })">3</a></li>
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("Available", "Certificates", new { area = "Student", page = 2 })">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<!-- Advanced Filter Modal -->
+<div class="modal fade" id="filterModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Advanced Filter Options</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Categories</h6>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="technology" id="techCheck">
+                            <label class="form-check-label" for="techCheck">Technology</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="business" id="businessCheck">
+                            <label class="form-check-label" for="businessCheck">Business</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="design" id="designCheck">
+                            <label class="form-check-label" for="designCheck">Design</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="marketing" id="marketingCheck">
+                            <label class="form-check-label" for="marketingCheck">Marketing</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Duration Range</h6>
+                        <div class="mb-3">
+                            <label class="form-label">Minimum Hours</label>
+                            <input type="range" class="form-range" min="0" max="60" value="0" id="minHours">
+                            <div class="d-flex justify-content-between">
+                                <small>0h</small>
+                                <small>60h</small>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Maximum Hours</label>
+                            <input type="range" class="form-range" min="0" max="60" value="60" id="maxHours">
+                            <div class="d-flex justify-content-between">
+                                <small>0h</small>
+                                <small>60h</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="applyAdvancedFilters()" data-bs-dismiss="modal">Apply Filters</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function filterByCategory(category) {
+            const cards = document.querySelectorAll('.certificate-card');
+            const tabs = document.querySelectorAll('#categoryTabs .nav-link');
+
+            // Update active tab
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Filter cards
+            let visibleCount = 0;
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // Show/hide no results message
+            document.getElementById('noResults').style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+
+        function applyFilters() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+            const level = document.getElementById('levelFilter').value;
+            const duration = document.getElementById('durationFilter').value;
+
+            const cards = document.querySelectorAll('.certificate-card');
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const cardText = card.textContent.toLowerCase();
+                const cardCategory = card.dataset.category;
+                const cardLevel = card.dataset.level;
+                const cardDuration = card.dataset.duration;
+
+                let show = true;
+
+                if (searchTerm && !cardText.includes(searchTerm)) show = false;
+                if (category && cardCategory !== category) show = false;
+                if (level && cardLevel !== level) show = false;
+                if (duration && cardDuration !== duration) show = false;
+
+                card.style.display = show ? 'block' : 'none';
+                if (show) visibleCount++;
+            });
+
+            document.getElementById('noResults').style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+
+        function clearFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('categoryFilter').value = '';
+            document.getElementById('levelFilter').value = '';
+            document.getElementById('durationFilter').value = '';
+
+            document.querySelectorAll('.certificate-card').forEach(card => {
+                card.style.display = 'block';
+            });
+
+            document.getElementById('noResults').style.display = 'none';
+        }
+
+        function applyAdvancedFilters() {
+            alert('Advanced filters applied!');
+        }
+
+        // Search as you type
+        document.getElementById('searchInput').addEventListener('input', function() {
+            applyFilters();
+        });
+    </script>
+
+    <style>
+        .bg-purple {
+            background-color: #6f42c1 !important;
+        }
+        .btn-purple {
+            background-color: #6f42c1;
+            border-color: #6f42c1;
+            color: white;
+        }
+        .btn-outline-purple {
+            color: #6f42c1;
+            border-color: #6f42c1;
+        }
+        .btn-outline-purple:hover {
+            background-color: #6f42c1;
+            border-color: #6f42c1;
+            color: white;
+        }
+        .badge.bg-purple {
+            background-color: #6f42c1 !important;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            transition: transform 0.2s;
+        }
+    </style>
+}

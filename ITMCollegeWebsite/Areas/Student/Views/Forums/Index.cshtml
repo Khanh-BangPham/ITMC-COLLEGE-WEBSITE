@@ -1,0 +1,522 @@
+@{
+    ViewData["Title"] = "Student Forums";
+    ViewData["Breadcrumb"] = "Forums";
+}
+
+<!-- Forums Header -->
+<div class="dashboard-header">
+    <div class="row align-items-center">
+        <div class="col-md-6">
+            <h2 class="mb-1">Student Forums</h2>
+            <p class="text-muted mb-0">Connect with fellow students, discuss coursework, and share knowledge.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+            <div class="d-flex flex-wrap gap-2 justify-content-md-end">
+                <button class="btn btn-outline-primary" onclick="markAllAsRead()">
+                    <i class="fas fa-check-double me-1"></i>Mark All Read
+                </button>
+                <button class="btn btn-primary-custom" data-bs-toggle="modal" data-bs-target="#newTopicModal">
+                    <i class="fas fa-plus me-1"></i>New Topic
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Forum Stats -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-3 col-6 mb-3">
+                        <h4 class="text-primary mb-1">247</h4>
+                        <small class="text-muted">Total Topics</small>
+                    </div>
+                    <div class="col-md-3 col-6 mb-3">
+                        <h4 class="text-success mb-1">1,856</h4>
+                        <small class="text-muted">Total Posts</small>
+                    </div>
+                    <div class="col-md-3 col-6 mb-3">
+                        <h4 class="text-info mb-1">456</h4>
+                        <small class="text-muted">Active Members</small>
+                    </div>
+                    <div class="col-md-3 col-6 mb-3">
+                        <h4 class="text-warning mb-1">23</h4>
+                        <small class="text-muted">Online Now</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Search and Filter -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form id="forumFilter" class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Search Topics</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" name="search" placeholder="Search topics or posts...">
+                            <button class="btn btn-outline-secondary" type="submit">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Category</label>
+                        <select class="form-select" name="category">
+                            <option value="">All Categories</option>
+                            <option value="general">General Discussion</option>
+                            <option value="academic">Academic Help</option>
+                            <option value="assignments">Assignment Help</option>
+                            <option value="study-groups">Study Groups</option>
+                            <option value="announcements">Announcements</option>
+                            <option value="technical">Technical Support</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Sort By</label>
+                        <select class="form-select" name="sort">
+                            <option value="recent">Most Recent</option>
+                            <option value="popular">Most Popular</option>
+                            <option value="replies">Most Replies</option>
+                            <option value="oldest">Oldest First</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">&nbsp;</label>
+                        <div class="d-grid">
+                            <button type="button" class="btn btn-outline-secondary" onclick="clearFilters()">
+                                <i class="fas fa-times me-1"></i>Clear
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Forum Categories -->
+<div class="row g-4">
+    <!-- General Discussion -->
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-comments text-primary me-2"></i>General Discussion
+                </h5>
+                <span class="badge bg-primary">45 topics</span>
+            </div>
+            <div class="card-body">
+                <div class="forum-topic mb-3">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start">
+                                <img src="/images/avatars/user1.png" alt="User" class="rounded-circle me-3" style="width: 40px; height: 40px;">
+                                <div>
+                                    <h6 class="mb-1">
+                                        <a href="javascript:void(0)" class="text-decoration-none">Welcome to ITM College Forums!</a>
+                                        <span class="badge bg-success ms-2">Pinned</span>
+                                    </h6>
+                                    <small class="text-muted">by Admin • 2 weeks ago</small>
+                                    <p class="mb-0 mt-1 text-muted small">Introduction and forum guidelines for new students...</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2 text-center">
+                            <span class="text-muted">156 replies</span>
+                        </div>
+                        <div class="col-md-2 text-center">
+                            <span class="text-muted">2.3k views</span>
+                        </div>
+                        <div class="col-md-2 text-end">
+                            <small class="text-muted">
+                                by Sarah Johnson<br>
+                                2 hours ago
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="forum-topic mb-3">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start">
+                                <img src="/images/avatars/user2.png" alt="User" class="rounded-circle me-3" style="width: 40px; height: 40px;">
+                                <div>
+                                    <h6 class="mb-1">
+                                        <a href="javascript:void(0)" class="text-decoration-none">Best places to study on campus?</a>
+                                        <span class="badge bg-warning ms-2">Hot</span>
+                                    </h6>
+                                    <small class="text-muted">by Mike Wilson • 5 hours ago</small>
+                                    <p class="mb-0 mt-1 text-muted small">Looking for quiet study spots around campus...</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2 text-center">
+                            <span class="text-muted">23 replies</span>
+                        </div>
+                        <div class="col-md-2 text-center">
+                            <span class="text-muted">345 views</span>
+                        </div>
+                        <div class="col-md-2 text-end">
+                            <small class="text-muted">
+                                by Emma Davis<br>
+                                15 minutes ago
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="forum-topic mb-3">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start">
+                                <img src="/images/avatars/user3.png" alt="User" class="rounded-circle me-3" style="width: 40px; height: 40px;">
+                                <div>
+                                    <h6 class="mb-1">
+                                        <a href="javascript:void(0)" class="text-decoration-none">Campus events this semester</a>
+                                    </h6>
+                                    <small class="text-muted">by Lisa Brown • 1 day ago</small>
+                                    <p class="mb-0 mt-1 text-muted small">What events are you looking forward to?</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2 text-center">
+                            <span class="text-muted">12 replies</span>
+                        </div>
+                        <div class="col-md-2 text-center">
+                            <span class="text-muted">187 views</span>
+                        </div>
+                        <div class="col-md-2 text-end">
+                            <small class="text-muted">
+                                by John Smith<br>
+                                3 hours ago
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button class="btn btn-outline-primary" onclick="showAllTopics('general')">
+                        View All General Topics
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Academic Help -->
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-graduation-cap text-success me-2"></i>Academic Help
+                </h5>
+                <span class="badge bg-success">67 topics</span>
+            </div>
+            <div class="card-body">
+                <div class="forum-topic mb-3">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start">
+                                <img src="/images/avatars/user4.png" alt="User" class="rounded-circle me-3" style="width: 40px; height: 40px;">
+                                <div>
+                                    <h6 class="mb-1">
+                                        <a href="javascript:void(0)" class="text-decoration-none">Help with Machine Learning concepts</a>
+                                        <span class="badge bg-info ms-2">CS-401</span>
+                                    </h6>
+                                    <small class="text-muted">by Alex Chen • 30 minutes ago</small>
+                                    <p class="mb-0 mt-1 text-muted small">Struggling with understanding neural networks...</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2 text-center">
+                            <span class="text-muted">8 replies</span>
+                        </div>
+                        <div class="col-md-2 text-center">
+                            <span class="text-muted">92 views</span>
+                        </div>
+                        <div class="col-md-2 text-end">
+                            <small class="text-muted">
+                                by Dr. Rodriguez<br>
+                                10 minutes ago
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="forum-topic mb-3">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start">
+                                <img src="/images/avatars/user5.png" alt="User" class="rounded-circle me-3" style="width: 40px; height: 40px;">
+                                <div>
+                                    <h6 class="mb-1">
+                                        <a href="javascript:void(0)" class="text-decoration-none">Data Structures practice problems</a>
+                                        <span class="badge bg-warning ms-2">CS-301</span>
+                                    </h6>
+                                    <small class="text-muted">by Rachel Green • 2 hours ago</small>
+                                    <p class="mb-0 mt-1 text-muted small">Looking for additional practice problems for the upcoming exam...</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2 text-center">
+                            <span class="text-muted">15 replies</span>
+                        </div>
+                        <div class="col-md-2 text-center">
+                            <span class="text-muted">234 views</span>
+                        </div>
+                        <div class="col-md-2 text-end">
+                            <small class="text-muted">
+                                by David Kim<br>
+                                45 minutes ago
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button class="btn btn-outline-success" onclick="showAllTopics('academic')">
+                        View All Academic Topics
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Study Groups -->
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-users text-info me-2"></i>Study Groups
+                </h5>
+                <span class="badge bg-info">28 topics</span>
+            </div>
+            <div class="card-body">
+                <div class="forum-topic mb-3">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start">
+                                <img src="/images/avatars/user6.png" alt="User" class="rounded-circle me-3" style="width: 40px; height: 40px;">
+                                <div>
+                                    <h6 class="mb-1">
+                                        <a href="javascript:void(0)" class="text-decoration-none">CS-401 Final Exam Study Group</a>
+                                        <span class="badge bg-danger ms-2">Urgent</span>
+                                    </h6>
+                                    <small class="text-muted">by Tom Anderson • 1 hour ago</small>
+                                    <p class="mb-0 mt-1 text-muted small">Meeting this Friday at 7 PM in the library...</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2 text-center">
+                            <span class="text-muted">18 replies</span>
+                        </div>
+                        <div class="col-md-2 text-center">
+                            <span class="text-muted">156 views</span>
+                        </div>
+                        <div class="col-md-2 text-end">
+                            <small class="text-muted">
+                                by Maria Lopez<br>
+                                20 minutes ago
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button class="btn btn-outline-info" onclick="showAllTopics('study-groups')">
+                        View All Study Groups
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Online Users -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="mb-0">
+                    <i class="fas fa-circle text-success me-2"></i>Online Now (23 users)
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="d-flex flex-wrap gap-2">
+                    <span class="badge bg-success">Sarah Johnson</span>
+                    <span class="badge bg-success">Mike Wilson</span>
+                    <span class="badge bg-success">Emma Davis</span>
+                    <span class="badge bg-success">Alex Chen</span>
+                    <span class="badge bg-success">Rachel Green</span>
+                    <span class="badge bg-success">David Kim</span>
+                    <span class="badge bg-success">Tom Anderson</span>
+                    <span class="badge bg-success">Maria Lopez</span>
+                    <span class="badge bg-secondary">+15 more</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- New Topic Modal -->
+<div class="modal fade" id="newTopicModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Create New Topic</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="newTopicForm">
+                    <div class="mb-3">
+                        <label class="form-label">Category</label>
+                        <select class="form-select" name="category" required>
+                            <option value="">Select Category</option>
+                            <option value="general">General Discussion</option>
+                            <option value="academic">Academic Help</option>
+                            <option value="assignments">Assignment Help</option>
+                            <option value="study-groups">Study Groups</option>
+                            <option value="technical">Technical Support</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Course (if applicable)</label>
+                        <select class="form-select" name="course">
+                            <option value="">Select Course</option>
+                            <option value="CS-401">CS-401 Machine Learning</option>
+                            <option value="CS-501">CS-501 Advanced AI</option>
+                            <option value="CS-301">CS-301 Data Structures</option>
+                            <option value="CS-201">CS-201 Programming Fundamentals</option>
+                            <option value="MA-301">MA-301 Statistics</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Topic Title</label>
+                        <input type="text" class="form-control" name="title" required maxlength="100">
+                        <div class="form-text">Choose a clear, descriptive title for your topic</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Content</label>
+                        <textarea class="form-control" name="content" rows="8" required placeholder="Write your post content here..."></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Tags</label>
+                        <input type="text" class="form-control" name="tags" placeholder="help, assignment, study-group (separated by commas)">
+                        <div class="form-text">Add relevant tags to help others find your topic</div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="urgent" id="urgent">
+                            <label class="form-check-label" for="urgent">
+                                Mark as urgent
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="anonymous" id="anonymous">
+                            <label class="form-check-label" for="anonymous">
+                                Post anonymously
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-outline-primary" onclick="saveDraft()">Save Draft</button>
+                <button type="button" class="btn btn-primary" onclick="createTopic()">Create Topic</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function markAllAsRead() {
+            fetch('/Student/Forums/MarkAllAsRead', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            }).then(response => {
+                if (response.ok) {
+                    alert('All topics marked as read!');
+                    location.reload();
+                }
+            });
+        }
+
+        function createTopic() {
+            const form = document.getElementById('newTopicForm');
+            const formData = new FormData(form);
+
+            fetch('/Student/Forums/CreateTopic', {
+                method: 'POST',
+                body: formData
+            }).then(response => {
+                if (response.ok) {
+                    $('#newTopicModal').modal('hide');
+                    alert('Topic created successfully!');
+                    location.reload();
+                } else {
+                    alert('Error creating topic. Please try again.');
+                }
+            });
+        }
+
+        function saveDraft() {
+            const form = document.getElementById('newTopicForm');
+            const formData = new FormData(form);
+            formData.append('isDraft', 'true');
+
+            fetch('/Student/Forums/SaveDraft', {
+                method: 'POST',
+                body: formData
+            }).then(response => {
+                if (response.ok) {
+                    alert('Draft saved successfully!');
+                } else {
+                    alert('Error saving draft.');
+                }
+            });
+        }
+
+        function showAllTopics(category) {
+            window.location.href = `/Student/Forums/Category/${category}`;
+        }
+
+        function clearFilters() {
+            document.getElementById('forumFilter').reset();
+            window.location.href = window.location.pathname;
+        }
+
+        // Filter form submission
+        document.getElementById('forumFilter').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const params = new URLSearchParams(formData);
+            window.location.href = window.location.pathname + '?' + params.toString();
+        });
+
+        // Character counter for title
+        document.querySelector('[name="title"]').addEventListener('input', function() {
+            const maxLength = 100;
+            const currentLength = this.value.length;
+            const remaining = maxLength - currentLength;
+
+            // You could add a character counter display here
+            if (remaining < 10) {
+                this.style.borderColor = remaining < 0 ? '#dc3545' : '#ffc107';
+            } else {
+                this.style.borderColor = '';
+            }
+        });
+    </script>
+}

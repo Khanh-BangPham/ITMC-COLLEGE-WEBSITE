@@ -1,0 +1,503 @@
+@model IEnumerable<ITMCollegeWebsite.Models.Payment>
+
+@{
+    ViewData["Title"] = "Payment Management";
+}
+
+<!-- Page Header -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-0">Payment Management</h1>
+        <p class="text-muted">Track and manage student payments and transactions</p>
+    </div>
+    <div>
+        <button class="btn btn-outline-success me-2" onclick="exportPayments()">
+            <i class="fas fa-file-excel me-2"></i>Export
+        </button>
+        <button class="btn btn-outline-info me-2" data-bs-toggle="modal" data-bs-target="#reconcileModal">
+            <i class="fas fa-balance-scale me-2"></i>Reconcile
+        </button>
+        <a href="/Admin/Payments/Create" class="btn btn-primary">
+            <i class="fas fa-plus me-2"></i>Add Payment
+        </a>
+    </div>
+</div>
+
+<!-- Payment Statistics -->
+<div class="row mb-4">
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-dollar-sign fa-2x"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <div class="text-white-75">Total Revenue</div>
+                        <div class="h4 mb-0">$2,456,789</div>
+                        <small class="text-white-75">This Year</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-credit-card fa-2x"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <div class="text-white-75">Total Transactions</div>
+                        <div class="h4 mb-0">3,456</div>
+                        <small class="text-white-75">This Month</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="card bg-warning text-white">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-hourglass-half fa-2x"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <div class="text-white-75">Pending Payments</div>
+                        <div class="h4 mb-0">$89,456</div>
+                        <small class="text-white-75">156 Students</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="card bg-danger text-white">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-exclamation-triangle fa-2x"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <div class="text-white-75">Overdue</div>
+                        <div class="h4 mb-0">$23,789</div>
+                        <small class="text-white-75">42 Students</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Payment Charts -->
+<div class="row mb-4">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Revenue Trend</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="revenueChart" height="100"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Payment Methods</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="paymentMethodChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="card mb-4">
+    <div class="card-body">
+        <form class="row g-3">
+            <div class="col-md-2">
+                <label class="form-label">Status</label>
+                <select class="form-select" name="status">
+                    <option value="">All Status</option>
+                    <option value="completed">Completed</option>
+                    <option value="pending">Pending</option>
+                    <option value="failed">Failed</option>
+                    <option value="refunded">Refunded</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Payment Type</label>
+                <select class="form-select" name="type">
+                    <option value="">All Types</option>
+                    <option value="tuition">Tuition Fee</option>
+                    <option value="admission">Admission Fee</option>
+                    <option value="exam">Exam Fee</option>
+                    <option value="library">Library Fee</option>
+                    <option value="hostel">Hostel Fee</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Method</label>
+                <select class="form-select" name="method">
+                    <option value="">All Methods</option>
+                    <option value="online">Online</option>
+                    <option value="cash">Cash</option>
+                    <option value="cheque">Cheque</option>
+                    <option value="dd">Demand Draft</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Date From</label>
+                <input type="date" class="form-control" name="date_from">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Date To</label>
+                <input type="date" class="form-control" name="date_to">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Search</label>
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Student, Receipt..." name="search">
+                    <button class="btn btn-outline-secondary" type="submit">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Payments Table -->
+<div class="card">
+    <div class="card-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Recent Transactions</h5>
+            <div class="d-flex align-items-center">
+                <span class="text-muted me-3">Showing 1-25 of 3,456 transactions</span>
+                <div class="btn-group" role="group">
+                    <input type="checkbox" class="btn-check" id="selectAll">
+                    <label class="btn btn-outline-secondary btn-sm" for="selectAll">
+                        Select All
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th width="40">
+                            <input type="checkbox" id="selectAllRows">
+                        </th>
+                        <th>Receipt #</th>
+                        <th>Student</th>
+                        <th>Payment Type</th>
+                        <th>Amount</th>
+                        <th>Method</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="row-select">
+                        </td>
+                        <td>
+                            <span class="fw-bold text-primary">#RCP2024001</span>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="https://ui-avatars.com/api/?name=John+Smith&background=6366F1&color=ffffff&size=32" class="rounded-circle me-2" alt="Student" onerror="this.src='https://picsum.photos/32/32?random=600'; this.onerror=null;">
+                                <div>
+                                    <div class="fw-bold">John Smith</div>
+                                    <small class="text-muted">STU001234</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge bg-primary">Tuition Fee</span>
+                        </td>
+                        <td>
+                            <span class="fw-bold">$2,500.00</span>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-credit-card text-success me-2"></i>
+                                Online
+                            </div>
+                        </td>
+                        <td>
+                            <span>Mar 15, 2024</span>
+                            <br><small class="text-muted">10:30 AM</small>
+                        </td>
+                        <td>
+                            <span class="badge bg-success">Completed</span>
+                        </td>
+                        <td>
+                            <div class="btn-group">
+                                <button class="btn btn-sm btn-outline-primary" onclick="viewReceipt(1)">
+                                    <i class="fas fa-receipt"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-info" onclick="downloadReceipt(1)">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="/Admin/Payments/Details/1"><i class="fas fa-eye me-2"></i>View Details</a></li>
+                                    <li><a class="dropdown-item" href="/Admin/Payments/SendReceipt/1"><i class="fas fa-envelope me-2"></i>Send Receipt</a></li>
+                                    <li><a class="dropdown-item" href="/Admin/Payments/Edit/1"><i class="fas fa-edit me-2"></i>Edit</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item text-danger" href="/Admin/Payments/Refund/1" onclick="return confirm('Are you sure?')"><i class="fas fa-undo me-2"></i>Refund</a></li>
+                                </ul>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="row-select">
+                        </td>
+                        <td>
+                            <span class="fw-bold text-primary">#RCP2024002</span>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="https://ui-avatars.com/api/?name=Sarah+Johnson&background=10B981&color=ffffff&size=32" class="rounded-circle me-2" alt="Student" onerror="this.src='https://picsum.photos/32/32?random=601'; this.onerror=null;">
+                                <div>
+                                    <div class="fw-bold">Sarah Johnson</div>
+                                    <small class="text-muted">STU001235</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge bg-info">Admission Fee</span>
+                        </td>
+                        <td>
+                            <span class="fw-bold">$500.00</span>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-money-bill text-success me-2"></i>
+                                Cash
+                            </div>
+                        </td>
+                        <td>
+                            <span>Mar 14, 2024</span>
+                            <br><small class="text-muted">2:15 PM</small>
+                        </td>
+                        <td>
+                            <span class="badge bg-warning">Pending</span>
+                        </td>
+                        <td>
+                            <div class="btn-group">
+                                <button class="btn btn-sm btn-outline-primary" onclick="viewReceipt(2)">
+                                    <i class="fas fa-receipt"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-success" onclick="confirmPayment(2)">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="/Admin/Payments/Details/1"><i class="fas fa-eye me-2"></i>View Details</a></li>
+                                    <li><a class="dropdown-item" href="/Admin/Payments/SendReceipt/1"><i class="fas fa-envelope me-2"></i>Send Receipt</a></li>
+                                    <li><a class="dropdown-item" href="/Admin/Payments/Edit/1"><i class="fas fa-edit me-2"></i>Edit</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item text-danger" href="/Admin/Payments/Cancel/2" onclick="return confirm('Are you sure?')"><i class="fas fa-times me-2"></i>Cancel</a></li>
+                                </ul>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer">
+        <div class="d-flex justify-content-between align-items-center">
+            <span class="text-muted">Showing 1 to 25 of 3,456 entries</span>
+            <nav>
+                <ul class="pagination pagination-sm mb-0">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="/Admin/Payments?page=1">Previous</a>
+                    </li>
+                    <li class="page-item active">
+                        <a class="page-link" href="/Admin/Payments?page=1">1</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="/Admin/Payments?page=2">2</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="/Admin/Payments?page=3">3</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="/Admin/Payments?page=2">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<!-- Receipt Modal -->
+<div class="modal fade" id="receiptModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Payment Receipt</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="receipt-content">
+                    <div class="text-center mb-4">
+                        <h4>ITM College</h4>
+                        <p class="text-muted">123 Education Street, Knowledge City</p>
+                        <hr>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <strong>Receipt No:</strong> #RCP2024001
+                        </div>
+                        <div class="col-6 text-end">
+                            <strong>Date:</strong> Mar 15, 2024
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <strong>Student:</strong> John Smith<br>
+                            <strong>ID:</strong> STU001234<br>
+                            <strong>Course:</strong> B.Tech CSE
+                        </div>
+                        <div class="col-6">
+                            <strong>Payment Method:</strong> Online<br>
+                            <strong>Transaction ID:</strong> TXN123456789<br>
+                            <strong>Status:</strong> <span class="badge bg-success">Completed</span>
+                        </div>
+                    </div>
+                    
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th class="text-end">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Tuition Fee - Semester 1</td>
+                                <td class="text-end">$2,500.00</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr class="table-active">
+                                <th>Total Amount</th>
+                                <th class="text-end">$2,500.00</th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" onclick="printReceipt()">
+                    <i class="fas fa-print me-2"></i>Print
+                </button>
+                <button type="button" class="btn btn-success" onclick="downloadReceipt()">
+                    <i class="fas fa-download me-2"></i>Download
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Revenue Chart
+    const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+    new Chart(revenueCtx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+            datasets: [{
+                label: 'Revenue ($)',
+                data: [180000, 220000, 250000, 190000, 280000, 320000, 300000, 350000, 280000, 310000, 290000, 330000],
+                borderColor: 'rgb(75, 192, 192)',
+                backgroundColor: 'rgba(75, 192, 192, 0.1)',
+                tension: 0.1,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            return '$' + value.toLocaleString();
+                        }
+                    }
+                }
+            }
+        }
+    });
+    
+    // Payment Method Chart
+    const methodCtx = document.getElementById('paymentMethodChart').getContext('2d');
+    new Chart(methodCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Online', 'Cash', 'Cheque', 'DD'],
+            datasets: [{
+                data: [65, 20, 10, 5],
+                backgroundColor: [
+                    '#36A2EB',
+                    '#4BC0C0',
+                    '#FFCE56',
+                    '#FF6384'
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+    
+    function viewReceipt(id) {
+        $('#receiptModal').modal('show');
+    }
+    
+    function downloadReceipt(id) {
+        console.log('Downloading receipt for payment:', id);
+    }
+    
+    function confirmPayment(id) {
+        if (confirm('Confirm this payment?')) {
+            console.log('Confirming payment:', id);
+        }
+    }
+    
+    function exportPayments() {
+        console.log('Exporting payments data');
+    }
+    
+    function printReceipt() {
+        window.print();
+    }
+</script>

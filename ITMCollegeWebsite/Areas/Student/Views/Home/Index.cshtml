@@ -1,0 +1,458 @@
+@{
+    ViewData["Title"] = "Student Portal";
+}
+
+<!-- Welcome Section -->
+<div class="welcome-section mb-4">
+    <div class="row align-items-center">
+        <div class="col-lg-8">
+            <h2 class="mb-2">Welcome back, @(User.Identity.Name ?? "Student")!</h2>
+            <p class="text-muted mb-0">Here's what's happening with your academic journey today.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+            <div class="student-avatar">
+                <img src="https://ui-avatars.com/api/?name=@(User.Identity.Name?.Replace(" ", "+") ?? "Student")&background=6366F1&color=ffffff&size=80" class="rounded-circle" alt="Student" onerror="this.src='https://picsum.photos/80/80?random=700'; this.onerror=null;">
+                <div class="online-status"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Stats -->
+<div class="row mb-4">
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="stat-card bg-primary text-white">
+            <div class="stat-icon">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <div class="stat-content">
+                        <h3>@(ViewBag.CurrentGPA ?? "0.0")</h3>
+                        <p>Current CGPA</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="stat-card bg-success text-white">
+            <div class="stat-icon">
+                <i class="fas fa-book"></i>
+            </div>
+            <div class="stat-content">
+                        <h3>@(ViewBag.EnrolledCourses ?? 0)</h3>
+                        <p>Current Subjects</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="stat-card bg-warning text-white">
+            <div class="stat-icon">
+                <i class="fas fa-tasks"></i>
+            </div>
+            <div class="stat-content">
+                        <h3>@(ViewBag.PendingAssignments ?? 0)</h3>
+                        <p>Pending Assignments</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="stat-card bg-info text-white">
+            <div class="stat-icon">
+                <i class="fas fa-calendar-check"></i>
+            </div>
+            <div class="stat-content">
+                        <h3>@(ViewBag.AttendancePercentage ?? 0)%</h3>
+                        <p>Attendance</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="row">
+    <!-- Left Column -->
+    <div class="col-lg-8">
+        <!-- Today's Schedule -->
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-calendar-day text-primary me-2"></i>
+                    Today's Schedule
+                </h5>
+                <span class="badge bg-primary">@(ViewBag.Timetable?.Count ?? 0) Classes</span>
+            </div>
+            <div class="card-body">
+                <div class="schedule-timeline">
+                    @if (ViewBag.Timetable != null && ((List<dynamic>)ViewBag.Timetable).Any())
+                    {
+                        @foreach (var schedule in ViewBag.Timetable)
+                        {
+                            <div class="schedule-item @(schedule.IsCurrent ? "current" : "")">
+                                <div class="time">@schedule.StartTime.ToString("h:mm tt")</div>
+                                <div class="subject-info">
+                                    <h6>@schedule.Subject</h6>
+                                    <p class="mb-1">@schedule.Room • @schedule.Instructor</p>
+                                    <small class="@(schedule.IsCurrent ? "text-success" : "text-muted")">@(schedule.IsCurrent ? "Current Class" : "Upcoming")</small>
+                                </div>
+                                <div class="status">
+                                    <span class="badge @(schedule.IsCurrent ? "bg-success" : "bg-secondary")">@(schedule.IsCurrent ? "Live" : "Upcoming")</span>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="text-center py-4">
+                            <i class="fas fa-calendar-times fa-2x text-muted mb-3"></i>
+                            <h6 class="text-muted">No classes scheduled for today</h6>
+                            <p class="text-muted small">Enjoy your free time!</p>
+                        </div>
+                    }
+                </div>
+                
+                <div class="text-center mt-3">
+                    <a href="@Url.Action("Timetable", "Student")" class="btn btn-outline-primary">
+                        <i class="fas fa-calendar me-2"></i>View Full Timetable
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Assignments -->
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-clipboard-list text-warning me-2"></i>
+                    Recent Assignments
+                </h5>
+                <a href="@Url.Action("Assignments", "Student")" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <div class="card-body">
+                <div class="assignment-list">
+                    @if (ViewBag.RecentAssignments != null && ((List<dynamic>)ViewBag.RecentAssignments).Any())
+                    {
+                        @foreach (var assignment in ViewBag.RecentAssignments)
+                        {
+                            var isUrgent = assignment.DueDate <= DateTime.Now.AddDays(1);
+                            var isCompleted = assignment.Status == "Completed" || assignment.Status == "Submitted";
+                            
+                            <div class="assignment-item @(isUrgent ? "urgent" : "") @(isCompleted ? "completed" : "")">
+                                <div class="assignment-info">
+                                    <h6>@assignment.Title</h6>
+                                    <p class="mb-1">@assignment.Description</p>
+                                    @if (isCompleted)
+                                    {
+                                        <small class="text-success">Submitted: @assignment.SubmittedDate?.ToString("MMM dd, yyyy")</small>
+                                    }
+                                    else
+                                    {
+                                        <small class="@(isUrgent ? "text-danger" : "text-warning")">Due: @assignment.DueDate.ToString("MMM dd, yyyy")</small>
+                                    }
+                                </div>
+                                <div class="assignment-status">
+                                    @if (isCompleted)
+                                    {
+                                        <span class="badge bg-success">Submitted</span>
+                                        <small class="text-success mt-2">Grade: @(assignment.Grade ?? "Pending")</small>
+                                    }
+                                    else if (isUrgent)
+                                    {
+                                        <span class="badge bg-danger">Urgent</span>
+                                        <button class="btn btn-sm btn-outline-primary mt-2">
+                                            <i class="fas fa-upload me-1"></i>Submit
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning">Pending</span>
+                                        <button class="btn btn-sm btn-outline-success mt-2">
+                                            <i class="fas fa-eye me-1"></i>View
+                                        </button>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="text-center py-4">
+                            <i class="fas fa-clipboard-list fa-2x text-muted mb-3"></i>
+                            <h6 class="text-muted">No recent assignments</h6>
+                            <p class="text-muted small">You're all caught up!</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column -->
+    <div class="col-lg-4">
+        <!-- Quick Actions -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-bolt text-warning me-2"></i>
+                    Quick Actions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="@Url.Action("Profile", "Student")" class="btn btn-outline-primary">
+                        <i class="fas fa-user me-2"></i>Update Profile
+                    </a>
+                    <a href="@Url.Action("Results", "Student")" class="btn btn-outline-success">
+                        <i class="fas fa-chart-line me-2"></i>View Results
+                    </a>
+                    <a href="@Url.Action("Payments", "Student")" class="btn btn-outline-info">
+                        <i class="fas fa-credit-card me-2"></i>Make Payment
+                    </a>
+                    <a href="@Url.Action("Library", "Student")" class="btn btn-outline-secondary">
+                        <i class="fas fa-book me-2"></i>Library Access
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Announcements -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-bullhorn text-primary me-2"></i>
+                    Announcements
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="text-center py-4">
+                    <div class="empty-state">
+                        <i class="fas fa-bullhorn fa-2x text-muted mb-3"></i>
+                        <h6 class="text-muted">No Recent Announcements</h6>
+                        <p class="text-muted small">Check back later for important updates and news.</p>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-3">
+                    <a href="@Url.Action("Announcements", "Student")" class="btn btn-sm btn-outline-primary">
+                        View All Announcements
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Academic Progress -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-pie text-success me-2"></i>
+                    Academic Progress
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="progress-item mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Overall Progress</span>
+                        <span>@(ViewBag.AttendancePercentage ?? 0)%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-success" style="width: @(ViewBag.AttendancePercentage ?? 0)%"></div>
+                    </div>
+                </div>
+                
+                <div class="progress-item mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Attendance</span>
+                        <span>@(ViewBag.AttendancePercentage ?? 0)%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-info" style="width: @(ViewBag.AttendancePercentage ?? 0)%"></div>
+                    </div>
+                </div>
+                
+                <div class="progress-item">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Assignments</span>
+                        <span>@(ViewBag.PendingAssignments ?? 0) pending</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-warning" style="width: @(Math.Max(0, 100 - (ViewBag.PendingAssignments ?? 0) * 10))%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .welcome-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 2rem;
+        border-radius: 12px;
+        margin-bottom: 2rem;
+    }
+    
+    .student-avatar {
+        position: relative;
+        display: inline-block;
+    }
+    
+    .student-avatar img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+    }
+    
+    .online-status {
+        position: absolute;
+        bottom: 5px;
+        right: 5px;
+        width: 16px;
+        height: 16px;
+        background: #10b981;
+        border-radius: 50%;
+        border: 3px solid white;
+    }
+    
+    .stat-card {
+        padding: 1.5rem;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        transition: transform 0.2s;
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-2px);
+    }
+    
+    .stat-icon {
+        font-size: 2rem;
+        margin-right: 1rem;
+        opacity: 0.8;
+    }
+    
+    .stat-content h3 {
+        margin: 0;
+        font-size: 2rem;
+        font-weight: bold;
+    }
+    
+    .stat-content p {
+        margin: 0;
+        opacity: 0.9;
+    }
+    
+    .schedule-timeline {
+        position: relative;
+    }
+    
+    .schedule-item {
+        display: flex;
+        align-items: center;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        background: #f8f9fa;
+        border-radius: 8px;
+        border-left: 4px solid #dee2e6;
+    }
+    
+    .schedule-item.current {
+        background: #e7f3ff;
+        border-left-color: #007bff;
+    }
+    
+    .schedule-item .time {
+        min-width: 80px;
+        font-weight: bold;
+        color: #495057;
+    }
+    
+    .schedule-item .subject-info {
+        flex: 1;
+        margin: 0 1rem;
+    }
+    
+    .schedule-item .subject-info h6 {
+        margin-bottom: 0.25rem;
+        color: #212529;
+    }
+    
+    .assignment-list {
+        max-height: 400px;
+        overflow-y: auto;
+    }
+    
+    .assignment-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        background: #f8f9fa;
+        border-radius: 8px;
+        border-left: 4px solid #dee2e6;
+    }
+    
+    .assignment-item.urgent {
+        border-left-color: #dc3545;
+        background: #fdf2f2;
+    }
+    
+    .assignment-item.completed {
+        border-left-color: #28a745;
+        background: #f0f9f0;
+    }
+    
+    .assignment-info h6 {
+        margin-bottom: 0.25rem;
+        color: #212529;
+    }
+    
+    .announcement-list {
+        max-height: 300px;
+        overflow-y: auto;
+    }
+    
+    .announcement-item {
+        display: flex;
+        align-items: start;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        background: #f8f9fa;
+        border-radius: 8px;
+    }
+    
+    .announcement-item.important {
+        background: #fdf2f2;
+    }
+    
+    .announcement-icon {
+        margin-right: 1rem;
+        font-size: 1.25rem;
+    }
+    
+    .announcement-content h6 {
+        margin-bottom: 0.25rem;
+        color: #212529;
+    }
+    
+    .announcement-content p {
+        margin-bottom: 0.25rem;
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
+    
+    .progress-item {
+        margin-bottom: 1rem;
+    }
+    
+    .progress-item:last-child {
+        margin-bottom: 0;
+    }
+    
+    .progress {
+        height: 8px;
+        border-radius: 4px;
+    }
+</style>

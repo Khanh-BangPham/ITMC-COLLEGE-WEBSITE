@@ -1,0 +1,481 @@
+@{
+    ViewData["Title"] = "Faculty Details";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Faculty Details</h2>
+                <div>
+                    <a href="/Admin/Faculty/Edit/@ViewBag.FacultyId" class="btn btn-warning me-2">
+                        <i class="fas fa-edit me-1"></i>Edit
+                    </a>
+                    <button class="btn btn-primary me-2" onclick="printProfile()">
+                        <i class="fas fa-print me-1"></i>Print
+                    </button>
+                    <a href="/Admin/Faculty/Index" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left me-1"></i>Back to Faculty List
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Profile Summary Card -->
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <img src="/images/faculty/emily-rodriguez.jpg" alt="Faculty Photo" class="rounded-circle mb-3" style="width: 150px; height: 150px; object-fit: cover;">
+                    <h4>Dr. Emily Jane Rodriguez</h4>
+                    <p class="text-muted">Associate Professor</p>
+                    <p class="text-muted">Computer Science Department</p>
+
+                    <div class="row text-center mt-4">
+                        <div class="col-4">
+                            <h5 class="text-primary">12</h5>
+                            <small class="text-muted">Years Exp.</small>
+                        </div>
+                        <div class="col-4">
+                            <h5 class="text-success">8</h5>
+                            <small class="text-muted">Courses</small>
+                        </div>
+                        <div class="col-4">
+                            <h5 class="text-info">156</h5>
+                            <small class="text-muted">Students</small>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <span class="badge bg-success fs-6">Active</span>
+                        <span class="badge bg-info fs-6 ms-2">Full-time</span>
+                    </div>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <a href="mailto:emily.rodriguez@itmcollege.edu" class="btn btn-outline-primary">
+                            <i class="fas fa-envelope me-2"></i>Send Email
+                        </a>
+                        <button class="btn btn-outline-success" onclick="scheduleAppointment()">
+                            <i class="fas fa-calendar me-2"></i>Schedule Meeting
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h6>Quick Actions</h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-sm btn-outline-primary" onclick="viewSchedule()">
+                            <i class="fas fa-calendar-alt me-2"></i>View Schedule
+                        </button>
+                        <button class="btn btn-sm btn-outline-success" onclick="viewCourses()">
+                            <i class="fas fa-book me-2"></i>View Courses
+                        </button>
+                        <button class="btn btn-sm btn-outline-info" onclick="viewStudents()">
+                            <i class="fas fa-users me-2"></i>View Students
+                        </button>
+                        <button class="btn btn-sm btn-outline-warning" onclick="viewPerformance()">
+                            <i class="fas fa-chart-bar me-2"></i>Performance Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Information -->
+        <div class="col-lg-8">
+            <!-- Personal Information -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6>Personal Information</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td class="fw-bold">Employee ID:</td>
+                                    <td>FAC-2024-0156</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Full Name:</td>
+                                    <td>Dr. Emily Jane Rodriguez</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Date of Birth:</td>
+                                    <td>March 15, 1985</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Gender:</td>
+                                    <td>Female</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Nationality:</td>
+                                    <td>American</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td class="fw-bold">Email:</td>
+                                    <td><a href="mailto:emily.rodriguez@itmcollege.edu">emily.rodriguez@itmcollege.edu</a></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Phone:</td>
+                                    <td>+1-555-0156</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Office Room:</td>
+                                    <td>CS-204</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Emergency Contact:</td>
+                                    <td>Carlos Rodriguez<br><small>+1-555-0789</small></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Address:</td>
+                                    <td>123 Faculty Lane<br>Academic District, CA 90210</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Academic Information -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6>Academic Information</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td class="fw-bold">Department:</td>
+                                    <td>Computer Science</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Position:</td>
+                                    <td>Associate Professor</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Specialization:</td>
+                                    <td>Machine Learning & AI</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Highest Qualification:</td>
+                                    <td>PhD in Computer Science</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td class="fw-bold">Years of Experience:</td>
+                                    <td>12 years</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Date of Joining:</td>
+                                    <td>August 15, 2018</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Employment Type:</td>
+                                    <td>Full-time</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">System Access:</td>
+                                    <td><span class="badge bg-success">Granted</span></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bio/Description -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6>Bio/Description</h6>
+                </div>
+                <div class="card-body">
+                    <p>Dr. Emily Rodriguez is an Associate Professor in the Computer Science Department specializing in Machine Learning and Artificial Intelligence. She holds a PhD in Computer Science from Stanford University and has published over 30 research papers in top-tier conferences. Her research focuses on deep learning applications in computer vision and natural language processing.</p>
+
+                    <p>Prior to joining ITM College, Dr. Rodriguez worked as a Senior Research Scientist at Google AI for 5 years, where she contributed to several breakthrough projects in machine learning. She is passionate about teaching and has received multiple teaching excellence awards throughout her career.</p>
+                </div>
+            </div>
+
+            <!-- Current Courses -->
+            <div class="card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h6>Current Courses (Spring 2024)</h6>
+                    <button class="btn btn-sm btn-primary" onclick="manageCourses()">Manage Courses</button>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Course Code</th>
+                                    <th>Course Name</th>
+                                    <th>Students</th>
+                                    <th>Schedule</th>
+                                    <th>Room</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>CS-401</td>
+                                    <td>Machine Learning</td>
+                                    <td>45</td>
+                                    <td>Mon, Wed, Fri 10:00-11:30</td>
+                                    <td>CS-Lab-1</td>
+                                </tr>
+                                <tr>
+                                    <td>CS-501</td>
+                                    <td>Advanced AI</td>
+                                    <td>32</td>
+                                    <td>Tue, Thu 14:00-15:30</td>
+                                    <td>CS-204</td>
+                                </tr>
+                                <tr>
+                                    <td>CS-301</td>
+                                    <td>Data Structures</td>
+                                    <td>78</td>
+                                    <td>Mon, Wed 16:00-17:30</td>
+                                    <td>LH-101</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Metrics -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6>Performance Metrics</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="text-center">
+                                <h4 class="text-primary">4.8</h4>
+                                <small class="text-muted">Student Rating</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-center">
+                                <h4 class="text-success">92%</h4>
+                                <small class="text-muted">Course Completion</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-center">
+                                <h4 class="text-info">35</h4>
+                                <small class="text-muted">Publications</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-center">
+                                <h4 class="text-warning">8</h4>
+                                <small class="text-muted">Research Projects</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activities -->
+            <div class="card">
+                <div class="card-header">
+                    <h6>Recent Activities</h6>
+                </div>
+                <div class="card-body">
+                    <div class="timeline">
+                        <div class="timeline-item mb-3">
+                            <div class="timeline-marker bg-primary"></div>
+                            <div class="timeline-content">
+                                <h6 class="mb-1">Course Grade Submission</h6>
+                                <p class="mb-1 text-muted">Submitted final grades for CS-401 Machine Learning</p>
+                                <small class="text-muted">2 days ago</small>
+                            </div>
+                        </div>
+                        <div class="timeline-item mb-3">
+                            <div class="timeline-marker bg-success"></div>
+                            <div class="timeline-content">
+                                <h6 class="mb-1">Research Paper Published</h6>
+                                <p class="mb-1 text-muted">Published "Deep Learning in Computer Vision" in IEEE Transactions</p>
+                                <small class="text-muted">1 week ago</small>
+                            </div>
+                        </div>
+                        <div class="timeline-item mb-3">
+                            <div class="timeline-marker bg-info"></div>
+                            <div class="timeline-content">
+                                <h6 class="mb-1">Conference Presentation</h6>
+                                <p class="mb-1 text-muted">Presented research at International AI Conference</p>
+                                <small class="text-muted">2 weeks ago</small>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker bg-warning"></div>
+                            <div class="timeline-content">
+                                <h6 class="mb-1">Teaching Award</h6>
+                                <p class="mb-1 text-muted">Received Excellence in Teaching Award 2024</p>
+                                <small class="text-muted">1 month ago</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Schedule Appointment Modal -->
+<div class="modal fade" id="appointmentModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Schedule Appointment</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="appointmentForm">
+                    <div class="mb-3">
+                        <label class="form-label">Purpose</label>
+                        <select class="form-select" name="purpose" required>
+                            <option value="">Select Purpose</option>
+                            <option value="academic_consultation">Academic Consultation</option>
+                            <option value="research_discussion">Research Discussion</option>
+                            <option value="performance_review">Performance Review</option>
+                            <option value="course_planning">Course Planning</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Preferred Date</label>
+                        <input type="date" class="form-control" name="date" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Preferred Time</label>
+                        <select class="form-select" name="time" required>
+                            <option value="">Select Time</option>
+                            <option value="09:00">9:00 AM</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="14:00">2:00 PM</option>
+                            <option value="15:00">3:00 PM</option>
+                            <option value="16:00">4:00 PM</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Additional Notes</label>
+                        <textarea class="form-control" name="notes" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="submitAppointment()">Schedule Appointment</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e9ecef;
+        }
+
+        .timeline-item {
+            position: relative;
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: -23px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px #e9ecef;
+        }
+
+        .timeline-content {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        function printProfile() {
+            window.print();
+        }
+
+        function scheduleAppointment() {
+            $('#appointmentModal').modal('show');
+        }
+
+        function submitAppointment() {
+            const form = document.getElementById('appointmentForm');
+            const formData = new FormData(form);
+            formData.append('facultyId', '156');
+
+            fetch('/Admin/Faculty/ScheduleAppointment', {
+                method: 'POST',
+                body: formData
+            }).then(response => {
+                if (response.ok) {
+                    $('#appointmentModal').modal('hide');
+                    alert('Appointment request sent successfully!');
+                    form.reset();
+                } else {
+                    alert('Error scheduling appointment. Please try again.');
+                }
+            });
+        }
+
+        function viewSchedule() {
+            window.open('/Admin/Faculty/Schedule/156', '_blank');
+        }
+
+        function viewCourses() {
+            window.location.href = '/Admin/Courses?facultyId=156';
+        }
+
+        function viewStudents() {
+            window.location.href = '/Admin/Students?facultyId=156';
+        }
+
+        function viewPerformance() {
+            window.open('/Admin/Faculty/PerformanceReport/156', '_blank');
+        }
+
+        function manageCourses() {
+            window.location.href = '/Admin/Faculty/ManageCourses/156';
+        }
+    </script>
+}

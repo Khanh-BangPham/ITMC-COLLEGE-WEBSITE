@@ -1,0 +1,749 @@
+@{
+    ViewData["Title"] = "Completed Assignments";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-header">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <h3 class="page-title">Completed Assignments</h3>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="/Student/Dashboard">Dashboard</a></li>
+                                <li class="breadcrumb-item"><a href="/Student/Assignments">Assignments</a></li>
+                                <li class="breadcrumb-item active">Completed</li>
+                            </ol>
+                        </nav>
+                    </div>
+                    <div class="col-auto">
+                        <button class="btn btn-outline-primary" onclick="window.print()">
+                            <i class="fas fa-print me-2"></i>Print Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Performance Summary -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="performance-card excellent">
+                <div class="performance-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="performance-content">
+                    <h3>6</h3>
+                    <p>A Grade (90-100%)</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="performance-card good">
+                <div class="performance-icon">
+                    <i class="fas fa-thumbs-up"></i>
+                </div>
+                <div class="performance-content">
+                    <h3>4</h3>
+                    <p>B Grade (80-89%)</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="performance-card average">
+                <div class="performance-icon">
+                    <i class="fas fa-equals"></i>
+                </div>
+                <div class="performance-content">
+                    <h3>2</h3>
+                    <p>C Grade (70-79%)</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="performance-card total">
+                <div class="performance-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="performance-content">
+                    <h3>87.5%</h3>
+                    <p>Average Score</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="input-group">
+                <input type="text" class="form-control" id="searchInput" placeholder="Search completed assignments...">
+                <button class="btn btn-outline-secondary" type="button">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <select class="form-select" id="courseFilter">
+                <option value="">All Courses</option>
+                <option value="CS301">CS301</option>
+                <option value="CS401">CS401</option>
+                <option value="CS350">CS350</option>
+                <option value="MATH201">MATH201</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select class="form-select" id="gradeFilter">
+                <option value="">All Grades</option>
+                <option value="A">A (90-100%)</option>
+                <option value="B">B (80-89%)</option>
+                <option value="C">C (70-79%)</option>
+                <option value="D">D (60-69%)</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select class="form-select" id="semesterFilter">
+                <option value="">All Semesters</option>
+                <option value="Fall2024">Fall 2024</option>
+                <option value="Spring2024">Spring 2024</option>
+                <option value="Fall2023">Fall 2023</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select class="form-select" id="sortBy">
+                <option value="date-desc">Newest First</option>
+                <option value="date-asc">Oldest First</option>
+                <option value="grade-desc">Highest Grade</option>
+                <option value="grade-asc">Lowest Grade</option>
+                <option value="course">By Course</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Completed Assignments List -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body p-0">
+                    <div class="completed-assignments">
+                        <!-- Excellent Performance -->
+                        <div class="assignment-item" data-course="CS301" data-grade="A" data-semester="Fall2024">
+                            <div class="grade-indicator grade-a">A</div>
+                            <div class="assignment-content">
+                                <div class="assignment-header">
+                                    <div class="assignment-title">
+                                        <h5>Database Design Project</h5>
+                                        <span class="course-badge">CS301 - Database Systems</span>
+                                    </div>
+                                    <div class="assignment-score">
+                                        <span class="score">95/100</span>
+                                        <span class="percentage">(95%)</span>
+                                    </div>
+                                </div>
+                                <div class="assignment-details">
+                                    <div class="assignment-info">
+                                        <div class="info-item">
+                                            <i class="fas fa-calendar-check text-success"></i>
+                                            <span>Submitted: Nov 10, 2024</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <i class="fas fa-clock text-muted"></i>
+                                            <span>Submitted on time</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <i class="fas fa-user text-muted"></i>
+                                            <span>Dr. Sarah Johnson</span>
+                                        </div>
+                                    </div>
+                                    <div class="feedback-preview">
+                                        <strong>Feedback:</strong> Excellent work on database design. Your normalization approach was particularly impressive...
+                                    </div>
+                                </div>
+                                <div class="assignment-actions">
+                                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#feedbackModal" data-assignment="Database Design Project">
+                                        <i class="fas fa-comment me-1"></i>View Feedback
+                                    </button>
+                                    <a href="/Student/Assignments/DownloadSubmission/@ViewBag.AssignmentId" class="btn btn-sm btn-outline-success">
+                                        <i class="fas fa-download me-1"></i>Download Submission
+                                    </a>
+                                    <button class="btn btn-sm btn-outline-info">
+                                        <i class="fas fa-chart-bar me-1"></i>View Analytics
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Good Performance -->
+                        <div class="assignment-item" data-course="CS401" data-grade="B" data-semester="Fall2024">
+                            <div class="grade-indicator grade-b">B+</div>
+                            <div class="assignment-content">
+                                <div class="assignment-header">
+                                    <div class="assignment-title">
+                                        <h5>Algorithm Analysis Report</h5>
+                                        <span class="course-badge">CS401 - Advanced Algorithms</span>
+                                    </div>
+                                    <div class="assignment-score">
+                                        <span class="score">87/100</span>
+                                        <span class="percentage">(87%)</span>
+                                    </div>
+                                </div>
+                                <div class="assignment-details">
+                                    <div class="assignment-info">
+                                        <div class="info-item">
+                                            <i class="fas fa-calendar-check text-success"></i>
+                                            <span>Submitted: Nov 5, 2024</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <i class="fas fa-clock text-success"></i>
+                                            <span>2 days early</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <i class="fas fa-user text-muted"></i>
+                                            <span>Prof. Michael Smith</span>
+                                        </div>
+                                    </div>
+                                    <div class="feedback-preview">
+                                        <strong>Feedback:</strong> Good analysis of sorting algorithms. Could improve on space complexity discussion...
+                                    </div>
+                                </div>
+                                <div class="assignment-actions">
+                                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#feedbackModal">
+                                        <i class="fas fa-comment me-1"></i>View Feedback
+                                    </button>
+                                    <a href="/Student/Assignments/DownloadSubmission/@ViewBag.AssignmentId" class="btn btn-sm btn-outline-success">
+                                        <i class="fas fa-download me-1"></i>Download Submission
+                                    </a>
+                                    <button class="btn btn-sm btn-outline-warning">
+                                        <i class="fas fa-redo me-1"></i>Request Regrade
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Average Performance -->
+                        <div class="assignment-item" data-course="MATH201" data-grade="B" data-semester="Fall2024">
+                            <div class="grade-indicator grade-b">B</div>
+                            <div class="assignment-content">
+                                <div class="assignment-header">
+                                    <div class="assignment-title">
+                                        <h5>Calculus Problem Set 7</h5>
+                                        <span class="course-badge">MATH201 - Calculus II</span>
+                                    </div>
+                                    <div class="assignment-score">
+                                        <span class="score">82/100</span>
+                                        <span class="percentage">(82%)</span>
+                                    </div>
+                                </div>
+                                <div class="assignment-details">
+                                    <div class="assignment-info">
+                                        <div class="info-item">
+                                            <i class="fas fa-calendar-check text-success"></i>
+                                            <span>Submitted: Oct 28, 2024</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <i class="fas fa-clock text-muted"></i>
+                                            <span>Submitted on time</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <i class="fas fa-user text-muted"></i>
+                                            <span>Prof. David Wilson</span>
+                                        </div>
+                                    </div>
+                                    <div class="feedback-preview">
+                                        <strong>Feedback:</strong> Solid understanding of integration techniques. Practice more complex problems...
+                                    </div>
+                                </div>
+                                <div class="assignment-actions">
+                                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#feedbackModal">
+                                        <i class="fas fa-comment me-1"></i>View Feedback
+                                    </button>
+                                    <a href="/Student/Assignments/DownloadSubmission/@ViewBag.AssignmentId" class="btn btn-sm btn-outline-success">
+                                        <i class="fas fa-download me-1"></i>Download Submission
+                                    </a>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="fas fa-book me-1"></i>Study Resources
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- More completed assignments... -->
+                        <div class="assignment-item" data-course="CS350" data-grade="A" data-semester="Fall2024">
+                            <div class="grade-indicator grade-a">A-</div>
+                            <div class="assignment-content">
+                                <div class="assignment-header">
+                                    <div class="assignment-title">
+                                        <h5>JavaScript Framework Comparison</h5>
+                                        <span class="course-badge">CS350 - Web Technologies</span>
+                                    </div>
+                                    <div class="assignment-score">
+                                        <span class="score">92/100</span>
+                                        <span class="percentage">(92%)</span>
+                                    </div>
+                                </div>
+                                <div class="assignment-details">
+                                    <div class="assignment-info">
+                                        <div class="info-item">
+                                            <i class="fas fa-calendar-check text-success"></i>
+                                            <span>Submitted: Oct 20, 2024</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <i class="fas fa-clock text-success"></i>
+                                            <span>1 day early</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <i class="fas fa-user text-muted"></i>
+                                            <span>Dr. Emily Chen</span>
+                                        </div>
+                                    </div>
+                                    <div class="feedback-preview">
+                                        <strong>Feedback:</strong> Comprehensive comparison of React, Vue, and Angular. Great use of examples...
+                                    </div>
+                                </div>
+                                <div class="assignment-actions">
+                                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#feedbackModal">
+                                        <i class="fas fa-comment me-1"></i>View Feedback
+                                    </button>
+                                    <a href="/Student/Assignments/DownloadSubmission/@ViewBag.AssignmentId" class="btn btn-sm btn-outline-success">
+                                        <i class="fas fa-download me-1"></i>Download Submission
+                                    </a>
+                                    <button class="btn btn-sm btn-outline-info">
+                                        <i class="fas fa-share me-1"></i>Share Work
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- C Grade Example -->
+                        <div class="assignment-item" data-course="CS301" data-grade="C" data-semester="Fall2024">
+                            <div class="grade-indicator grade-c">C+</div>
+                            <div class="assignment-content">
+                                <div class="assignment-header">
+                                    <div class="assignment-title">
+                                        <h5>SQL Optimization Exercise</h5>
+                                        <span class="course-badge">CS301 - Database Systems</span>
+                                    </div>
+                                    <div class="assignment-score">
+                                        <span class="score">76/100</span>
+                                        <span class="percentage">(76%)</span>
+                                    </div>
+                                </div>
+                                <div class="assignment-details">
+                                    <div class="assignment-info">
+                                        <div class="info-item">
+                                            <i class="fas fa-calendar-check text-warning"></i>
+                                            <span>Submitted: Oct 15, 2024</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <i class="fas fa-clock text-warning"></i>
+                                            <span>1 day late</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <i class="fas fa-user text-muted"></i>
+                                            <span>Dr. Sarah Johnson</span>
+                                        </div>
+                                    </div>
+                                    <div class="feedback-preview">
+                                        <strong>Feedback:</strong> Basic optimization techniques applied. Need to work on indexing strategies...
+                                    </div>
+                                </div>
+                                <div class="assignment-actions">
+                                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#feedbackModal">
+                                        <i class="fas fa-comment me-1"></i>View Feedback
+                                    </button>
+                                    <a href="/Student/Assignments/DownloadSubmission/@ViewBag.AssignmentId" class="btn btn-sm btn-outline-success">
+                                        <i class="fas fa-download me-1"></i>Download Submission
+                                    </a>
+                                    <button class="btn btn-sm btn-outline-warning">
+                                        <i class="fas fa-question-circle me-1"></i>Get Help
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <small class="text-muted">Showing 12 of 28 completed assignments</small>
+                        </div>
+                        <div class="col-auto">
+                            <nav aria-label="Assignment pagination">
+                                <ul class="pagination pagination-sm mb-0">
+                                    <li class="page-item disabled">
+                                        <span class="page-link">Previous</span>
+                                    </li>
+                                    <li class="page-item active">
+                                        <span class="page-link">1</span>
+                                    </li>
+                                    <li class="page-item">
+                                        <a class="page-link" href="@Url.Action("Completed", "Assignments", new { area = "Student", page = 2 })">2</a>
+                                    </li>
+                                    <li class="page-item">
+                                        <a class="page-link" href="@Url.Action("Completed", "Assignments", new { area = "Student", page = 3 })">3</a>
+                                    </li>
+                                    <li class="page-item">
+                                        <a class="page-link" href="@Url.Action("Completed", "Assignments", new { area = "Student", page = 2 })">Next</a>
+                                    </li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback Modal -->
+<div class="modal fade" id="feedbackModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Assignment Feedback</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Content will be loaded dynamically -->
+                <div class="text-center py-4">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.performance-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    height: 100%;
+    transition: transform 0.3s ease;
+}
+
+.performance-card:hover {
+    transform: translateY(-2px);
+}
+
+.performance-card.excellent {
+    border-left: 4px solid #28a745;
+}
+
+.performance-card.good {
+    border-left: 4px solid #007bff;
+}
+
+.performance-card.average {
+    border-left: 4px solid #ffc107;
+}
+
+.performance-card.total {
+    border-left: 4px solid #6f42c1;
+}
+
+.performance-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+    color: white;
+    font-size: 1.5rem;
+}
+
+.performance-card.excellent .performance-icon {
+    background: linear-gradient(135deg, #28a745, #1e7e34);
+}
+
+.performance-card.good .performance-icon {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+}
+
+.performance-card.average .performance-icon {
+    background: linear-gradient(135deg, #ffc107, #e0a800);
+}
+
+.performance-card.total .performance-icon {
+    background: linear-gradient(135deg, #6f42c1, #5a32a3);
+}
+
+.performance-content h3 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.performance-content p {
+    margin: 0;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.assignment-item {
+    display: flex;
+    padding: 1.5rem;
+    border-bottom: 1px solid #e9ecef;
+    transition: background-color 0.3s ease;
+}
+
+.assignment-item:hover {
+    background-color: #f8f9fa;
+}
+
+.assignment-item:last-child {
+    border-bottom: none;
+}
+
+.grade-indicator {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: white;
+    margin-right: 1.5rem;
+    flex-shrink: 0;
+}
+
+.grade-indicator.grade-a {
+    background: linear-gradient(135deg, #28a745, #1e7e34);
+}
+
+.grade-indicator.grade-b {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+}
+
+.grade-indicator.grade-c {
+    background: linear-gradient(135deg, #ffc107, #e0a800);
+    color: #000;
+}
+
+.grade-indicator.grade-d {
+    background: linear-gradient(135deg, #fd7e14, #e55a00);
+}
+
+.assignment-content {
+    flex: 1;
+}
+
+.assignment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.assignment-title h5 {
+    margin: 0 0 0.5rem 0;
+    color: #333;
+    font-weight: 600;
+}
+
+.course-badge {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.assignment-score {
+    text-align: right;
+}
+
+.assignment-score .score {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.assignment-score .percentage {
+    display: block;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.assignment-info {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.feedback-preview {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.assignment-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.completed-assignments {
+    max-height: 800px;
+    overflow-y: auto;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Search functionality
+    const searchInput = document.getElementById('searchInput');
+    const assignmentItems = document.querySelectorAll('.assignment-item');
+
+    searchInput.addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+
+        assignmentItems.forEach(item => {
+            const title = item.querySelector('h5').textContent.toLowerCase();
+            const course = item.querySelector('.course-badge').textContent.toLowerCase();
+
+            if (title.includes(searchTerm) || course.includes(searchTerm)) {
+                item.style.display = 'flex';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    });
+
+    // Filter functionality
+    const courseFilter = document.getElementById('courseFilter');
+    const gradeFilter = document.getElementById('gradeFilter');
+    const semesterFilter = document.getElementById('semesterFilter');
+
+    function applyFilters() {
+        const selectedCourse = courseFilter.value;
+        const selectedGrade = gradeFilter.value;
+        const selectedSemester = semesterFilter.value;
+
+        assignmentItems.forEach(item => {
+            const matchCourse = !selectedCourse || item.dataset.course === selectedCourse;
+            const matchGrade = !selectedGrade || item.dataset.grade === selectedGrade;
+            const matchSemester = !selectedSemester || item.dataset.semester === selectedSemester;
+
+            if (matchCourse && matchGrade && matchSemester) {
+                item.style.display = 'flex';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    }
+
+    courseFilter.addEventListener('change', applyFilters);
+    gradeFilter.addEventListener('change', applyFilters);
+    semesterFilter.addEventListener('change', applyFilters);
+
+    // Sort functionality
+    const sortSelect = document.getElementById('sortBy');
+    sortSelect.addEventListener('change', function() {
+        const sortBy = this.value;
+        const container = document.querySelector('.completed-assignments');
+        const items = Array.from(container.children);
+
+        items.sort((a, b) => {
+            switch(sortBy) {
+                case 'date-desc':
+                    return b.querySelector('h5').textContent.localeCompare(a.querySelector('h5').textContent);
+                case 'date-asc':
+                    return a.querySelector('h5').textContent.localeCompare(b.querySelector('h5').textContent);
+                case 'grade-desc':
+                    const gradeOrder = { 'A': 4, 'B': 3, 'C': 2, 'D': 1 };
+                    return gradeOrder[b.dataset.grade] - gradeOrder[a.dataset.grade];
+                case 'grade-asc':
+                    const gradeOrderAsc = { 'A': 4, 'B': 3, 'C': 2, 'D': 1 };
+                    return gradeOrderAsc[a.dataset.grade] - gradeOrderAsc[b.dataset.grade];
+                case 'course':
+                    return a.dataset.course.localeCompare(b.dataset.course);
+                default:
+                    return 0;
+            }
+        });
+
+        items.forEach(item => container.appendChild(item));
+    });
+
+    // Modal feedback loading
+    const feedbackModal = document.getElementById('feedbackModal');
+    feedbackModal.addEventListener('show.bs.modal', function(event) {
+        const button = event.relatedTarget;
+        const assignment = button.dataset.assignment || 'Selected Assignment';
+
+        // Simulate loading feedback
+        setTimeout(() => {
+            const modalBody = this.querySelector('.modal-body');
+            modalBody.innerHTML = `
+                <h6>${assignment}</h6>
+                <div class="feedback-section">
+                    <strong>Overall Score: 95/100 (A)</strong>
+                    <p class="mt-2">Excellent work on this assignment. Your approach demonstrates a clear understanding of the concepts.</p>
+
+                    <h6 class="mt-3">Strengths:</h6>
+                    <ul>
+                        <li>Clear and logical structure</li>
+                        <li>Proper implementation of requirements</li>
+                        <li>Good documentation and comments</li>
+                        <li>Creative problem-solving approach</li>
+                    </ul>
+
+                    <h6 class="mt-3">Areas for Improvement:</h6>
+                    <ul>
+                        <li>Could optimize certain algorithms for better performance</li>
+                        <li>Add more comprehensive error handling</li>
+                    </ul>
+
+                    <h6 class="mt-3">Detailed Breakdown:</h6>
+                    <div class="feedback-breakdown">
+                        <div class="feedback-item">
+                            <span>Implementation (50 pts)</span>
+                            <span class="score">48/50</span>
+                        </div>
+                        <div class="feedback-item">
+                            <span>Documentation (20 pts)</span>
+                            <span class="score">19/20</span>
+                        </div>
+                        <div class="feedback-item">
+                            <span>Testing (20 pts)</span>
+                            <span class="score">18/20</span>
+                        </div>
+                        <div class="feedback-item">
+                            <span>Code Quality (10 pts)</span>
+                            <span class="score">10/10</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }, 500);
+    });
+});
+</script>

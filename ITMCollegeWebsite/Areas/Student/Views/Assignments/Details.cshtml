@@ -1,0 +1,398 @@
+@{
+    ViewData["Title"] = "Assignment Details";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-header">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <h3 class="page-title">Assignment Details</h3>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="/Student/Dashboard/Index">Dashboard</a></li>
+                                <li class="breadcrumb-item"><a href="/Student/Assignments/Index">Assignments</a></li>
+                                <li class="breadcrumb-item active">Database Design Project</li>
+                            </ol>
+                        </nav>
+                    </div>
+                    <div class="col-auto">
+                        <a href="/Student/Assignments/Submit/@ViewBag.AssignmentId" class="btn btn-primary">
+                            <i class="fas fa-upload me-2"></i>Submit Assignment
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Assignment Info -->
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <h5 class="card-title mb-0">Database Design Project</h5>
+                            <small class="text-muted">CS301 - Database Systems</small>
+                        </div>
+                        <div class="col-auto">
+                            <span class="badge bg-warning">Pending</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <!-- Assignment Description -->
+                    <div class="assignment-section">
+                        <h6><i class="fas fa-info-circle me-2"></i>Description</h6>
+                        <p>Design and implement a comprehensive database system for a university management system. Your design should include proper normalization, relationships, and constraints.</p>
+
+                        <h6 class="mt-4"><i class="fas fa-tasks me-2"></i>Requirements</h6>
+                        <ul>
+                            <li>Create an Entity-Relationship (ER) diagram</li>
+                            <li>Normalize the database to at least 3NF</li>
+                            <li>Implement the database using SQL</li>
+                            <li>Create sample data and queries</li>
+                            <li>Write a brief report explaining your design decisions</li>
+                        </ul>
+
+                        <h6 class="mt-4"><i class="fas fa-graduation-cap me-2"></i>Learning Objectives</h6>
+                        <ul>
+                            <li>Understand database design principles</li>
+                            <li>Apply normalization techniques</li>
+                            <li>Create efficient database structures</li>
+                            <li>Write complex SQL queries</li>
+                        </ul>
+
+                        <h6 class="mt-4"><i class="fas fa-file-alt me-2"></i>Submission Format</h6>
+                        <p>Submit a ZIP file containing:</p>
+                        <ul>
+                            <li>ER diagram (PDF or image format)</li>
+                            <li>SQL script files (.sql)</li>
+                            <li>Written report (PDF, max 5 pages)</li>
+                            <li>Sample queries and results</li>
+                        </ul>
+                    </div>
+
+                    <!-- Resources -->
+                    <div class="assignment-section mt-4">
+                        <h6><i class="fas fa-download me-2"></i>Resources</h6>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <a href="/Student/Assignments/DownloadInstructions/@ViewBag.AssignmentId" class="resource-link">
+                                    <i class="fas fa-file-pdf text-danger"></i>
+                                    <span>Assignment Instructions.pdf</span>
+                                    <small>2.3 MB</small>
+                                </a>
+                            </div>
+                            <div class="col-md-6">
+                                <a href="@Url.Action("DownloadResource", "Assignments", new { area = "Student", assignmentId = ViewBag.AssignmentId, resourceType = "sample" })" class="resource-link">
+                                    <i class="fas fa-file-archive text-warning"></i>
+                                    <span>Sample Database.zip</span>
+                                    <small>1.8 MB</small>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grading Criteria -->
+                    <div class="assignment-section mt-4">
+                        <h6><i class="fas fa-chart-bar me-2"></i>Grading Criteria</h6>
+                        <div class="grading-table">
+                            <div class="grading-item">
+                                <span class="criteria">ER Diagram Quality</span>
+                                <span class="points">25 points</span>
+                            </div>
+                            <div class="grading-item">
+                                <span class="criteria">Database Normalization</span>
+                                <span class="points">20 points</span>
+                            </div>
+                            <div class="grading-item">
+                                <span class="criteria">SQL Implementation</span>
+                                <span class="points">30 points</span>
+                            </div>
+                            <div class="grading-item">
+                                <span class="criteria">Report Quality</span>
+                                <span class="points">15 points</span>
+                            </div>
+                            <div class="grading-item">
+                                <span class="criteria">Code Documentation</span>
+                                <span class="points">10 points</span>
+                            </div>
+                            <div class="grading-item total">
+                                <span class="criteria"><strong>Total</strong></span>
+                                <span class="points"><strong>100 points</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Previous Submissions -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Submission History</h5>
+                </div>
+                <div class="card-body">
+                    <div class="submission-item">
+                        <div class="submission-info">
+                            <i class="fas fa-file-archive text-primary me-2"></i>
+                            <span>database_project_v1.zip</span>
+                        </div>
+                        <div class="submission-meta">
+                            <small class="text-muted">Submitted on Oct 15, 2024 at 2:30 PM</small>
+                            <span class="badge bg-warning ms-2">Under Review</span>
+                        </div>
+                    </div>
+                    <div class="text-center py-3">
+                        <small class="text-muted">No previous submissions</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Assignment Sidebar -->
+        <div class="col-lg-4">
+            <!-- Due Date & Status -->
+            <div class="card">
+                <div class="card-body">
+                    <div class="assignment-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-calendar-alt text-primary"></i>
+                            <div>
+                                <strong>Due Date</strong>
+                                <div>November 15, 2024</div>
+                                <small class="text-danger">3 days remaining</small>
+                            </div>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-clock text-warning"></i>
+                            <div>
+                                <strong>Time Limit</strong>
+                                <div>2 weeks</div>
+                            </div>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-users text-info"></i>
+                            <div>
+                                <strong>Type</strong>
+                                <div>Individual Project</div>
+                            </div>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-star text-success"></i>
+                            <div>
+                                <strong>Points</strong>
+                                <div>100 points</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">Quick Actions</h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="/Student/Assignments/Submit/@ViewBag.AssignmentId" class="btn btn-primary">
+                            <i class="fas fa-upload me-2"></i>Submit Assignment
+                        </a>
+                        <a href="/Student/Assignments/DownloadInstructions/@ViewBag.AssignmentId" class="btn btn-outline-secondary">
+                            <i class="fas fa-download me-2"></i>Download Instructions
+                        </a>
+                        <button class="btn btn-outline-info" data-bs-toggle="modal" data-bs-target="#extensionModal">
+                            <i class="fas fa-clock me-2"></i>Request Extension
+                        </button>
+                        <a href="@Url.Action("Index", "Messages", new { area = "Student", recipientType = "instructor", courseId = "CS301", subject = "Assignment Question" })" class="btn btn-outline-warning">
+                            <i class="fas fa-question-circle me-2"></i>Ask Question
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Assignments -->
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">Related Assignments</h6>
+                </div>
+                <div class="card-body">
+                    <div class="related-assignment">
+                        <a href="@Url.Action("Details", "Assignments", new { area = "Student", id = "SQL-001" })" class="assignment-link">
+                            <strong>SQL Basics Lab</strong>
+                            <small class="text-muted d-block">Completed - 95/100</small>
+                        </a>
+                    </div>
+                    <div class="related-assignment">
+                        <a href="@Url.Action("Details", "Assignments", new { area = "Student", id = "NORM-001" })" class="assignment-link">
+                            <strong>Normalization Exercise</strong>
+                            <small class="text-muted d-block">Completed - 88/100</small>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Extension Request Modal -->
+<div class="modal fade" id="extensionModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Request Extension</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" asp-action="RequestExtension" asp-route-assignmentId="@ViewBag.AssignmentId">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Reason for Extension</label>
+                        <textarea class="form-control" rows="3" name="reason" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Requested New Due Date</label>
+                        <input type="date" class="form-control" name="requestedDate" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+.assignment-section {
+    border-left: 3px solid #e9ecef;
+    padding-left: 1rem;
+}
+
+.assignment-section h6 {
+    color: #495057;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.resource-link {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+    margin-bottom: 0.5rem;
+}
+
+.resource-link:hover {
+    background-color: #f8f9fa;
+    border-color: #007bff;
+    color: #007bff;
+}
+
+.resource-link i {
+    font-size: 1.5rem;
+    margin-right: 0.75rem;
+}
+
+.resource-link span {
+    flex: 1;
+    font-weight: 500;
+}
+
+.resource-link small {
+    color: #6c757d;
+}
+
+.grading-table {
+    background: #f8f9fa;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.grading-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.grading-item:last-child {
+    border-bottom: none;
+}
+
+.grading-item.total {
+    background: #e9ecef;
+    font-weight: 600;
+}
+
+.assignment-meta {
+    space-y: 1rem;
+}
+
+.meta-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.meta-item:last-child {
+    margin-bottom: 0;
+}
+
+.meta-item i {
+    font-size: 1.2rem;
+    margin-right: 0.75rem;
+    margin-top: 0.1rem;
+}
+
+.meta-item strong {
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.submission-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.submission-item:last-child {
+    border-bottom: none;
+}
+
+.submission-info {
+    display: flex;
+    align-items: center;
+}
+
+.submission-meta {
+    text-align: right;
+}
+
+.related-assignment {
+    margin-bottom: 1rem;
+}
+
+.related-assignment:last-child {
+    margin-bottom: 0;
+}
+
+.assignment-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.assignment-link:hover {
+    color: #007bff;
+}
+</style>

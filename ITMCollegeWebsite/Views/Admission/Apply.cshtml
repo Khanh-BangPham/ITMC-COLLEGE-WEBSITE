@@ -1,0 +1,952 @@
+@model ITMCollegeWebsite.Models.Admission
+
+@{
+    ViewData["Title"] = "Apply for Admission";
+}
+
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="/">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Apply for Admission</li>
+                    </ol>
+                </nav>
+                <h1 class="page-title">Apply for Admission</h1>
+                <p class="page-subtitle">Complete your application in simple steps and join our academic community</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Application Steps -->
+<section class="application-steps bg-light py-4">
+    <div class="container">
+        <div class="steps-container">
+            <div class="step-item active" data-step="1">
+                <div class="step-number">1</div>
+                <div class="step-title">Personal Info</div>
+            </div>
+            <div class="step-item" data-step="2">
+                <div class="step-number">2</div>
+                <div class="step-title">Academic Details</div>
+            </div>
+            <div class="step-item" data-step="3">
+                <div class="step-number">3</div>
+                <div class="step-title">Course Selection</div>
+            </div>
+            <div class="step-item" data-step="4">
+                <div class="step-number">4</div>
+                <div class="step-title">Documents</div>
+            </div>
+            <div class="step-item" data-step="5">
+                <div class="step-number">5</div>
+                <div class="step-title">Review & Submit</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Application Form -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="application-form-container">
+                    <form id="admissionForm" asp-action="SubmitApplication" method="post" enctype="multipart/form-data">
+                        
+                        <!-- Step 1: Personal Information -->
+                        <div class="form-step active" id="step1">
+                            <div class="step-header">
+                                <h3>Personal Information</h3>
+                                <p>Please provide your personal details accurately</p>
+                            </div>
+                            
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label asp-for="FirstName" class="form-label">First Name *</label>
+                                        <input asp-for="FirstName" class="form-control" required>
+                                        <span asp-validation-for="FirstName" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label asp-for="LastName" class="form-label">Last Name *</label>
+                                        <input asp-for="LastName" class="form-control" required>
+                                        <span asp-validation-for="LastName" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label asp-for="Email" class="form-label">Email Address *</label>
+                                        <input asp-for="Email" type="email" class="form-control" required>
+                                        <span asp-validation-for="Email" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label asp-for="Phone" class="form-label">Phone Number *</label>
+                                        <input asp-for="Phone" type="tel" class="form-control" required>
+                                        <span asp-validation-for="Phone" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label asp-for="DateOfBirth" class="form-label">Date of Birth *</label>
+                                        <input asp-for="DateOfBirth" type="date" class="form-control" required>
+                                        <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label asp-for="Gender" class="form-label">Gender *</label>
+                                        <select asp-for="Gender" class="form-select" required>
+                                            <option value="">Select Gender</option>
+                                            <option value="Male">Male</option>
+                                            <option value="Female">Female</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                        <span asp-validation-for="Gender" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label asp-for="Address" class="form-label">Complete Address *</label>
+                                        <textarea asp-for="Address" class="form-control" rows="3" required placeholder="Enter your complete address including city, state, and postal code"></textarea>
+                                        <span asp-validation-for="Address" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="emergencyContact" class="form-label">Emergency Contact Name</label>
+                                        <input type="text" id="emergencyContact" name="EmergencyContactName" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="emergencyPhone" class="form-label">Emergency Contact Phone</label>
+                                        <input type="tel" id="emergencyPhone" name="EmergencyContactPhone" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Academic Details -->
+                        <div class="form-step" id="step2">
+                            <div class="step-header">
+                                <h3>Academic Background</h3>
+                                <p>Provide details about your educational background</p>
+                            </div>
+                            
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="lastSchool" class="form-label">Last School/Institution *</label>
+                                        <input type="text" id="lastSchool" name="LastSchool" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="graduationYear" class="form-label">Year of Graduation *</label>
+                                        <select id="graduationYear" name="GraduationYear" class="form-select" required>
+                                            <option value="">Select Year</option>
+                                            @for (int year = DateTime.Now.Year; year >= DateTime.Now.Year - 10; year--)
+                                            {
+                                                <option value="@year">@year</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="previousDegree" class="form-label">Previous Degree/Qualification *</label>
+                                        <select id="previousDegree" name="PreviousDegree" class="form-select" required>
+                                            <option value="">Select Qualification</option>
+                                            <option value="High School">High School</option>
+                                            <option value="Associate Degree">Associate Degree</option>
+                                            <option value="Bachelor's Degree">Bachelor's Degree</option>
+                                            <option value="Master's Degree">Master's Degree</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="gpa" class="form-label">GPA/Percentage *</label>
+                                        <input type="text" id="gpa" name="GPA" class="form-control" required placeholder="e.g., 3.8/4.0 or 85%">
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="academicAchievements" class="form-label">Academic Achievements</label>
+                                        <textarea id="academicAchievements" name="AcademicAchievements" class="form-control" rows="3" placeholder="List any academic awards, honors, or achievements"></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="workExperience" class="form-label">Work Experience (if any)</label>
+                                        <textarea id="workExperience" name="WorkExperience" class="form-control" rows="3" placeholder="Describe any relevant work experience"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Course Selection -->
+                        <div class="form-step" id="step3">
+                            <div class="step-header">
+                                <h3>Course Selection</h3>
+                                <p>Choose your preferred course and program details</p>
+                            </div>
+                            
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label asp-for="CourseCode" class="form-label">Preferred Course *</label>
+                                        <select asp-for="CourseCode" class="form-select" id="courseSelect" required>
+                                            <option value="">Select Course</option>
+                                            @if (ViewBag.Courses != null)
+                                            {
+                                                @foreach (var course in (List<ITMCollegeWebsite.Models.Course>)ViewBag.Courses)
+                                                {
+                                                    <option value="@course.Code">@course.Name (@course.Code) - @course.Department?.Name</option>
+                                                }
+                                            }
+                                        </select>
+                                        <span asp-validation-for="CourseCode" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="session" class="form-label">Preferred Session *</label>
+                                        <select id="session" name="PreferredSession" class="form-select" required>
+                                            <option value="">Select Session</option>
+                                            @if (ViewBag.Sessions != null)
+                                            {
+                                                @foreach (var session in (List<ITMCollegeWebsite.Models.Session>)ViewBag.Sessions)
+                                                {
+                                                    <option value="@session.Name">@session.Name (@session.Code)</option>
+                                                }
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-12" id="courseDetails" style="display: none;">
+                                    <div class="course-info-card">
+                                        <h5>Course Information</h5>
+                                        <div id="courseInfo">
+                                            <!-- Course details loaded dynamically -->
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="whyThisCourse" class="form-label">Why do you want to pursue this course? *</label>
+                                        <textarea id="whyThisCourse" name="WhyThisCourse" class="form-control" rows="4" required placeholder="Explain your motivation and career goals"></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="careerGoals" class="form-label">Career Goals</label>
+                                        <textarea id="careerGoals" name="CareerGoals" class="form-control" rows="3" placeholder="Describe your future career aspirations"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Documents Upload -->
+                        <div class="form-step" id="step4">
+                            <div class="step-header">
+                                <h3>Document Upload</h3>
+                                <p>Upload required documents for your application</p>
+                            </div>
+                            
+                            <div class="documents-container">
+                                <div class="document-item">
+                                    <div class="document-header">
+                                        <i class="fas fa-file-alt"></i>
+                                        <span>Academic Transcripts *</span>
+                                        <span class="required-badge">Required</span>
+                                    </div>
+                                    <div class="document-upload">
+                                        <input type="file" id="transcripts" name="TranscriptFile" accept=".pdf,.jpg,.jpeg,.png" class="form-control">
+                                        <small class="text-muted">Upload official transcripts (PDF, JPG, PNG - Max 5MB)</small>
+                                    </div>
+                                </div>
+
+                                <div class="document-item">
+                                    <div class="document-header">
+                                        <i class="fas fa-id-card"></i>
+                                        <span>Identity Document *</span>
+                                        <span class="required-badge">Required</span>
+                                    </div>
+                                    <div class="document-upload">
+                                        <input type="file" id="identity" name="IdentityFile" accept=".pdf,.jpg,.jpeg,.png" class="form-control">
+                                        <small class="text-muted">Upload passport, driver's license, or national ID</small>
+                                    </div>
+                                </div>
+
+                                <div class="document-item">
+                                    <div class="document-header">
+                                        <i class="fas fa-camera"></i>
+                                        <span>Passport Photo *</span>
+                                        <span class="required-badge">Required</span>
+                                    </div>
+                                    <div class="document-upload">
+                                        <input type="file" id="photo" name="PhotoFile" accept=".jpg,.jpeg,.png" class="form-control">
+                                        <small class="text-muted">Upload recent passport-size photograph</small>
+                                    </div>
+                                </div>
+
+                                <div class="document-item">
+                                    <div class="document-header">
+                                        <i class="fas fa-certificate"></i>
+                                        <span>Certificates</span>
+                                        <span class="optional-badge">Optional</span>
+                                    </div>
+                                    <div class="document-upload">
+                                        <input type="file" id="certificates" name="CertificateFiles" accept=".pdf,.jpg,.jpeg,.png" class="form-control" multiple>
+                                        <small class="text-muted">Upload any additional certificates or achievements</small>
+                                    </div>
+                                </div>
+
+                                <div class="document-item">
+                                    <div class="document-header">
+                                        <i class="fas fa-file-text"></i>
+                                        <span>Statement of Purpose</span>
+                                        <span class="optional-badge">Optional</span>
+                                    </div>
+                                    <div class="document-upload">
+                                        <input type="file" id="sop" name="SOPFile" accept=".pdf,.doc,.docx" class="form-control">
+                                        <small class="text-muted">Upload your statement of purpose (PDF, DOC, DOCX)</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 5: Review & Submit -->
+                        <div class="form-step" id="step5">
+                            <div class="step-header">
+                                <h3>Review & Submit</h3>
+                                <p>Please review your application before submitting</p>
+                            </div>
+                            
+                            <div class="application-review">
+                                <div class="review-section">
+                                    <h5>Personal Information</h5>
+                                    <div id="personalReview"></div>
+                                </div>
+                                
+                                <div class="review-section">
+                                    <h5>Academic Background</h5>
+                                    <div id="academicReview"></div>
+                                </div>
+                                
+                                <div class="review-section">
+                                    <h5>Course Selection</h5>
+                                    <div id="courseReview"></div>
+                                </div>
+                                
+                                <div class="review-section">
+                                    <h5>Documents Uploaded</h5>
+                                    <div id="documentsReview"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="terms-section">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                                    <label class="form-check-label" for="agreeTerms">
+                                        I agree to the <a href="javascript:void(0)" target="_blank">Terms and Conditions</a> and <a href="javascript:void(0)" target="_blank">Privacy Policy</a> *
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="accurateInfo" required>
+                                    <label class="form-check-label" for="accurateInfo">
+                                        I certify that all information provided is accurate and complete *
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Navigation Buttons -->
+                        <div class="form-navigation">
+                            <button type="button" id="prevBtn" class="btn btn-outline-secondary" style="display: none;">
+                                <i class="fas fa-chevron-left me-1"></i>Previous
+                            </button>
+                            <button type="button" id="nextBtn" class="btn btn-primary-custom">
+                                Next<i class="fas fa-chevron-right ms-1"></i>
+                            </button>
+                            <button type="submit" id="submitBtn" class="btn btn-success" style="display: none;">
+                                <i class="fas fa-paper-plane me-1"></i>Submit Application
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Application Fee Section -->
+<section class="fee-section bg-light section-padding">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h3 class="mb-4">Application Fee</h3>
+                <div class="fee-info">
+                    <div class="fee-amount">
+                        <span class="currency">$</span>
+                        <span class="amount">50</span>
+                    </div>
+                    <p class="fee-description">
+                        A non-refundable application processing fee of $50 is required to complete your application.
+                        Payment can be made securely through PayPal after form submission.
+                    </p>
+                    <div class="payment-methods">
+                        <img src="https://ui-avatars.com/api/?name=PayPal&background=003087&color=ffffff&size=100x40&format=png" alt="PayPal" class="payment-logo" onerror="this.src='https://picsum.photos/100/40?random=paypal'; this.onerror=null;">
+                        <span class="text-muted ms-2">Secure payment processing</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        // Multi-step form functionality
+        let currentStep = 1;
+        const totalSteps = 5;
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load courses from database
+            loadCourses();
+            
+            // Initialize form navigation
+            updateStepDisplay();
+            
+            // Course selection change handler
+            document.getElementById('courseSelect').addEventListener('change', function() {
+                if (this.value) {
+                    loadCourseDetails(this.value);
+                }
+            });
+        });
+        
+        // Load courses from database
+        async function loadCourses() {
+            try {
+                // Get courses from server
+                const response = await fetch('/Admission/GetCourses');
+                if (response.ok) {
+                    const courses = await response.json();
+                    
+                    const courseSelect = document.getElementById('courseSelect');
+                    courses.forEach(course => {
+                        const option = document.createElement('option');
+                        option.value = course.code;
+                        option.textContent = `${course.name} (${course.code}) - ${course.department}`;
+                        option.dataset.duration = course.durationMonths;
+                        option.dataset.fee = course.fee;
+                        courseSelect.appendChild(option);
+                    });
+                } else {
+                    console.error('Failed to load courses from API');
+                    // Show error message to user
+                    const courseSelect = document.getElementById('courseSelect');
+                    const errorOption = document.createElement('option');
+                    errorOption.value = '';
+                    errorOption.textContent = 'Error loading courses. Please refresh the page.';
+                    errorOption.disabled = true;
+                    courseSelect.appendChild(errorOption);
+                }
+            } catch (error) {
+                console.error('Error loading courses:', error);
+                console.error('Error loading courses:', error);
+            }
+        }
+        
+        // Load course details
+        function loadCourseDetails(courseId) {
+            const courseSelect = document.getElementById('courseSelect');
+            const selectedOption = courseSelect.querySelector(`option[value="${courseId}"]`);
+            
+            if (selectedOption) {
+                const courseInfo = document.getElementById('courseInfo');
+                const courseDetails = document.getElementById('courseDetails');
+                
+                courseInfo.innerHTML = `
+                    <div class="row">
+                        <div class="col-md-4">
+                            <strong>Duration:</strong> ${selectedOption.dataset.duration} months
+                        </div>
+                        <div class="col-md-4">
+                            <strong>Total Fee:</strong> $${selectedOption.dataset.fee}
+                        </div>
+                        <div class="col-md-4">
+                            <strong>Mode:</strong> Full-time
+                        </div>
+                    </div>
+                `;
+                
+                courseDetails.style.display = 'block';
+            }
+        }
+        
+        // Navigation functions
+        document.getElementById('nextBtn').addEventListener('click', nextStep);
+        document.getElementById('prevBtn').addEventListener('click', prevStep);
+        
+        function nextStep() {
+            if (validateCurrentStep()) {
+                if (currentStep < totalSteps) {
+                    currentStep++;
+                    updateStepDisplay();
+                    
+                    if (currentStep === totalSteps) {
+                        populateReview();
+                    }
+                }
+            }
+        }
+        
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateStepDisplay();
+            }
+        }
+        
+        function updateStepDisplay() {
+            // Update step indicators
+            document.querySelectorAll('.step-item').forEach((step, index) => {
+                step.classList.toggle('active', index + 1 === currentStep);
+                step.classList.toggle('completed', index + 1 < currentStep);
+            });
+            
+            // Update form steps
+            document.querySelectorAll('.form-step').forEach((step, index) => {
+                step.classList.toggle('active', index + 1 === currentStep);
+            });
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').style.display = currentStep > 1 ? 'inline-block' : 'none';
+            document.getElementById('nextBtn').style.display = currentStep < totalSteps ? 'inline-block' : 'none';
+            document.getElementById('submitBtn').style.display = currentStep === totalSteps ? 'inline-block' : 'none';
+        }
+        
+        function validateCurrentStep() {
+            const currentStepElement = document.getElementById(`step${currentStep}`);
+            const requiredFields = currentStepElement.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                    field.classList.add('is-invalid');
+                } else {
+                    field.classList.remove('is-invalid');
+                }
+            });
+            
+            if (!isValid) {
+                showToast('Please fill in all required fields.', 'error');
+            }
+            
+            return isValid;
+        }
+        
+        function populateReview() {
+            // Populate personal information review
+            const personalReview = document.getElementById('personalReview');
+            personalReview.innerHTML = `
+                <p><strong>Name:</strong> ${document.getElementById('FirstName').value} ${document.getElementById('LastName').value}</p>
+                <p><strong>Email:</strong> ${document.getElementById('Email').value}</p>
+                <p><strong>Phone:</strong> ${document.getElementById('Phone').value}</p>
+                <p><strong>Date of Birth:</strong> ${document.getElementById('DateOfBirth').value}</p>
+                <p><strong>Gender:</strong> ${document.getElementById('Gender').value}</p>
+            `;
+            
+            // Populate academic review
+            const academicReview = document.getElementById('academicReview');
+            academicReview.innerHTML = `
+                <p><strong>Last School:</strong> ${document.getElementById('lastSchool').value}</p>
+                <p><strong>Graduation Year:</strong> ${document.getElementById('graduationYear').value}</p>
+                <p><strong>Previous Degree:</strong> ${document.getElementById('previousDegree').value}</p>
+                <p><strong>GPA:</strong> ${document.getElementById('gpa').value}</p>
+            `;
+            
+            // Populate course review
+            const courseReview = document.getElementById('courseReview');
+            const selectedCourse = document.getElementById('courseSelect').selectedOptions[0];
+            courseReview.innerHTML = `
+                <p><strong>Course:</strong> ${selectedCourse ? selectedCourse.text : 'Not selected'}</p>
+                <p><strong>Session:</strong> ${document.getElementById('session').value}</p>
+            `;
+            
+            // Populate documents review
+            const documentsReview = document.getElementById('documentsReview');
+            const uploadedDocs = [];
+            
+            document.querySelectorAll('input[type="file"]').forEach(input => {
+                if (input.files.length > 0) {
+                    uploadedDocs.push(`${input.previousElementSibling.textContent}: ${input.files[0].name}`);
+                }
+            });
+            
+            documentsReview.innerHTML = uploadedDocs.length > 0 
+                ? uploadedDocs.map(doc => `<p>${doc}</p>`).join('')
+                : '<p class="text-muted">No documents uploaded</p>';
+        }
+        
+        // Form submission
+        document.getElementById('admissionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!document.getElementById('agreeTerms').checked || !document.getElementById('accurateInfo').checked) {
+                showToast('Please agree to the terms and conditions.', 'error');
+                return;
+            }
+            
+            // Show loading state
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Submitting...';
+            submitBtn.disabled = true;
+            
+            // Simulate form submission
+            setTimeout(() => {
+                // Generate student ID
+                const studentId = 'STU' + Date.now().toString().slice(-6);
+                
+                // Show success message with student ID
+                showSuccessModal(studentId);
+                
+                // Reset button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }, 3000);
+        });
+        
+        function showSuccessModal(studentId) {
+            const modal = document.createElement('div');
+            modal.className = 'modal fade';
+            modal.innerHTML = `
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header bg-success text-white">
+                            <h5 class="modal-title">
+                                <i class="fas fa-check-circle me-2"></i>Application Submitted Successfully!
+                            </h5>
+                        </div>
+                        <div class="modal-body text-center">
+                            <div class="success-icon mb-3">
+                                <i class="fas fa-check-circle text-success" style="font-size: 4rem;"></i>
+                            </div>
+                            <h4>Your Student ID: <strong class="text-primary">${studentId}</strong></h4>
+                            <p class="mb-4">Please save this Student ID for future reference. You will need it to check your application status and for all future communications.</p>
+                            
+                            <div class="alert alert-info">
+                                <h6>Next Steps:</h6>
+                                <ol class="text-start mb-0">
+                                    <li>Complete the application fee payment of $50</li>
+                                    <li>Check your email for confirmation and payment instructions</li>
+                                    <li>Track your application status using your Student ID</li>
+                                    <li>Wait for our admissions team to review your application</li>
+                                </ol>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <a href="javascript:void(0)" class="btn btn-primary me-2" onclick="proceedToPayment('${studentId}')">
+                                    <i class="fas fa-credit-card me-1"></i>Proceed to Payment
+                                </a>
+                                <a href="@Url.Action("CheckStatus", "Status")" class="btn btn-outline-primary">
+                                    <i class="fas fa-search me-1"></i>Check Status
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            const bsModal = new bootstrap.Modal(modal);
+            bsModal.show();
+            
+            // Remove modal from DOM when closed
+            modal.addEventListener('hidden.bs.modal', () => {
+                modal.remove();
+            });
+        }
+        
+        function proceedToPayment(studentId) {
+            showToast('Redirecting to payment gateway...', 'info');
+            // Implement PayPal payment integration
+        }
+        
+        // Toast notification function
+        function showToast(message, type) {
+            const toast = document.createElement('div');
+            toast.className = `toast align-items-center text-white bg-${type === 'success' ? 'success' : type === 'info' ? 'info' : 'danger'} border-0`;
+            toast.setAttribute('role', 'alert');
+            toast.innerHTML = `
+                <div class="d-flex">
+                    <div class="toast-body">
+                        <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'info' ? 'info-circle' : 'exclamation-circle'} me-2"></i>
+                        ${message}
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                </div>
+            `;
+            
+            let container = document.getElementById('toast-container');
+            if (!container) {
+                container = document.createElement('div');
+                container.id = 'toast-container';
+                container.className = 'toast-container position-fixed top-0 end-0 p-3';
+                container.style.zIndex = '1055';
+                container.style.marginTop = '80px';
+                document.body.appendChild(container);
+            }
+            
+            container.appendChild(toast);
+            
+            const bsToast = new bootstrap.Toast(toast);
+            bsToast.show();
+            
+            toast.addEventListener('hidden.bs.toast', () => {
+                toast.remove();
+            });
+        }
+    </script>
+    
+    <style>
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .steps-container::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: #dee2e6;
+            z-index: 0;
+        }
+        
+        .step-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            background: white;
+            padding: 0 10px;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #dee2e6;
+            color: #6c757d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-bottom: 5px;
+            transition: all 0.3s;
+        }
+        
+        .step-item.active .step-number {
+            background: #6366f1;
+            color: white;
+        }
+        
+        .step-item.completed .step-number {
+            background: #10b981;
+            color: white;
+        }
+        
+        .step-title {
+            font-size: 0.85rem;
+            color: #6c757d;
+            text-align: center;
+        }
+        
+        .step-item.active .step-title {
+            color: #6366f1;
+            font-weight: 500;
+        }
+        
+        .form-step {
+            display: none;
+        }
+        
+        .form-step.active {
+            display: block;
+        }
+        
+        .step-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .step-header h3 {
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+        
+        .step-header p {
+            color: #6b7280;
+        }
+        
+        .application-form-container {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .documents-container {
+            space-y: 1rem;
+        }
+        
+        .document-item {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .document-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .document-header i {
+            color: #6366f1;
+        }
+        
+        .required-badge {
+            background: #fef2f2;
+            color: #dc2626;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            margin-left: auto;
+        }
+        
+        .optional-badge {
+            background: #f0f9ff;
+            color: #0284c7;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            margin-left: auto;
+        }
+        
+        .application-review {
+            background: #f9fafb;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .review-section {
+            margin-bottom: 1.5rem;
+        }
+        
+        .review-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .review-section h5 {
+            color: #374151;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .terms-section {
+            background: #fffbeb;
+            border: 1px solid #fbbf24;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .course-info-card {
+            background: #f0f9ff;
+            border: 1px solid #0284c7;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .fee-section {
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .fee-amount {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #059669;
+            margin-bottom: 1rem;
+        }
+        
+        .currency {
+            font-size: 2rem;
+            vertical-align: top;
+        }
+        
+        .payment-logo {
+            height: 40px;
+            border-radius: 4px;
+        }
+        
+         @@media (max-width: 768px) {
+            .steps-container {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+            
+            .steps-container::before {
+                display: none;
+            }
+            
+            .step-item {
+                flex-direction: row;
+                gap: 0.5rem;
+            }
+            
+            .step-number {
+                margin-bottom: 0;
+            }
+        }
+    </style>
+}

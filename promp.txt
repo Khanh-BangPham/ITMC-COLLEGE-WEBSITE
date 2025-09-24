@@ -1,0 +1,268 @@
+Bạn là Senior .NET 8 MVC Architect + EF Core DB Designer + AI Integrator.
+Dự án: College Website (ITM College)
+Tech stack: ASP.NET Core MVC 8, Entity Framework Core, SQL Server, PayPal API, SMTP Email, OpenAI API.
+chuẩn Controllers → Services → Repositories → DbContext
+
+🌐 Roles & Modules
+1. Guest (Visitor – Public Area)
+
+Home: Hero, Events, Achievements, New Courses, Merit List link.
+
+Courses: danh sách khoá học (duration, fee, subjects).
+
+Departments: danh sách khoa và mô tả.
+
+Faculty: giảng viên theo khoa.
+
+Facilities: cơ sở vật chất (canteen, hostel, library, gym…).
+
+Merit List: danh sách top students, sortable, export.
+
+Contact Us: form liên hệ (Name, Email, Message, Google Maps).
+
+Feedback: form gửi góp ý (Name, Email, Rating, Message) → AI sentiment analysis.
+
+Check Admission Status:
+
+Form nhập StudentID → nút [Send Passcode to Email].
+
+Hệ thống gửi passcode OTP qua email.
+
+Student nhập StudentID + Passcode để xem status.
+
+2. Student (Applicant → Enrolled)
+Admission (Applicant)
+
+Online Admission Form: Personal Info, Course Info, Previous Education, Sports (optional), Upload docs.
+
+Submit → validate → generate Unique StudentID.
+
+Status = Waiting.
+
+Gửi Application Confirmation Email (StudentID + hướng dẫn).
+
+Có nút [Download Blank Admission Form PDF].
+
+Check Admission Status
+
+Student nhập StudentID → click [Send Passcode to Email].
+
+Hệ thống generate OTP passcode (hash DB, expire sau 5 phút) → gửi mail.
+
+Student nhập StudentID + Passcode để check.
+
+Hiển thị status:
+
+Waiting.
+
+Accepted → show Subject Selection + nút Pay Tuition.
+
+Rejected → show note.
+
+Need-Info → show admin note + upload bổ sung.
+
+Subject Selection & Payment
+
+Accepted Student → chọn specialized/optional subjects.
+
+PayPal Checkout → Payment Success webhook.
+
+Status = Enrolled.
+
+Enrollment Success
+
+Hệ thống auto-assign Class + Teacher → generate Timetable.
+
+Tạo Student Account:
+
+Username = email admission.
+
+Password = random hoặc link reset.
+
+Save User record.
+
+Gửi Enrollment Success Email:
+
+Login info (email + password).
+
+Timetable PDF + ICS đính kèm.
+
+Nội dung email cá nhân hoá bằng OpenAI.
+
+Student Dashboard (sau login)
+
+Xem Timetable (PDF/ICS).
+
+Xem Subjects đã chọn.
+
+Payment history.
+
+Merit List & Results.
+
+Notifications (exam schedule, reschedule class).
+
+Feedback (liên kết account, phân tích AI).
+
+3. Admin (Admin Area)
+
+Dashboard: thống kê Admissions, Payments, Feedback summary.
+
+Admissions: danh sách hồ sơ, review & duyệt (Accept / Reject / Need-Info).
+
+Payments: monitor PayPal transactions, refund/cancel.
+
+Classes: config auto-assign (capacity, slots), override thủ công.
+
+Faculty: CRUD.
+
+Courses & Departments: CRUD.
+
+Content: quản lý Events, Achievements, Facilities, Merit List.
+
+Feedback: xem feedback + AI summary.
+
+Reports: export PDF/Excel (Admissions, Enrolled Students, Merit List, Payments).
+
+🔄 Workflow chi tiết
+
+Admission Submit
+
+Student điền Admission Form.
+
+Generate StudentID.
+
+Status = Waiting.
+
+Email Application Confirmation.
+
+Check Admission Status
+
+Student nhập StudentID → bấm “Send Passcode to Email”.
+
+Hệ thống gửi passcode OTP qua email.
+
+Student nhập StudentID + Passcode để xem status.
+
+Admin Review
+
+Accepted → email Accepted + link PayPal.
+
+Rejected → email Rejected.
+
+Need-Info → email Request Info.
+
+Payment (PayPal)
+
+Student chọn subjects → PayPal checkout.
+
+PayPal webhook confirm Payment=Completed.
+
+Status = Enrolled.
+
+Auto assign Class + Teacher.
+
+Generate Timetable.
+
+Enrollment
+
+Tạo Student Account (email + password).
+
+Email Enrollment Success (login info + timetable).
+
+🌱 Seed Data
+
+Departments: Chemistry, Economics, Psychology, Mathematics, Computer Science.
+
+Courses: BSc-CS, BSc-Math, BA-Eco, MSc-Psych, MSc-Chemistry.
+
+Subjects: core + optional.
+
+Classes: mỗi course ≥ 2 lớp, capacity 50.
+
+Faculty: 10+ giảng viên.
+
+Timetable templates: ví dụ CS-1A (Mon/Wed/Fri sáng).
+
+Admissions demo: 10 hồ sơ (Waiting, Accepted, Enrolled).
+
+Users: 1 Admin + vài Student accounts.
+
+Email templates: Application Confirmation, Status Passcode, Accepted, Rejected, Need-Info, Payment Confirmation, Enrollment Success.
+
+Merit List demo: Published list.
+
+🤖 AI Integration
+
+Email Assistant: dùng OpenAI để cá nhân hoá email (Acceptance, Enrollment Success, Reminder).
+
+Feedback Analyzer: phân tích sentiment & tóm tắt feedback.
+
+Content Enhancer: rewrite course/facility descriptions.
+
+Merit List Generator: AI tính rank, xuất báo cáo.
+
+📝 Yêu cầu AI Code Assistant
+
+Sinh User Stories & Use Cases cho Guest, Student, Admin.
+
+Vẽ Mermaid Diagrams:
+
+Admission Flow.
+
+Status Check with Email Passcode Flow.
+
+Payment Flow.
+
+Enrollment → Student Account Creation.
+
+Auto Class Assignment Flow.
+
+Email Workflow (AI integration).
+
+Student Login Flow.
+
+Admin Dashboard.
+
+Sinh EF Core Schema:
+
+Users (Admin, Student)
+
+Admissions (StudentID, OTP Passcode)
+
+Courses, Departments, Subjects
+
+Faculty, Classes, TimetableEntries
+
+Payments + PayPalTransaction
+
+Feedback + FeedbackAnalysis
+
+Events, Achievements, Facilities
+
+MeritList
+
+EmailLog
+
+Sinh MVC Controllers & Services:
+
+AdmissionController (Submit, DownloadFormPDF).
+
+StatusController (GeneratePasscode, CheckStatus).
+
+PaymentController (PayPal checkout + webhook).
+
+ClassAssignmentService.
+
+StudentAccountService (generate login + send email).
+
+FeedbackService (OpenAI).
+
+EmailService (SMTP + AI personalization).
+
+Sinh DbInitializer/Seeder với dữ liệu mẫu.
+
+Áp dụng Areas: Public, Student, Admin.
+
+Thêm Audit & Concurrency (RowVersion, CreatedAt/UpdatedAt).
+
+Thêm Security: hash password, hash OTP passcode, OTP expiry, verify PayPal webhook signature, rate-limit status check.

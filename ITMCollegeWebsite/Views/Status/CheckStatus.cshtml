@@ -1,0 +1,847 @@
+@{
+    ViewData["Title"] = "Check Application Status";
+}
+
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="/">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Check Status</li>
+                    </ol>
+                </nav>
+                <h1 class="page-title">Check Application Status</h1>
+                <p class="page-subtitle">Track your admission application progress and get real-time updates</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Status Check Form -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="status-check-card">
+                    <div class="card-header text-center">
+                        <div class="status-icon mb-3">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>Check Your Application Status</h3>
+                        <p>Enter your Student ID to view your current application status and next steps</p>
+                    </div>
+                    
+                    <div class="card-body">
+                        <form id="statusCheckForm">
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="studentId" class="form-label">Student ID *</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">
+                                                <i class="fas fa-id-card"></i>
+                                            </span>
+                                            <input type="text" class="form-control" id="studentId" name="studentId" 
+                                                   placeholder="Enter your Student ID (e.g., STU123456)" required>
+                                        </div>
+                                        <small class="text-muted">Student ID was provided when you submitted your application</small>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="email" class="form-label">Email Address *</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">
+                                                <i class="fas fa-envelope"></i>
+                                            </span>
+                                            <input type="email" class="form-control" id="email" name="email" 
+                                                   placeholder="Enter your registered email address" required>
+                                        </div>
+                                        <small class="text-muted">Use the same email address used during application</small>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="sendPasscode" name="sendPasscode">
+                                            <label class="form-check-label" for="sendPasscode">
+                                                Send verification passcode to my email for added security
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-12 text-center">
+                                    <button type="submit" class="btn btn-primary-custom btn-lg">
+                                        <i class="fas fa-search me-2"></i>Check Status
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Help Section -->
+                <div class="help-section mt-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="help-card">
+                                <div class="help-icon">
+                                    <i class="fas fa-question-circle"></i>
+                                </div>
+                                <div class="help-content">
+                                    <h6>Don't have your Student ID?</h6>
+                                    <p>Check your email confirmation or contact our admissions office</p>
+                                    <a href="@Url.Action("Index", "Contact")" class="btn btn-outline-primary btn-sm">
+                                        Contact Support
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="help-card">
+                                <div class="help-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="help-content">
+                                    <h6>Application Processing Time</h6>
+                                    <p>Applications are typically reviewed within 5-7 business days</p>
+                                    <a href="@Url.Action("Download", "Admission")" class="btn btn-outline-primary btn-sm">
+                                        Download Guidelines
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Status Result Section (Hidden initially) -->
+<section class="status-result-section" id="statusResult" style="display: none;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="status-result-card">
+                    <!-- Status will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Application Status Legend -->
+<section class="status-legend-section bg-light section-padding">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <h3 class="text-center mb-4">Application Status Guide</h3>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="legend-item">
+                            <div class="legend-icon submitted">
+                                <i class="fas fa-paper-plane"></i>
+                            </div>
+                            <h6>Submitted</h6>
+                            <p>Your application has been received and is in our system</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="legend-item">
+                            <div class="legend-icon under-review">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <h6>Under Review</h6>
+                            <p>Our admissions team is evaluating your application</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="legend-item">
+                            <div class="legend-icon interview">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h6>Interview Scheduled</h6>
+                            <p>You've been selected for an interview process</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="legend-item">
+                            <div class="legend-icon decision">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <h6>Decision Made</h6>
+                            <p>Final decision has been made on your application</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Passcode Verification Modal -->
+<div class="modal fade" id="passcodeModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Email Verification</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center mb-3">
+                    <div class="verification-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h6>Security Verification</h6>
+                    <p class="text-muted">We've sent a 6-digit passcode to your email address for verification.</p>
+                </div>
+                
+                <form id="passcodeForm">
+                    <div class="form-group">
+                        <label for="passcode" class="form-label">Enter Passcode</label>
+                        <input type="text" class="form-control text-center" id="passcode" name="passcode" 
+                               placeholder="000000" maxlength="6" required>
+                        <small class="text-muted">Check your email for the 6-digit verification code</small>
+                    </div>
+                    
+                    <div class="text-center mt-3">
+                        <button type="submit" class="btn btn-primary-custom">
+                            <i class="fas fa-check me-1"></i>Verify & Continue
+                        </button>
+                    </div>
+                    
+                    <div class="text-center mt-3">
+                        <small class="text-muted">
+                            Didn't receive the code? 
+                            <a href="javascript:void(0)" id="resendPasscode">Resend</a>
+                        </small>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Status check form submission
+            document.getElementById('statusCheckForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const studentId = document.getElementById('studentId').value;
+                const email = document.getElementById('email').value;
+                const sendPasscode = document.getElementById('sendPasscode').checked;
+                
+                if (!studentId || !email) {
+                    showToast('Please fill in all required fields.', 'error');
+                    return;
+                }
+                
+                // Show loading state
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Checking...';
+                submitBtn.disabled = true;
+                
+                // Simulate API call
+                setTimeout(() => {
+                    if (sendPasscode) {
+                        // Show passcode modal
+                        showPasscodeModal(studentId, email);
+                    } else {
+                        // Directly show status
+                        showApplicationStatus(studentId, email);
+                    }
+                    
+                    // Reset button
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }, 2000);
+            });
+            
+            // Passcode form submission
+            document.getElementById('passcodeForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const passcode = document.getElementById('passcode').value;
+                
+                if (passcode.length !== 6) {
+                    showToast('Please enter a valid 6-digit passcode.', 'error');
+                    return;
+                }
+                
+                // Verify passcode (simulate)
+                if (passcode === '123456') {
+                    // Hide modal
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('passcodeModal'));
+                    modal.hide();
+                    
+                    // Show status
+                    const studentId = document.getElementById('studentId').value;
+                    const email = document.getElementById('email').value;
+                    showApplicationStatus(studentId, email);
+                } else {
+                    showToast('Invalid passcode. Please try again.', 'error');
+                }
+            });
+            
+            // Resend passcode
+            document.getElementById('resendPasscode').addEventListener('click', function(e) {
+                e.preventDefault();
+                showToast('Passcode resent to your email!', 'success');
+            });
+        });
+        
+        function showPasscodeModal(studentId, email) {
+            showToast('Verification passcode sent to your email!', 'success');
+            const modal = new bootstrap.Modal(document.getElementById('passcodeModal'));
+            modal.show();
+        }
+        
+        function showApplicationStatus(studentId, email) {
+            // Simulate different status scenarios
+            const statuses = ['submitted', 'under-review', 'interview', 'selected', 'waitlisted', 'rejected'];
+            const randomStatus = statuses[Math.floor(Math.random() * statuses.length)];
+            
+            const statusSection = document.getElementById('statusResult');
+            const statusCard = statusSection.querySelector('.status-result-card');
+            
+            // Generate status content based on random status
+            statusCard.innerHTML = generateStatusContent(studentId, randomStatus);
+            
+            // Show status section
+            statusSection.style.display = 'block';
+            
+            // Scroll to status section
+            statusSection.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function generateStatusContent(studentId, status) {
+            const statusInfo = {
+                'submitted': {
+                    icon: 'fas fa-paper-plane',
+                    color: 'primary',
+                    title: 'Application Submitted',
+                    description: 'Your application has been successfully received and is in our system.',
+                    nextStep: 'Our admissions team will begin reviewing your application within 2-3 business days.',
+                    actions: [
+                        { text: 'Download Receipt', action: 'downloadReceipt()', class: 'btn-outline-primary' }
+                    ]
+                },
+                'under-review': {
+                    icon: 'fas fa-eye',
+                    color: 'warning',
+                    title: 'Under Review',
+                    description: 'Our admissions team is currently evaluating your application and documents.',
+                    nextStep: 'We will notify you of the next steps within 3-5 business days.',
+                    actions: [
+                        { text: 'Update Documents', action: 'updateDocuments()', class: 'btn-outline-warning' }
+                    ]
+                },
+                'interview': {
+                    icon: 'fas fa-users',
+                    color: 'info',
+                    title: 'Interview Scheduled',
+                    description: 'Congratulations! You have been selected for an interview.',
+                    nextStep: 'Please check your email for interview details and confirmation.',
+                    actions: [
+                        { text: 'View Interview Details', action: 'viewInterview()', class: 'btn-info' },
+                        { text: 'Reschedule', action: 'rescheduleInterview()', class: 'btn-outline-info' }
+                    ]
+                },
+                'selected': {
+                    icon: 'fas fa-check-circle',
+                    color: 'success',
+                    title: 'Congratulations! You\'re Selected',
+                    description: 'We are pleased to inform you that you have been selected for admission.',
+                    nextStep: 'Please confirm your admission and complete the enrollment process within 7 days.',
+                    actions: [
+                        { text: 'Confirm Admission', action: 'confirmAdmission()', class: 'btn-success' },
+                        { text: 'Download Letter', action: 'downloadLetter()', class: 'btn-outline-success' }
+                    ]
+                },
+                'waitlisted': {
+                    icon: 'fas fa-clock',
+                    color: 'secondary',
+                    title: 'Application Waitlisted',
+                    description: 'Your application has been placed on our waitlist due to high demand.',
+                    nextStep: 'We will notify you if a seat becomes available. Please keep your documents updated.',
+                    actions: [
+                        { text: 'Update Information', action: 'updateInfo()', class: 'btn-outline-secondary' }
+                    ]
+                },
+                'rejected': {
+                    icon: 'fas fa-times-circle',
+                    color: 'danger',
+                    title: 'Application Not Selected',
+                    description: 'Unfortunately, we are unable to offer you admission at this time.',
+                    nextStep: 'You may reapply in the next admission cycle. We encourage you to strengthen your application.',
+                    actions: [
+                        { text: 'View Feedback', action: 'viewFeedback()', class: 'btn-outline-danger' },
+                        { text: 'Apply Again', action: 'applyAgain()', class: 'btn-danger' }
+                    ]
+                }
+            };
+            
+            const info = statusInfo[status];
+            
+            return `
+                <div class="status-header text-center">
+                    <div class="status-icon-large ${info.color} mb-3">
+                        <i class="${info.icon}"></i>
+                    </div>
+                    <h3>${info.title}</h3>
+                    <p class="lead">${info.description}</p>
+                </div>
+                
+                <div class="application-details">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="detail-card">
+                                <h6>Application Information</h6>
+                                <div class="detail-item">
+                                    <span class="detail-label">Student ID:</span>
+                                    <span class="detail-value">${studentId}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Application Date:</span>
+                                    <span class="detail-value">${new Date().toLocaleDateString()}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Course Applied:</span>
+                                    <span class="detail-value">Computer Science</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Session:</span>
+                                    <span class="detail-value">Fall 2024</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="detail-card">
+                                <h6>Status Timeline</h6>
+                                <div class="timeline">
+                                    <div class="timeline-item completed">
+                                        <div class="timeline-marker"></div>
+                                        <div class="timeline-content">
+                                            <span class="timeline-title">Application Submitted</span>
+                                            <span class="timeline-date">${new Date().toLocaleDateString()}</span>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item ${['under-review', 'interview', 'selected', 'waitlisted', 'rejected'].includes(status) ? 'completed' : ''}">
+                                        <div class="timeline-marker"></div>
+                                        <div class="timeline-content">
+                                            <span class="timeline-title">Under Review</span>
+                                            <span class="timeline-date">${['under-review', 'interview', 'selected', 'waitlisted', 'rejected'].includes(status) ? new Date().toLocaleDateString() : 'Pending'}</span>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item ${['interview', 'selected'].includes(status) ? 'completed' : ''}">
+                                        <div class="timeline-marker"></div>
+                                        <div class="timeline-content">
+                                            <span class="timeline-title">Interview</span>
+                                            <span class="timeline-date">${['interview', 'selected'].includes(status) ? new Date().toLocaleDateString() : 'Pending'}</span>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item ${['selected', 'waitlisted', 'rejected'].includes(status) ? 'completed' : ''}">
+                                        <div class="timeline-marker"></div>
+                                        <div class="timeline-content">
+                                            <span class="timeline-title">Final Decision</span>
+                                            <span class="timeline-date">${['selected', 'waitlisted', 'rejected'].includes(status) ? new Date().toLocaleDateString() : 'Pending'}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="next-steps">
+                    <h6>Next Steps</h6>
+                    <p>${info.nextStep}</p>
+                    
+                    <div class="action-buttons">
+                        ${info.actions.map(action => `
+                            <button class="btn ${action.class}" onclick="${action.action}">
+                                ${action.text}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+                
+                <div class="contact-info mt-4">
+                    <div class="alert alert-info">
+                        <h6><i class="fas fa-info-circle me-2"></i>Need Help?</h6>
+                        <p class="mb-2">If you have any questions about your application status, please contact our admissions office:</p>
+                        <p class="mb-0">
+                            <strong>Email:</strong> <a href="mailto:admissions@itmcollege.edu">admissions@itmcollege.edu</a> | 
+                            <strong>Phone:</strong> <a href="tel:+15551234567">+1 (555) 123-4567</a>
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Action functions (simulate)
+        function downloadReceipt() {
+            showToast('Application receipt download started...', 'success');
+        }
+        
+        function updateDocuments() {
+            showToast('Redirecting to document update portal...', 'info');
+        }
+        
+        function viewInterview() {
+            showToast('Interview details will be sent to your email.', 'info');
+        }
+        
+        function rescheduleInterview() {
+            showToast('Interview reschedule request submitted.', 'success');
+        }
+        
+        function confirmAdmission() {
+            showToast('Admission confirmation process initiated!', 'success');
+        }
+        
+        function downloadLetter() {
+            showToast('Admission letter download started...', 'success');
+        }
+        
+        function updateInfo() {
+            showToast('Redirecting to information update portal...', 'info');
+        }
+        
+        function viewFeedback() {
+            showToast('Application feedback will be emailed to you.', 'info');
+        }
+        
+        function applyAgain() {
+            window.location.href = '@Url.Action("Apply", "Admission")';
+        }
+        
+        // Toast notification function
+        function showToast(message, type) {
+            const toast = document.createElement('div');
+            toast.className = `toast align-items-center text-white bg-${type === 'success' ? 'success' : type === 'info' ? 'info' : 'danger'} border-0`;
+            toast.setAttribute('role', 'alert');
+            toast.innerHTML = `
+                <div class="d-flex">
+                    <div class="toast-body">
+                        <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'info' ? 'info-circle' : 'exclamation-circle'} me-2"></i>
+                        ${message}
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                </div>
+            `;
+            
+            let container = document.getElementById('toast-container');
+            if (!container) {
+                container = document.createElement('div');
+                container.id = 'toast-container';
+                container.className = 'toast-container position-fixed top-0 end-0 p-3';
+                container.style.zIndex = '1055';
+                container.style.marginTop = '80px';
+                document.body.appendChild(container);
+            }
+            
+            container.appendChild(toast);
+            
+            const bsToast = new bootstrap.Toast(toast);
+            bsToast.show();
+            
+            toast.addEventListener('hidden.bs.toast', () => {
+                toast.remove();
+            });
+        }
+    </script>
+    
+    <style>
+        .status-check-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .status-check-card .card-header {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            padding: 2rem;
+        }
+        
+        .status-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto;
+        }
+        
+        .status-check-card .card-body {
+            padding: 2rem;
+        }
+        
+        .help-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            height: 100%;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .help-icon {
+            width: 50px;
+            height: 50px;
+            background: #f3f4f6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6366f1;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+        
+        .help-content h6 {
+            margin-bottom: 0.5rem;
+            color: #1f2937;
+        }
+        
+        .help-content p {
+            margin-bottom: 0.75rem;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+        
+        .legend-item {
+            text-align: center;
+            padding: 1rem;
+        }
+        
+        .legend-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .legend-icon.submitted {
+            background: #6366f1;
+        }
+        
+        .legend-icon.under-review {
+            background: #f59e0b;
+        }
+        
+        .legend-icon.interview {
+            background: #06b6d4;
+        }
+        
+        .legend-icon.decision {
+            background: #10b981;
+        }
+        
+        .legend-item h6 {
+            margin-bottom: 0.5rem;
+            color: #1f2937;
+        }
+        
+        .legend-item p {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        
+        .status-result-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .status-icon-large {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            font-size: 3rem;
+            color: white;
+        }
+        
+        .status-icon-large.primary {
+            background: #6366f1;
+        }
+        
+        .status-icon-large.warning {
+            background: #f59e0b;
+        }
+        
+        .status-icon-large.info {
+            background: #06b6d4;
+        }
+        
+        .status-icon-large.success {
+            background: #10b981;
+        }
+        
+        .status-icon-large.secondary {
+            background: #6b7280;
+        }
+        
+        .status-icon-large.danger {
+            background: #ef4444;
+        }
+        
+        .detail-card {
+            background: #f9fafb;
+            border-radius: 8px;
+            padding: 1.5rem;
+            height: 100%;
+        }
+        
+        .detail-card h6 {
+            color: #1f2937;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+        
+        .detail-label {
+            color: #6b7280;
+            font-weight: 500;
+        }
+        
+        .detail-value {
+            color: #1f2937;
+            font-weight: 600;
+        }
+        
+        .timeline {
+            position: relative;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e5e7eb;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .timeline-marker {
+            position: absolute;
+            left: 0;
+            top: 2px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #e5e7eb;
+            border: 2px solid white;
+        }
+        
+        .timeline-item.completed .timeline-marker {
+            background: #10b981;
+        }
+        
+        .timeline-content {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .timeline-title {
+            font-weight: 500;
+            color: #1f2937;
+        }
+        
+        .timeline-date {
+            font-size: 0.85rem;
+            color: #6b7280;
+        }
+        
+        .next-steps {
+            background: #fffbeb;
+            border: 1px solid #fbbf24;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .next-steps h6 {
+            color: #92400e;
+            margin-bottom: 0.75rem;
+        }
+        
+        .next-steps p {
+            color: #78350f;
+            margin-bottom: 1rem;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        
+        .verification-icon {
+            width: 60px;
+            height: 60px;
+            background: #ddd6fe;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: #6366f1;
+            font-size: 1.5rem;
+        }
+        
+         @@media (max-width: 768px) {
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .action-buttons .btn {
+                width: 100%;
+            }
+        }
+    </style>
+}

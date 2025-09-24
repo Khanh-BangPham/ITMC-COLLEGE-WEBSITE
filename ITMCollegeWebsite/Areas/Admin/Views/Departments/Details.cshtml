@@ -1,0 +1,283 @@
+@model ITMCollegeWebsite.Models.Department
+
+@{
+    ViewData["Title"] = $"{Model.Name} - Department Details";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>@Model.Name - Department Details</h2>
+                <div>
+                    <a href="/Admin/Departments/Edit/@Model.Id" class="btn btn-warning me-2">
+                        <i class="fas fa-edit me-1"></i>Edit
+                    </a>
+                    <button class="btn btn-primary me-2" onclick="printDepartment()">
+                        <i class="fas fa-print me-1"></i>Print
+                    </button>
+                    <a href="/Admin/Departments" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left me-1"></i>Back to Departments
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Department Overview -->
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-building fa-5x text-primary"></i>
+                    </div>
+                    <h4>@Model.Name</h4>
+                    <p class="text-muted">Department Code: @Model.Code</p>
+                    <p class="text-muted">Established: @Model.CreatedAtUtc.ToString("MMMM dd, yyyy")</p>
+
+                    <div class="row text-center mt-4">
+                        <div class="col-4">
+                            <h5 class="text-primary">0</h5>
+                            <small class="text-muted">Students</small>
+                        </div>
+                        <div class="col-4">
+                            <h5 class="text-success">0</h5>
+                            <small class="text-muted">Faculty</small>
+                        </div>
+                        <div class="col-4">
+                            <h5 class="text-info">@(Model.Courses?.Count ?? 0)</h5>
+                            <small class="text-muted">Courses</small>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <span class="badge bg-success fs-6">Active</span>
+                        @if (Model.Courses?.Any() == true)
+                        {
+                            <span class="badge bg-info fs-6 ms-2">High Priority</span>
+                        }
+                        <span class="badge bg-primary fs-6 ms-2">Accepting Students</span>
+                    </div>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <a href="mailto:@(Model.Code.ToLower())@Html.Raw("@")itm.edu.vn" class="btn btn-outline-primary">
+                            <i class="fas fa-envelope me-2"></i>Send Email
+                        </a>
+                        <a href="/Admin/Faculty?departmentId=@Model.Id" class="btn btn-outline-success">
+                            <i class="fas fa-users me-2"></i>View Faculty
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h6>Quick Actions</h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="/Admin/Faculty?departmentId=@Model.Id" class="btn btn-sm btn-outline-primary">
+                            <i class="fas fa-users me-2"></i>View Faculty
+                        </a>
+                        <a href="/Admin/Students?departmentId=@Model.Id" class="btn btn-sm btn-outline-success">
+                            <i class="fas fa-user-graduate me-2"></i>View Students
+                        </a>
+                        <a href="/Admin/Courses?departmentId=@Model.Id" class="btn btn-sm btn-outline-info">
+                            <i class="fas fa-book me-2"></i>View Courses
+                        </a>
+                        <a href="/Admin/Reports?departmentId=@Model.Id" class="btn btn-sm btn-outline-warning">
+                            <i class="fas fa-chart-bar me-2"></i>Department Reports
+                        </a>
+                        <a href="/Admin/Courses/Create?departmentId=@Model.Id" class="btn btn-sm btn-outline-secondary">
+                            <i class="fas fa-plus me-2"></i>Add Course
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Information -->
+        <div class="col-lg-8">
+            <!-- Basic Information -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6>Basic Information</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td class="fw-bold">Department Code:</td>
+                                    <td>@Model.Code</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Full Name:</td>
+                                    <td>@Model.Name</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Department ID:</td>
+                                    <td>@Model.Id</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Established:</td>
+                                    <td>@Model.CreatedAtUtc.ToString("MMMM dd, yyyy")</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Status:</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td class="fw-bold">Email:</td>
+                                    <td><a href="mailto:@(Model.Code.ToLower())@Html.Raw("@")itm.edu.vn">@(Model.Code.ToLower())@Html.Raw("@")itm.edu.vn</a></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Faculty Count:</td>
+                                    <td>0 members</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Courses Offered:</td>
+                                    <td>@(Model.Courses?.Count ?? 0) courses</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Last Updated:</td>
+                                    <td>@(Model.UpdatedAtUtc?.ToString("MMM dd, yyyy") ?? "Never")</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6>Department Description</h6>
+                </div>
+                <div class="card-body">
+                    @if (!string.IsNullOrEmpty(Model.Description))
+                    {
+                        <p>@Model.Description</p>
+                    }
+                    else
+                    {
+                        <p class="text-muted">No description available for this department.</p>
+                        <a href="/Admin/Departments/Edit/@Model.Id" class="btn btn-sm btn-primary">
+                            <i class="fas fa-edit me-1"></i>Add Description
+                        </a>
+                    }
+                </div>
+            </div>
+
+            <!-- Courses Offered -->
+            @if (Model.Courses?.Any() == true)
+            {
+                <div class="card mb-4">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h6>Courses Offered (@Model.Courses.Count)</h6>
+                        <a href="/Admin/Courses/Create?departmentId=@Model.Id" class="btn btn-sm btn-primary">
+                            <i class="fas fa-plus me-1"></i>Add Course
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            @foreach (var course in Model.Courses.Take(6))
+                            {
+                                <div class="col-md-6 mb-3">
+                                    <div class="card h-100">
+                                        <div class="card-body">
+                                            <h6 class="card-title">@course.Name</h6>
+                                            <p class="text-muted small">Code: @course.Code</p>
+                                            @if (!string.IsNullOrEmpty(course.Description))
+                                            {
+                                                <p class="card-text small">@(course.Description.Length > 100 ? course.Description.Substring(0, 100) + "..." : course.Description)</p>
+                                            }
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <small class="text-muted">@course.DurationMonths months</small>
+                                                <span class="badge bg-primary">@(course.Subjects?.Count ?? 0) subjects</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        @if (Model.Courses.Count > 6)
+                        {
+                            <div class="text-center">
+                                <a href="/Admin/Courses?departmentId=@Model.Id" class="btn btn-outline-primary">
+                                    <i class="fas fa-eye me-1"></i>View All @Model.Courses.Count Courses
+                                </a>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="card mb-4">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h6>Courses Offered</h6>
+                        <a href="/Admin/Courses/Create?departmentId=@Model.Id" class="btn btn-sm btn-primary">
+                            <i class="fas fa-plus me-1"></i>Add Course
+                        </a>
+                    </div>
+                    <div class="card-body text-center">
+                        <p class="text-muted">No courses available for this department.</p>
+                        <a href="/Admin/Courses/Create?departmentId=@Model.Id" class="btn btn-primary">
+                            <i class="fas fa-plus me-1"></i>Add First Course
+                        </a>
+                    </div>
+                </div>
+            }
+
+            <!-- Statistics -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6>Department Statistics</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="text-center p-3 bg-primary bg-opacity-10 rounded">
+                                <h4 class="text-primary mb-1">0</h4>
+                                <small class="text-muted">Total Students</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-center p-3 bg-success bg-opacity-10 rounded">
+                                <h4 class="text-success mb-1">0</h4>
+                                <small class="text-muted">Faculty Members</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-center p-3 bg-info bg-opacity-10 rounded">
+                                <h4 class="text-info mb-1">@(Model.Courses?.Count ?? 0)</h4>
+                                <small class="text-muted">Active Courses</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-center p-3 bg-warning bg-opacity-10 rounded">
+                                <h4 class="text-warning mb-1">@(Model.Courses?.Sum(c => c.Subjects?.Count ?? 0) ?? 0)</h4>
+                                <small class="text-muted">Total Subjects</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function printDepartment() {
+            window.print();
+        }
+    </script>
+}

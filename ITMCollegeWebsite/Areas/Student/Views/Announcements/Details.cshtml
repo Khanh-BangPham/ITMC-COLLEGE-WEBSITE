@@ -1,0 +1,304 @@
+@{
+    ViewData["Title"] = "Announcement Details";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-bullhorn text-primary me-2"></i>Announcement Details</h2>
+                <a href="@Url.Action("Index")" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-1"></i>Back to Announcements
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="badge bg-danger me-2">Emergency</span>
+                                <span class="badge bg-warning text-dark">Unread</span>
+                            </div>
+                            <h4 class="mb-1">Campus Closure - Weather Alert</h4>
+                            <div class="d-flex align-items-center text-muted">
+                                <i class="fas fa-calendar me-1"></i>
+                                <span class="me-3">December 15, 2024 at 8:00 AM</span>
+                                <i class="fas fa-user me-1"></i>
+                                <span class="me-3">Administration</span>
+                                <i class="fas fa-eye me-1"></i>
+                                <span>124 views</span>
+                            </div>
+                        </div>
+                        <div class="dropdown">
+                            <button class="btn btn-outline-secondary" type="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="@Url.Action("MarkAsRead", "Announcements", new { area = "Student", id = ViewBag.AnnouncementId })">
+                                    <i class="fas fa-check me-1"></i>Mark as Read
+                                </a></li>
+                                <li><a class="dropdown-item" href="@Url.Action("Share", "Announcements", new { area = "Student", id = ViewBag.AnnouncementId })">
+                                    <i class="fas fa-share me-1"></i>Share
+                                </a></li>
+                                <li><button class="dropdown-item" onclick="window.print()">
+                                    <i class="fas fa-print me-1"></i>Print
+                                </button></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="announcement-content">
+                        <div class="alert alert-danger" role="alert">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            <strong>URGENT:</strong> This is an emergency announcement requiring immediate attention.
+                        </div>
+
+                        <h5>Campus Closure Notice</h5>
+                        <p>Due to severe weather conditions affecting our area, all campus facilities will be closed today, December 15, 2024. This closure is effective immediately and will remain in place until further notice.</p>
+
+                        <h6>What This Means:</h6>
+                        <ul>
+                            <li><strong>All Classes:</strong> Moved to online format via the student portal</li>
+                            <li><strong>Campus Buildings:</strong> Closed to students and staff</li>
+                            <li><strong>Library:</strong> Digital resources remain available online</li>
+                            <li><strong>Dining Services:</strong> Closed for the day</li>
+                            <li><strong>Transportation:</strong> All campus shuttles suspended</li>
+                        </ul>
+
+                        <h6>Online Learning Instructions:</h6>
+                        <p>All scheduled classes will be conducted via video conferencing. Please check your course pages for specific meeting links and instructions. Faculty members will post updates for any schedule changes.</p>
+
+                        <div class="alert alert-info mt-4">
+                            <h6><i class="fas fa-info-circle me-2"></i>Important Reminders:</h6>
+                            <ul class="mb-0">
+                                <li>Stay indoors and avoid unnecessary travel</li>
+                                <li>Monitor weather updates and official announcements</li>
+                                <li>Contact emergency services if needed: 911</li>
+                                <li>Campus security remains available: (555) 123-4567</li>
+                            </ul>
+                        </div>
+
+                        <h6>Next Steps:</h6>
+                        <p>We will continue to monitor weather conditions and provide updates as they become available. Normal campus operations will resume once it is safe to do so. All affected students and staff will be notified via email and the student portal.</p>
+
+                        <div class="bg-light p-3 rounded mt-4">
+                            <p class="mb-0"><strong>Stay Safe:</strong> Your safety is our top priority. Please remain in secure locations and follow all local weather advisories.</p>
+                        </div>
+                    </div>
+
+                    <!-- Attachments -->
+                    <div class="mt-4">
+                        <h6>Attachments:</h6>
+                        <div class="attachment-list">
+                            <div class="d-flex align-items-center p-2 border rounded mb-2">
+                                <i class="fas fa-file-pdf text-danger me-2"></i>
+                                <div class="flex-grow-1">
+                                    <small class="fw-bold">Weather Advisory Guidelines.pdf</small>
+                                    <br>
+                                    <small class="text-muted">124 KB</small>
+                                </div>
+                                <a href="@Url.Action("DownloadAttachment", "Announcements", new { area = "Student", id = ViewBag.AnnouncementId, attachmentType = "pdf" })" class="btn btn-sm btn-outline-primary">
+                                    <i class="fas fa-download"></i>
+                                </a>
+                            </div>
+                            <div class="d-flex align-items-center p-2 border rounded">
+                                <i class="fas fa-file-alt text-primary me-2"></i>
+                                <div class="flex-grow-1">
+                                    <small class="fw-bold">Emergency Contact Information.txt</small>
+                                    <br>
+                                    <small class="text-muted">2 KB</small>
+                                </div>
+                                <a href="@Url.Action("DownloadAttachment", "Announcements", new { area = "Student", id = ViewBag.AnnouncementId, attachmentType = "pdf" })" class="btn btn-sm btn-outline-primary">
+                                    <i class="fas fa-download"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">Last updated: December 15, 2024 at 8:15 AM</small>
+                        <div class="btn-group">
+                            <button class="btn btn-sm btn-outline-success" onclick="markAsRead(@ViewBag.AnnouncementId)">
+                                <i class="fas fa-check me-1"></i>Mark as Read
+                            </button>
+                            <button class="btn btn-sm btn-outline-primary" onclick="shareAnnouncement()">
+                                <i class="fas fa-share me-1"></i>Share
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Related Announcements -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0">Related Announcements</h6>
+                </div>
+                <div class="card-body">
+                    <div class="related-item mb-3">
+                        <div class="d-flex align-items-start">
+                            <span class="badge bg-warning me-2">Weather</span>
+                            <div>
+                                <h6 class="small mb-1">
+                                    <a href="@Url.Action("Details", new { announcementId = 5 })" class="text-decoration-none">
+                                        Weather Monitoring Updates
+                                    </a>
+                                </h6>
+                                <small class="text-muted">2 hours ago</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="related-item mb-3">
+                        <div class="d-flex align-items-start">
+                            <span class="badge bg-info me-2">Safety</span>
+                            <div>
+                                <h6 class="small mb-1">
+                                    <a href="@Url.Action("Details", new { announcementId = 6 })" class="text-decoration-none">
+                                        Campus Safety Protocols
+                                    </a>
+                                </h6>
+                                <small class="text-muted">1 day ago</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="related-item">
+                        <div class="d-flex align-items-start">
+                            <span class="badge bg-primary me-2">Academic</span>
+                            <div>
+                                <h6 class="small mb-1">
+                                    <a href="@Url.Action("Details", new { announcementId = 7 })" class="text-decoration-none">
+                                        Online Learning Guidelines
+                                    </a>
+                                </h6>
+                                <small class="text-muted">3 days ago</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Emergency Contacts -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0">Emergency Contacts</h6>
+                </div>
+                <div class="card-body">
+                    <div class="contact-item mb-3">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-phone text-danger me-2"></i>
+                            <div>
+                                <strong>Emergency Services</strong>
+                                <br>
+                                <a href="tel:911" class="text-decoration-none">911</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-item mb-3">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-shield-alt text-primary me-2"></i>
+                            <div>
+                                <strong>Campus Security</strong>
+                                <br>
+                                <a href="tel:5551234567" class="text-decoration-none">(555) 123-4567</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-envelope text-info me-2"></i>
+                            <div>
+                                <strong>Emergency Email</strong>
+                                <br>
+                                <a href="mailto:emergency@itm.edu" class="text-decoration-none">emergency@itm.edu</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0">Quick Actions</h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="@Url.Action("Emergency")" class="btn btn-danger btn-sm">
+                            <i class="fas fa-exclamation-triangle me-1"></i>Emergency Alerts
+                        </a>
+                        <a href="@Url.Action("Academic")" class="btn btn-primary btn-sm">
+                            <i class="fas fa-graduation-cap me-1"></i>Academic Updates
+                        </a>
+                        <a href="@Url.Action("Events")" class="btn btn-success btn-sm">
+                            <i class="fas fa-calendar me-1"></i>Upcoming Events
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function markAsRead(announcementId) {
+            fetch(`@Url.Action("MarkAsRead")/${announcementId}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const unreadBadge = document.querySelector('.badge.bg-warning');
+                    if (unreadBadge) {
+                        unreadBadge.remove();
+                        alert('Announcement marked as read!');
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Announcement marked as read!');
+            });
+        }
+
+        function shareAnnouncement() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Campus Closure - Weather Alert',
+                    text: 'Important announcement from ITM College',
+                    url: window.location.href
+                });
+            } else {
+                // Fallback: copy to clipboard
+                navigator.clipboard.writeText(window.location.href).then(() => {
+                    alert('Link copied to clipboard!');
+                });
+            }
+        }
+
+        function printAnnouncement() {
+            window.print();
+        }
+
+        // Auto-mark as read after viewing for 10 seconds
+        setTimeout(() => {
+            const unreadBadge = document.querySelector('.badge.bg-warning');
+            if (unreadBadge) {
+                markAsRead(@ViewBag.AnnouncementId);
+            }
+        }, 10000);
+    </script>
+}

@@ -1,0 +1,207 @@
+@{
+    ViewData["Title"] = "Student Handbook";
+}
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Student Handbook</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <div class="btn-group me-2">
+            <a href="/downloads/student-handbook.pdf" class="btn btn-sm btn-primary" target="_blank">
+                <i class="fas fa-download me-1"></i>Download PDF
+            </a>
+            <button type="button" class="btn btn-sm btn-outline-secondary">Print</button>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-header">
+                <h6>Table of Contents</h6>
+            </div>
+            <div class="list-group list-group-flush">
+                <a href="#welcome" class="list-group-item list-group-item-action">Welcome Message</a>
+                <a href="#policies" class="list-group-item list-group-item-action">Academic Policies</a>
+                <a href="#conduct" class="list-group-item list-group-item-action">Student Conduct</a>
+                <a href="#services" class="list-group-item list-group-item-action">Student Services</a>
+                <a href="#resources" class="list-group-item list-group-item-action">Campus Resources</a>
+                <a href="#procedures" class="list-group-item list-group-item-action">Procedures</a>
+                <a href="#contact" class="list-group-item list-group-item-action">Contact Information</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-9">
+        <div class="handbook-content">
+            <section id="welcome" class="mb-5">
+                <h3>Welcome to ITM College</h3>
+                <p class="lead">Dear Students, welcome to ITM College! This handbook serves as your comprehensive guide to student life, academic policies, and available resources.</p>
+                <p>We are committed to providing you with an exceptional educational experience that prepares you for success in your chosen field.</p>
+            </section>
+
+            <section id="policies" class="mb-5">
+                <h3>Academic Policies</h3>
+
+                <h5>Grading System</h5>
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Grade</th>
+                                <th>Points</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>A</td><td>4.0</td><td>Excellent</td></tr>
+                            <tr><td>B</td><td>3.0</td><td>Good</td></tr>
+                            <tr><td>C</td><td>2.0</td><td>Satisfactory</td></tr>
+                            <tr><td>D</td><td>1.0</td><td>Below Average</td></tr>
+                            <tr><td>F</td><td>0.0</td><td>Failure</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h5>Attendance Policy</h5>
+                <p>Regular attendance is essential for academic success. Students are expected to attend all scheduled classes, laboratories, and other academic activities.</p>
+                <ul>
+                    <li>Students with more than 20% unexcused absences may be withdrawn from the course</li>
+                    <li>Make-up work is allowed only for excused absences</li>
+                    <li>Notify instructors in advance when possible</li>
+                </ul>
+            </section>
+
+            <section id="conduct" class="mb-5">
+                <h3>Student Conduct Code</h3>
+                <p>All students are expected to maintain high standards of personal conduct and academic integrity.</p>
+
+                <h5>Academic Integrity</h5>
+                <ul>
+                    <li>No plagiarism or cheating</li>
+                    <li>Proper citation of sources required</li>
+                    <li>Original work expected on all assignments</li>
+                    <li>Collaboration only when explicitly permitted</li>
+                </ul>
+
+                <h5>Behavioral Expectations</h5>
+                <ul>
+                    <li>Respect for all community members</li>
+                    <li>Professional behavior in all interactions</li>
+                    <li>Compliance with college policies and procedures</li>
+                    <li>Responsible use of college resources</li>
+                </ul>
+            </section>
+
+            <section id="services" class="mb-5">
+                <h3>Student Services</h3>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Academic Support</h5>
+                        <ul>
+                            <li>Tutoring Services</li>
+                            <li>Writing Center</li>
+                            <li>Library Resources</li>
+                            <li>Study Groups</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Student Life</h5>
+                        <ul>
+                            <li>Career Services</li>
+                            <li>Counseling Services</li>
+                            <li>Student Organizations</li>
+                            <li>Campus Events</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="resources" class="mb-5">
+                <h3>Campus Resources</h3>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6 class="card-title">IT Support</h6>
+                                <p class="card-text">Technical assistance for students</p>
+                                <p><strong>Hours:</strong> Mon-Fri 8:00 AM - 6:00 PM</p>
+                                <p><strong>Email:</strong> itsupport@itm.edu.vn</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6 class="card-title">Library</h6>
+                                <p class="card-text">Research and study resources</p>
+                                <p><strong>Hours:</strong> Mon-Sat 7:00 AM - 10:00 PM</p>
+                                <p><strong>Email:</strong> library@itm.edu.vn</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="procedures" class="mb-5">
+                <h3>Important Procedures</h3>
+
+                <h5>Registration</h5>
+                <ol>
+                    <li>Meet with academic advisor</li>
+                    <li>Select courses in student portal</li>
+                    <li>Submit registration form</li>
+                    <li>Pay tuition and fees</li>
+                </ol>
+
+                <h5>Grade Appeals</h5>
+                <ol>
+                    <li>Discuss with instructor first</li>
+                    <li>Submit written appeal if unresolved</li>
+                    <li>Department review process</li>
+                    <li>Final decision notification</li>
+                </ol>
+            </section>
+
+            <section id="contact" class="mb-5">
+                <h3>Important Contact Information</h3>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Academic Affairs</h5>
+                        <p>
+                            Phone: +84 28 3930 0660<br>
+                            Email: academic@itm.edu.vn
+                        </p>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Student Services</h5>
+                        <p>
+                            Phone: +84 28 3930 0661<br>
+                            Email: students@itm.edu.vn
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<style>
+.handbook-content section {
+    scroll-margin-top: 100px;
+}
+
+.handbook-content h3 {
+    color: #007bff;
+    border-bottom: 2px solid #dee2e6;
+    padding-bottom: 10px;
+}
+
+.handbook-content h5 {
+    color: #6c757d;
+    margin-top: 20px;
+}
+</style>

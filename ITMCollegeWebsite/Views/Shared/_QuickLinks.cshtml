@@ -1,0 +1,120 @@
+@{
+    ViewData["Title"] = "Quick Links Section";
+}
+
+<!-- Quick Links Section -->
+<section class="section-padding bg-light-custom">
+    <div class="container">
+        <div class="section-title">
+            <h2 class="fade-in-up">Quick <span class="gradient-text">Access</span></h2>
+            <p class="fade-in-up">Everything you need at your fingertips</p>
+        </div>
+        
+        <div class="row g-4">
+            <!-- Apply Online -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card-custom fade-in-up">
+                    <div class="card-body text-center">
+                        <div class="card-icon mx-auto">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <h5 class="card-title">Apply Online</h5>
+                        <p class="card-text">Start your journey with our streamlined online application process. Submit your application in just a few steps.</p>
+                        <a href="@Url.Action("Apply", "Admission")" class="btn btn-primary-custom">
+                            <i class="fas fa-arrow-right me-2"></i>Apply Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Check Status -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card-custom fade-in-up">
+                    <div class="card-body text-center">
+                        <div class="card-icon mx-auto">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h5 class="card-title">Check Application Status</h5>
+                        <p class="card-text">Track your application progress and get real-time updates on your admission status.</p>
+                        <a href="@Url.Action("CheckStatus", "Status")" class="btn btn-primary-custom">
+                            <i class="fas fa-search me-2"></i>Check Status
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Browse Courses -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card-custom fade-in-up">
+                    <div class="card-body text-center">
+                        <div class="card-icon mx-auto">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h5 class="card-title">Browse Courses</h5>
+                        <p class="card-text">Explore our comprehensive range of academic programs and find the perfect course for your career goals.</p>
+                        <a href="@Url.Action("Index", "Catalog")" class="btn btn-primary-custom">
+                            <i class="fas fa-list me-2"></i>View Courses
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Merit List -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card-custom fade-in-up">
+                    <div class="card-body text-center">
+                        <div class="card-icon mx-auto">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h5 class="card-title">Merit List</h5>
+                        <p class="card-text">Check the latest merit list and see the achievements of our outstanding students.</p>
+                        <a href="@Url.Action("Index", "Merit")" class="btn btn-primary-custom">
+                            <i class="fas fa-award me-2"></i>View Merit List
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Us -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card-custom fade-in-up">
+                    <div class="card-body text-center">
+                        <div class="card-icon mx-auto">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h5 class="card-title">Contact Us</h5>
+                        <p class="card-text">Get in touch with our admissions team for personalized guidance and support.</p>
+                        <a href="@Url.Action("Index", "Contact")" class="btn btn-primary-custom">
+                            <i class="fas fa-envelope me-2"></i>Contact Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Student Portal -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card-custom fade-in-up">
+                    <div class="card-body text-center">
+                        <div class="card-icon mx-auto">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <h5 class="card-title">Student Portal</h5>
+                        <p class="card-text">Access your dashboard, view grades, manage your profile and stay connected with the college.</p>
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <a href="/Student/Dashboard" class="btn btn-primary-custom">
+                                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                            </a>
+                        }
+                        else
+                        {
+                            <a href="/Account/Login" class="btn btn-primary-custom">
+                                <i class="fas fa-sign-in-alt me-2"></i>Login
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
